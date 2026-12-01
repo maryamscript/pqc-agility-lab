@@ -5,7 +5,10 @@ import yaml
 from fastapi import APIRouter, HTTPException
 
 from app.models import ScanRequest
+
 from app.scanner.python_ast import CryptoScanner
+from app.scanner.cpp_analyzer import scan_cpp_source
+
 from app.risk.cbom import create_cbom, create_policy
 
 
@@ -15,25 +18,55 @@ router = APIRouter(tags=["Scanner"])
 @router.post("/scan")
 def scan_source(request: ScanRequest):
 
-    try:
-        tree = ast.parse(
+    # ----------------------------------------------------------
+    # Python scanner
+    # ----------------------------------------------------------
+
+    if request.language == "python":
+
+        try:
+
+            tree = ast.parse(
+                request.source_code,
+                filename=request.filename
+            )
+
+        except SyntaxError as error:
+
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"Invalid Python syntax "
+                    f"at line {error.lineno}"
+                )
+            )
+
+        scanner = CryptoScanner(request.filename)
+
+        scanner.visit(tree)
+
+        findings = scanner.findings
+
+    # ----------------------------------------------------------
+    # C++ scanner
+    # ----------------------------------------------------------
+
+    elif request.language == "cpp":
+
+        findings = scan_cpp_source(
             request.source_code,
-            filename=request.filename
+            request.filename
         )
 
-    except SyntaxError as error:
-        raise HTTPException(
-            status_code=400,
-            detail=f"Invalid Python syntax at line {error.lineno}"
-        )
-
-    scanner = CryptoScanner(request.filename)
-
-    scanner.visit(tree)
-
-    findings = scanner.findings
+    # ----------------------------------------------------------
+    # Shared CBOM and risk engine
+    # ----------------------------------------------------------
 
     cbom = create_cbom(findings)
+
+    # ----------------------------------------------------------
+    # Shared policy generator
+    # ----------------------------------------------------------
 
     policy = create_policy(cbom)
 
@@ -42,9 +75,14 @@ def scan_source(request: ScanRequest):
         sort_keys=False
     )
 
+    # ----------------------------------------------------------
+    # API response
+    # ----------------------------------------------------------
+
     return {
         "status": "success",
         "filename": request.filename,
+        "language": request.language,
         "cbom": cbom,
         "policy": policy,
         "policy_yaml": policy_yaml

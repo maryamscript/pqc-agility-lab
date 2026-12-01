@@ -1,87 +1,159 @@
+
 import argparse
-import json
+
 from pathlib import Path
 
-from app.risk.cbom import (
-    create_cbom,
-    generate_policy,
-    save_cbom,
-)
 from app.scanner.python_ast import scan_file
+from app.scanner.cpp_analyzer import scan_cpp_file
+
+from app.risk.cbom import (
+    GENERATED_DIR,
+    create_cbom,
+    save_cbom,
+    generate_policy,
+)
 
 
-def run_scan(input_file: str, output_file: str) -> dict:
-    """
-    Run the complete scanning pipeline:
+# --------------------------------------------------------------
+# Supported file extensions
+# --------------------------------------------------------------
 
-        Source → Scanner → Findings → Risk → CBOM
-    """
+PYTHON_EXTENSIONS = {".py"}
+
+CPP_EXTENSIONS = {
+    ".cpp",
+    ".cc",
+    ".cxx",
+    ".h",
+    ".hpp",
+    ".hh",
+    ".hxx",
+    ".c",
+}
+
+
+# --------------------------------------------------------------
+# Automatic language detection
+# --------------------------------------------------------------
+
+def detect_language(filename: str) -> str:
+
+    extension = Path(filename).suffix.lower()
+
+    if extension in PYTHON_EXTENSIONS:
+        return "python"
+
+    if extension in CPP_EXTENSIONS:
+        return "cpp"
+
+    raise ValueError(
+        f"Unsupported file extension: {extension}"
+    )
+
+
+# --------------------------------------------------------------
+# Unified scanning pipeline
+# --------------------------------------------------------------
+
+def run_scan(
+    input_file: str,
+    output_file: str | Path = GENERATED_DIR / "cbom.json",
+    policy_file: str | Path = GENERATED_DIR / "config.yaml",
+) -> dict:
 
     print(f"Scanning: {input_file}")
 
-    # --------------------------------------------------------------
-    # 1. Scan the source file
-    # --------------------------------------------------------------
+    language = detect_language(input_file)
 
-    findings = scan_file(input_file)
+    print(f"Detected language: {language}")
+
+    # Select the appropriate scanner
+
+    if language == "python":
+
+        findings = scan_file(input_file)
+
+    else:
+
+        findings = scan_cpp_file(input_file)
 
     print(f"Findings discovered: {len(findings)}")
 
-    # --------------------------------------------------------------
-    # 2. Generate the CBOM
-    # --------------------------------------------------------------
+    # Generate CBOM and risk assessment
 
     cbom = create_cbom(findings)
 
-    # --------------------------------------------------------------
-    # 3. Save the CBOM
-    # --------------------------------------------------------------
+    # Save CBOM
 
-    save_cbom(cbom, output_file)
+    save_cbom(
+        cbom,
+        output_file
+    )
 
-    # --------------------------------------------------------------
-    # 4. Generate crypto-agility policy
-    # --------------------------------------------------------------
-
-    policy_output = "../../generated/config.yaml"
+    # Generate and save migration policy
 
     generate_policy(
         cbom,
-        policy_output,
+        policy_file
     )
 
     return cbom
 
 
+# --------------------------------------------------------------
+# Command-line interface
+# --------------------------------------------------------------
+
 def main():
+
     parser = argparse.ArgumentParser(
-        description="PQC-Agility-Lab crypto scanner"
+        description=(
+            "PQC-Agility-Lab multi-language crypto scanner"
+        )
     )
 
     parser.add_argument(
         "input",
-        help="Python source file to scan",
+        help="Source file to scan"
     )
 
     parser.add_argument(
         "--output",
-        default="../../generated/cbom.json",
-        help="Output CBOM JSON file",
+        default=GENERATED_DIR / "cbom.json",
+        help="Output CBOM JSON file"
+    )
+
+    parser.add_argument(
+        "--policy",
+        default=GENERATED_DIR / "config.yaml",
+        help="Output policy YAML file"
     )
 
     args = parser.parse_args()
 
-    cbom = run_scan(
-        input_file=args.input,
-        output_file=args.output,
-    )
+    try:
+
+        cbom = run_scan(
+            input_file=args.input,
+            output_file=args.output,
+            policy_file=args.policy
+        )
+
+    except (OSError, ValueError, SyntaxError) as error:
+
+        parser.exit(
+            status=1,
+            message=f"Scan failed: {error}\n"
+        )
 
     print()
     print("Scan complete.")
+
     print(
         f"Total findings: "
         f"{cbom['summary']['total_findings']}"
     )
+
     print(
         f"Quantum-vulnerable findings: "
         f"{cbom['summary']['quantum_vulnerable']}"
