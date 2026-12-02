@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=8.0
+httpx>=0.27
+cryptography>=42.0      # used by the crypto benchmark and the example app
+pycryptodome>=3.20      # used by examples/vulnerable_app.py

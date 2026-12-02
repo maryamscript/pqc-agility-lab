@@ -1,0 +1,40 @@
+{
+  "cbom_version": "1.0",
+  "generated_at": "2026-12-02T09:49:47.468489+00:00",
+  "summary": {
+    "total_findings": 2,
+    "quantum_vulnerable": 2
+  },
+  "components": [
+    {
+      "file": "../examples/vulnerable_app.cpp",
+      "line": 15,
+      "column": 4,
+      "primitive": "RSA",
+      "library": "OpenSSL",
+      "key_size": 2048,
+      "curve": null,
+      "quantum_vulnerable": true,
+      "evidence": "RSA_generate_key_ex(...)",
+      "risk": {
+        "score": 35.0,
+        "level": "CRITICAL"
+      }
+    },
+    {
+      "file": "../examples/vulnerable_app.cpp",
+      "line": 18,
+      "column": 21,
+      "primitive": "ECC",
+      "library": "OpenSSL",
+      "key_size": null,
+      "curve": "NID_X9_62_prime256v1",
+      "quantum_vulnerable": true,
+      "evidence": "EC_KEY_new_by_curve_name(...)",
+      "risk": {
+        "score": 35.0,
+        "level": "CRITICAL"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Node
+node_modules/
+frontend/dist/
+
+# C++ build output
+shim/build/
+build/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

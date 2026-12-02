@@ -1,0 +1,16 @@
+version: 1
+crypto_mode: PQC_HYBRID
+pqc:
+  algorithm: ML-KEM-768
+classical:
+  enabled: true
+  fallback: false
+policy:
+  RSA:
+    action: review_and_migrate
+    key_establishment: ML-KEM-768
+    signature: ML-DSA
+  ECC:
+    action: review_and_migrate
+    key_establishment: ML-KEM-768
+    signature: ML-DSA

@@ -1,0 +1,55 @@
+{
+  "cbom_version": "1.0",
+  "generated_at": "2026-12-02T09:49:47.415131+00:00",
+  "summary": {
+    "total_findings": 3,
+    "quantum_vulnerable": 3
+  },
+  "components": [
+    {
+      "file": "../examples/vulnerable_app.py",
+      "line": 5,
+      "column": 10,
+      "primitive": "RSA",
+      "library": "PyCryptodome",
+      "key_size": 2048,
+      "curve": null,
+      "quantum_vulnerable": true,
+      "evidence": "RSA.generate(...)",
+      "risk": {
+        "score": 35.0,
+        "level": "CRITICAL"
+      }
+    },
+    {
+      "file": "../examples/vulnerable_app.py",
+      "line": 7,
+      "column": 10,
+      "primitive": "ECC",
+      "library": "cryptography",
+      "key_size": null,
+      "curve": "SECP256R1",
+      "quantum_vulnerable": true,
+      "evidence": "ec.generate_private_key(...)",
+      "risk": {
+        "score": 35.0,
+        "level": "CRITICAL"
+      }
+    },
+    {
+      "file": "../examples/vulnerable_app.py",
+      "line": 11,
+      "column": 18,
+      "primitive": "RSA",
+      "library": "cryptography",
+      "key_size": 2048,
+      "curve": null,
+      "quantum_vulnerable": true,
+      "evidence": "rsa.generate_private_key(...)",
+      "risk": {
+        "score": 35.0,
+        "level": "CRITICAL"
+      }
+    }
+  ]
+}

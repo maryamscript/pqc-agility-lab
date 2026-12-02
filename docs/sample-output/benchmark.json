@@ -1,0 +1,309 @@
+{
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "processor": "x86_64"
+  },
+  "accuracy": {
+    "cases": 14,
+    "by_scanner": {
+      "python": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cpp_extended": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cpp_basic": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.4,
+        "f1": 0.571
+      }
+    },
+    "case_results": [
+      {
+        "scanner": "python",
+        "name": "py_pycryptodome_rsa",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "python",
+        "name": "py_cryptography_rsa_keyword",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "python",
+        "name": "py_cryptography_ecc",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "python",
+        "name": "py_multiple_keys",
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "python",
+        "name": "py_import_alias",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "python",
+        "name": "py_negative_symmetric_only",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "python",
+        "name": "py_negative_in_comment_and_string",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "cpp_extended",
+        "name": "cpp_rsa_generate_key_ex",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "cpp_extended",
+        "name": "cpp_evp_rsa_gen",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "cpp_extended",
+        "name": "cpp_evp_ctx_rsa_with_bits",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "cpp_extended",
+        "name": "cpp_ec_key_by_curve",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "cpp_extended",
+        "name": "cpp_x25519",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "cpp_extended",
+        "name": "cpp_negative_commented_out",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "cpp_extended",
+        "name": "cpp_negative_aes_sha",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "cpp_basic",
+        "name": "cpp_rsa_generate_key_ex",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "cpp_basic",
+        "name": "cpp_evp_rsa_gen",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "scanner": "cpp_basic",
+        "name": "cpp_evp_ctx_rsa_with_bits",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "scanner": "cpp_basic",
+        "name": "cpp_ec_key_by_curve",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "cpp_basic",
+        "name": "cpp_x25519",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "scanner": "cpp_basic",
+        "name": "cpp_negative_commented_out",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "cpp_basic",
+        "name": "cpp_negative_aes_sha",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      }
+    ],
+    "known_limitations": [
+      {
+        "name": "py_direct_function_import",
+        "why": "Calls through a directly imported function are not tracked.",
+        "handled_correctly": false
+      },
+      {
+        "name": "py_rsa_wrapped_in_helper",
+        "why": "Key size comes from a variable, so it is reported as unknown.",
+        "handled_correctly": false
+      },
+      {
+        "name": "py_positional_rsa_exponent",
+        "why": "The first integer argument is taken as the key size.",
+        "handled_correctly": false
+      }
+    ]
+  },
+  "throughput": [
+    {
+      "scanner": "python",
+      "keys": 10,
+      "lines": 62,
+      "median_ms": 0.34,
+      "lines_per_second": 183499
+    },
+    {
+      "scanner": "python",
+      "keys": 100,
+      "lines": 602,
+      "median_ms": 3.72,
+      "lines_per_second": 161945
+    },
+    {
+      "scanner": "python",
+      "keys": 1000,
+      "lines": 6002,
+      "median_ms": 59.51,
+      "lines_per_second": 100861
+    },
+    {
+      "scanner": "python",
+      "keys": 5000,
+      "lines": 30002,
+      "median_ms": 287.47,
+      "lines_per_second": 104364
+    },
+    {
+      "scanner": "cpp_extended",
+      "keys": 10,
+      "lines": 50,
+      "median_ms": 0.11,
+      "lines_per_second": 476172
+    },
+    {
+      "scanner": "cpp_extended",
+      "keys": 100,
+      "lines": 500,
+      "median_ms": 0.97,
+      "lines_per_second": 514641
+    },
+    {
+      "scanner": "cpp_extended",
+      "keys": 1000,
+      "lines": 5000,
+      "median_ms": 10.0,
+      "lines_per_second": 499861
+    },
+    {
+      "scanner": "cpp_extended",
+      "keys": 5000,
+      "lines": 25000,
+      "median_ms": 57.85,
+      "lines_per_second": 432134
+    },
+    {
+      "scanner": "cpp_basic",
+      "keys": 10,
+      "lines": 50,
+      "median_ms": 0.03,
+      "lines_per_second": 1696525
+    },
+    {
+      "scanner": "cpp_basic",
+      "keys": 100,
+      "lines": 500,
+      "median_ms": 0.48,
+      "lines_per_second": 1036181
+    },
+    {
+      "scanner": "cpp_basic",
+      "keys": 1000,
+      "lines": 5000,
+      "median_ms": 23.57,
+      "lines_per_second": 212150
+    },
+    {
+      "scanner": "cpp_basic",
+      "keys": 5000,
+      "lines": 25000,
+      "median_ms": 464.62,
+      "lines_per_second": 53807
+    }
+  ],
+  "crypto": {
+    "RSA-2048 keygen": {
+      "median_ms": 42.145,
+      "runs": 3
+    },
+    "RSA-3072 keygen": {
+      "median_ms": 215.792,
+      "runs": 3
+    },
+    "ECDH P-256 keygen": {
+      "median_ms": 0.012,
+      "runs": 20
+    },
+    "X25519 keygen": {
+      "median_ms": 0.026,
+      "runs": 20
+    },
+    "ML-KEM-768": {
+      "skipped": "install liboqs-python to measure ML-KEM"
+    }
+  }
+}
