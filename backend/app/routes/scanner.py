@@ -31,6 +31,10 @@ def scan_source(request: ScanRequest):
                 filename=request.filename
             )
 
+            scanner = CryptoScanner(request.filename)
+
+            scanner.visit(tree)
+
         except SyntaxError as error:
 
             raise HTTPException(
@@ -41,9 +45,12 @@ def scan_source(request: ScanRequest):
                 )
             )
 
-        scanner = CryptoScanner(request.filename)
+        except RecursionError:
 
-        scanner.visit(tree)
+            raise HTTPException(
+                status_code=400,
+                detail="Source is nested too deeply to analyse"
+            )
 
         findings = scanner.findings
 

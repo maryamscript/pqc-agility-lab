@@ -95,3 +95,13 @@ def test_crafted_input_does_not_cause_slow_regex_backtracking():
         start = time.perf_counter()
         scan_cpp_extended(source)
         assert time.perf_counter() - start < 1.0
+
+
+def test_basic_analyzer_is_not_slow_on_crafted_input():
+    # /scan uses the basic analyzer, so it needs the same bounded rule.
+    import time
+    for source in ("RSA_generate_key_ex(" + " " * 90000,
+                   " RSA_generate_key_ex(a" * 4000):
+        start = time.perf_counter()
+        scan_cpp_source(source)
+        assert time.perf_counter() - start < 1.0

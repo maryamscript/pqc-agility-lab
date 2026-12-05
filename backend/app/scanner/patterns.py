@@ -20,15 +20,8 @@ from bisect import bisect_right
 from dataclasses import dataclass
 from typing import Optional
 
-from app.scanner.cpp_analyzer import mask_ignored_text
+from app.scanner.cpp_analyzer import FIRST_ARG, mask_ignored_text
 from app.scanner.python_ast import CryptoFinding
-
-
-# First call argument (e.g. "rsa", "&rsa", "ctx->key").  It must START with a
-# non-space character and is capped at 200 characters.  An unbounded
-# "[^,]+" after "\\s*" lets crafted input (a long run of spaces) force
-# quadratic regex backtracking: ~3 s for 90,000 spaces when we measured it.
-FIRST_ARG = r"[^,\s][^,]{0,199}"
 
 
 @dataclass(frozen=True)

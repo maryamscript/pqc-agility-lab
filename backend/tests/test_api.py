@@ -107,8 +107,22 @@ def test_invalid_syntax():
 
 
 # --------------------------------------------------------------
-# Test 5: Empty source code
+# Test 4b: Deeply nested Python is a clean 400, not a 500
 # --------------------------------------------------------------
+
+def test_deeply_nested_python_is_a_400():
+
+    response = client.post(
+        "/scan",
+        json={
+            "filename": "nested.py",
+            "source_code": "x = " + "1+" * 40000 + "1\n"
+        }
+    )
+
+    assert response.status_code == 400
+
+    assert "nested too deeply" in response.json()["detail"]
 
 def test_empty_source():
 

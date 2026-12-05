@@ -13,8 +13,14 @@ from app.scanner.python_ast import CryptoFinding
 # C++ cryptographic patterns
 # --------------------------------------------------------------
 
+# First call argument (e.g. "rsa", "&rsa", "ctx->key").  It must START
+# with a non-space character and is capped at 200 characters.  An
+# unbounded "[^,]+" after "\s*" lets crafted input (a long run of
+# spaces) force quadratic regex backtracking; see threat T4.
+FIRST_ARG = r"[^,\s][^,]{0,199}"
+
 RSA_PATTERN = re.compile(
-    r"\bRSA_generate_key_ex\s*\(\s*[^,]+,\s*(\d+)"
+    r"\bRSA_generate_key_ex\s*\(\s*" + FIRST_ARG + r",\s*(\d+)"
 )
 
 ECC_PATTERN = re.compile(
