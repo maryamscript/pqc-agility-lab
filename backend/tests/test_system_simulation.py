@@ -3,9 +3,8 @@ Runs the end-to-end system simulation (system_simulation/run_simulation.py)
 as part of the normal test suite.
 
 Only the FUNCTIONAL checks are enforced here.  The robustness stage is left
-out on purpose: it reports known issues (docs/threat-model.md T3 and T4) and
-is meant to be read, not to fail the build.  Run the simulation directly to
-see everything:
+out on purpose: it is a stress test and is meant to be read, not to fail the
+build.  Run the simulation directly to see everything:
 
     python system_simulation/run_simulation.py
 

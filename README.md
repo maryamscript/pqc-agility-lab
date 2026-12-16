@@ -118,7 +118,8 @@ Start with [docs/architecture.md](docs/architecture.md).
   weights rank migration priority rather than quantum resistance. See
   [docs/pqc-design.md](docs/pqc-design.md).
 - **The API has no authentication.** Run it locally or on a private network.
-- **Known robustness issues** in `/scan` and the basic C++ analyzer are
-  listed in the threat model (T3, T4).
+- **The C/C++ rules bound the first call argument to 200 characters**, so a
+  call with a longer first argument is not detected. See
+  [docs/threat-model.md](docs/threat-model.md) (T4).
 - **Benchmark accuracy is measured on a small hand-written corpus**; treat it
   as a regression check, not a real-world accuracy claim.

@@ -104,9 +104,9 @@ papers into this table without saying where they came from.
   ML-KEM numbers.
 - **Accuracy numbers are only as good as the corpus.** State the corpus size
   and who wrote it whenever you quote them.
-- **Performance is not the same as safety.** The regex-backtracking issue in
-  the basic analyzer (threat-model T4) is invisible in these tables because
-  the benchmark inputs are well-formed.
+- **Performance is not the same as safety.** These tables measure only
+  well-formed inputs; hostile input is covered by the regression tests for the
+  issues in the threat model (T3, T4), not by the benchmark.
 
 ## 4. Adding a benchmark case
 

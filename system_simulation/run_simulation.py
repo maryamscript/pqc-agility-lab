@@ -693,7 +693,7 @@ def stage_robustness(r: Results, api, options):
     deep = "x = " + "1+" * 40000 + "1\n"
     row("/scan: deeply nested Python -> clean 400 (not a 500)", "/scan",
         {"source_code": deep, "language": "python"}, {400},
-        known="docs/threat-model.md T3: /scan has no RecursionError handler")
+        known="docs/threat-model.md T3: regression in /scan deeply nested Python handling")
     row("/cbom: deeply nested Python -> clean 400", "/cbom",
         {"source_code": deep, "language": "python"}, {400})
     row("/simulation: deeply nested Python -> clean 400", "/simulation",
@@ -702,7 +702,7 @@ def stage_robustness(r: Results, api, options):
     stress = "RSA_generate_key_ex(" + " " * 90000
     row("/scan: crafted C++ (90,000 spaces) answers within 1 second", "/scan",
         {"source_code": stress, "language": "cpp"}, {200}, max_seconds=1.0,
-        known="docs/threat-model.md T4: quadratic regex in cpp_analyzer.py")
+        known="docs/threat-model.md T4: regression in crafted C++ regex handling")
     row("/cbom: crafted C++ (90,000 spaces) answers within 1 second", "/cbom",
         {"source_code": stress, "language": "cpp"}, {200}, max_seconds=1.0)
 

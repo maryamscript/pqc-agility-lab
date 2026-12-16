@@ -49,14 +49,10 @@ The same functional checks also run inside `python -m pytest`
 
 * **Functional** checks decide whether the system works. Any failure there
   means the exit code is 1.
-* **Robustness** checks report weaknesses. At the time of writing two fail on
-  purpose-built input, and they are known and documented in
-  `docs/threat-model.md`:
-  * T3: `/scan` returns HTTP 500 on very deeply nested Python.
-  * T4: `/scan` takes about 3.5 seconds on crafted C++ input (the basic
-    analyzer's regex).
-
-  When the team fixes them, these checks turn green by themselves.
+* **Robustness** checks report weaknesses on purpose-built input. They cover
+  the issues previously tracked as T3 and T4 in `docs/threat-model.md`
+  (deeply nested Python and crafted C++ input); both now pass and the checks
+  catch any regression.
 * **Notes** are observations, not pass/fail: what the scanner cannot see, and
   design limits worth mentioning in the report.
 
