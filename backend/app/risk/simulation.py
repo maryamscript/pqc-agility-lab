@@ -49,17 +49,19 @@ def migration_plan(
     vulnerable.sort(key=lambda c: c["risk"]["score"], reverse=True)
 
     total = len(vulnerable)
-    years_needed = math.ceil(total / components_per_year) if total else 0
+    years_needed = math.ceil(total / components_per_year - 1e-9) if total else 0
 
     schedule = []
     remaining_score = sum(c["risk"]["score"] for c in vulnerable)
     index = 0
 
     for year in range(1, years_needed + 1):
-        # Migrate up to components_per_year (rounded) items this year.
-        batch_size = max(1, round(components_per_year))
-        batch = vulnerable[index : index + batch_size]
-        index += len(batch)
+        # Keys finished by the end of this year: floor(year * rate). A rate of
+        # 2.5 a year gives 2, 5, 7 keys done after years 1, 2, 3, so no key is
+        # lost when the rate is not a whole number.
+        target = min(total, math.floor(year * components_per_year + 1e-9))
+        batch = vulnerable[index:target]
+        index = target
         remaining_score -= sum(c["risk"]["score"] for c in batch)
 
         schedule.append(
