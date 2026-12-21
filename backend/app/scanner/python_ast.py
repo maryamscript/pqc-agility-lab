@@ -17,6 +17,14 @@ class CryptoFinding:
     quantum_vulnerable: bool
     evidence: str
 
+    # What the code does with the algorithm: "key_generation", "key_loading",
+    # "signing", "key_exchange", "encryption" or "hardcoded_key".
+    usage: str = "key_generation"
+
+    # What the key is for, which decides its replacement:
+    # "key_establishment" (ML-KEM), "signature" (ML-DSA) or "unknown".
+    purpose: str = "unknown"
+
 
 class CryptoScanner(ast.NodeVisitor):
     """
