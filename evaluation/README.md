@@ -57,7 +57,7 @@ they agree.
 - Precision covers only findings that fall in the sample. Findings elsewhere,
   such as an odd false alarm the list does not match, are not judged.
 - Calls to a project's own wrapper (`algo.sign(...)`) count as not a use.
-  Every sampled false alarm of the RegEx tool in PyJWT is of this kind, so its
+  Fifteen of the 16 sampled RegEx false alarms in PyJWT are of this kind, so its
   precision there depends on that rule.
 - The four repositories were chosen by hand. They are crypto-heavy apart from
   mosquitto and do not represent all software.
