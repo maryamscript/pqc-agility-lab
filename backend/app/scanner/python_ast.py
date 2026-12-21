@@ -186,6 +186,21 @@ class _Scope:
         self.uses: dict[str, set[tuple[str, str]]] = {}   # (primitive, usage)
         self.global_names: set[str] = set()
         self.returns: Optional[ast.expr] = None
+        self.subclasses: list["_Scope"] = []
+
+    def values(self, name: str) -> list[tuple]:
+        """
+        Every (value, scope) assigned to a name.  For a class this includes
+        subclasses in the same file, because `self.curve` may mean theirs.
+        """
+        found, waiting, seen = [], [self], set()
+        while waiting:
+            scope = waiting.pop()
+            if id(scope) not in seen:
+                seen.add(id(scope))
+                found += [(value, scope) for value in scope.names.get(name, ())]
+                waiting += scope.subclasses
+        return found
 
     def bind(self, name: str, value: Optional[ast.expr]):
         scope = self
@@ -219,6 +234,7 @@ class _Collector(ast.NodeVisitor):
         self.strings: list[tuple[ast.Constant, str]] = []
         self.assigned_to: dict[int, ast.expr] = {}        # id(value) -> target
         self.returned: set[int] = set()
+        self.classes: dict[str, _Scope] = {}
 
     # ---- imports
 
@@ -272,6 +288,11 @@ class _Collector(ast.NodeVisitor):
         for item in (*node.decorator_list, *node.bases, *node.keywords):
             self.visit(item)
         outer, self.scope = self.scope, _Scope(self.scope, "class")
+        for base in node.bases:
+            # A base class is always defined earlier, so this cannot loop.
+            if isinstance(base, ast.Name) and base.id in self.classes:
+                self.classes[base.id].subclasses.append(self.scope)
+        self.classes[node.name] = self.scope
         self._body(node.body)
         self.scope = outer
 
@@ -401,6 +422,7 @@ class CryptoScanner:
         self.filename = filename
         self.findings: list[CryptoFinding] = []
         self.file = _Collector()
+        self._known: dict[tuple, object] = {}       # answers already worked out
 
     def visit(self, tree: ast.AST):
         self.file.visit(tree)
@@ -455,11 +477,17 @@ class CryptoScanner:
         name, owner = _variable(node, scope)
         if owner is None or depth > MAX_DEPTH:
             return None
-        found = {
-            None if value is None else resolve(value, owner, depth + 1)
-            for value in owner.names.get(name, ())
-        }
-        return found.pop() if len(found) == 1 else None
+        # The first entry also stops names that refer to each other
+        # (a = b; b = a) from looping.
+        key = (resolve.__name__, id(owner), name)
+        if key not in self._known:
+            self._known[key] = None
+            found = {
+                None if value is None else resolve(value, holder, depth + 1)
+                for value, holder in owner.values(name)
+            }
+            self._known[key] = found.pop() if len(found) == 1 else None
+        return self._known[key]
 
     def _integer(self, node, scope: _Scope, depth: int = 0) -> Optional[int]:
         if isinstance(node, ast.Constant):
@@ -545,12 +573,19 @@ class CryptoScanner:
         if owner is None:
             return None
 
+        key = ("type", id(owner), name)
+        if key not in self._known:
+            self._known[key] = None
+            self._known[key] = self._variable_type(name, owner, scope, depth)
+        return self._known[key]
+
+    def _variable_type(self, name, owner, scope, depth) -> Optional[KeyType]:
         types = self._stated_types(name, owner, scope)
         if not types:
-            for value in owner.names.get(name, ()):
+            for value, holder in owner.values(name):
                 if isinstance(value, ast.Constant) and value.value is None:
                     continue                                # key = None, set later
-                found = value and self._key_type(value, owner, depth + 1)
+                found = value and self._key_type(value, holder, depth + 1)
                 if not found:
                     return None                             # could be anything
                 types.add(found)

@@ -19,6 +19,7 @@ cannot exhaust Python's recursion limit.
 """
 
 import re
+from bisect import bisect_left, bisect_right
 from functools import lru_cache
 from typing import NamedTuple, Optional
 
@@ -170,6 +171,13 @@ POSSIBLE_USAGES = {
 }
 PURPOSE_OF_USAGE = {SIGN: SIG, KEX: KEM, ENC: KEM}
 
+# Every OpenSSL function this scanner knows by name.
+KNOWN_FUNCTIONS = (
+    set(RULES) | set(CTX_CREATORS) | set(RAW_KEY_LOADERS) | set(CTX_FROM_KEY)
+    | set(CURVE_CREATORS) | EC_KEY_SETTERS | set(KEY_WRAPPERS)
+    | {"EC_KEY_generate_key", "EVP_PKEY_Q_keygen"}
+)
+
 NID_FROM_STRING = {
     "OBJ_sn2nid", "OBJ_ln2nid", "OBJ_txt2nid", "EC_curve_nist2nid",
 }
@@ -298,6 +306,7 @@ class _Scope:
 
 class _Call(NamedTuple):
     name: str
+    start: int
     node: object
     arguments: list
     scope: _Scope
@@ -324,6 +333,8 @@ def _unwrap(node):
             node = node.child_by_field_name("value")
         elif node.type == "pointer_expression":
             node = node.child_by_field_name("argument")
+        elif node.type == "parameter_declaration":      # see _misread_call
+            node = node.child_by_field_name("type")
         else:
             break
     return node
@@ -338,7 +349,8 @@ def _variable(node) -> Optional[str]:
                 or _text(function.child_by_field_name("field")) != "get"):
             return None
         node = function.child_by_field_name("argument")
-    if node is None or node.type not in ("identifier", "field_expression"):
+    if node is None or node.type not in (
+            "identifier", "type_identifier", "field_expression"):
         return None
     if node.end_byte - node.start_byte > MAX_NAME_BYTES:
         return None
@@ -396,6 +408,20 @@ class _Collector:
                 if node.children and node.children[0].type == "&":
                     self._forget(node.child_by_field_name("argument"), scope)
 
+            elif kind == "function_declarator":
+                # `Ptr key(EVP_RSA_gen(bits));` - see _misread_call.
+                name = _declared_name(node.child_by_field_name("declarator"))
+                parameters = node.child_by_field_name("parameters")
+                if name and parameters is not None and parameters.named_children:
+                    targets = {parameters.id: name}
+
+            elif kind == "parameter_list" and target:
+                targets = {node.named_children[0].id: target}
+
+            elif kind == "parameter_declaration" and self._misread_call(
+                    node, scope, target):
+                pass
+
             elif kind in ("parameter_declaration", "optional_parameter_declaration",
                           "for_range_loop"):
                 name = _declared_name(node.child_by_field_name("declarator"))
@@ -439,7 +465,28 @@ class _Collector:
             name = name[2:]
         items = [a for a in arguments.named_children if a.type != "comment"]
         self.calls.append(_Call(
-            name, node, items, scope, target, _variable(items[0]) if items else None))
+            name, node.start_byte, node, items, scope, target, _variable(items[0]) if items else None))
+
+    def _misread_call(self, node, scope: _Scope, target: Optional[str]) -> bool:
+        """
+        `Ptr key(EVP_RSA_gen(bits));` creates a variable, but its grammar also
+        allows "a function called key", and the parser picks that.  OpenSSL's
+        functions are never types, so their names settle which one is meant.
+        """
+        function = node.child_by_field_name("type")
+        declarator = node.child_by_field_name("declarator")
+        if (function is None or function.type != "type_identifier"
+                or declarator is None
+                or declarator.type != "abstract_function_declarator"
+                or function.end_byte - function.start_byte > MAX_NAME_BYTES
+                or _text(function) not in KNOWN_FUNCTIONS):
+            return False
+        parameters = declarator.child_by_field_name("parameters")
+        items = [p for p in parameters.named_children if p.type != "comment"]
+        self.calls.append(_Call(
+            _text(function), node.start_byte, node, items, scope, target,
+            _variable(items[0]) if items else None))
+        return True
 
     @staticmethod
     def _assignment(node, kind: str, scope: _Scope) -> dict[int, str]:
@@ -515,6 +562,10 @@ def _parse_integer(text: str) -> Optional[int]:
         return None
 
 
+def _start(call: _Call) -> int:
+    return call.start
+
+
 class _Analyser:
 
     def __init__(self, collected: _Collector, filename: str, source: bytes):
@@ -523,7 +574,10 @@ class _Analyser:
         self.source = source
         self.ascii = source.isascii()
         self.findings: list[CryptoFinding] = []
-        self.calls = sorted(collected.calls, key=lambda c: c.node.start_byte)
+        self.calls = sorted(collected.calls, key=lambda c: c.start)
+
+        self.resolved: dict[tuple, object] = {}
+        self.key_algorithms: dict[tuple, Optional[Algorithm]] = {}
 
         # Calls grouped by function, and by function and first argument.
         self.by_receiver: dict[tuple, list[_Call]] = {}
@@ -591,17 +645,23 @@ class _Analyser:
                     and _text(function) in NID_FROM_STRING):
                 return self._resolve(arguments.named_children[0], scope, depth + 1)
             return None
-        if node.type == "identifier":
+        if node.type in ("identifier", "type_identifier"):
             return self._resolve_name(_text(node), scope, depth)
         return None
 
     def _resolve_name(self, name: str, scope: _Scope, depth: int):
         for holder in (scope, self.file.file_scope):
             if name in holder.names:
-                # Every assignment must agree, otherwise the value is unknown.
-                found = {self._resolve(value, holder, depth + 1)
-                         for value in holder.names[name]}
-                return found.pop() if len(found) == 1 else None
+                # Remember each answer.  The first entry also stops names that
+                # refer to each other (a = b; b = a) from looping.
+                key = (id(holder), name)
+                if key not in self.resolved:
+                    self.resolved[key] = None
+                    # Every assignment must agree, or the value is unknown.
+                    found = {self._resolve(value, holder, depth + 1)
+                             for value in holder.names[name]}
+                    self.resolved[key] = found.pop() if len(found) == 1 else None
+                return self.resolved[key]
         if name in self.file.macros:
             found = {self._resolve_macro(text, depth + 1)
                      for text in self.file.macros[name]}
@@ -673,9 +733,10 @@ class _Analyser:
         created = self.by_target.get((id(call.scope), call.receiver), ())
         if any(c.name in CURVE_CREATORS for c in created):
             return
-        steps = [c for c in self.by_receiver.get((id(call.scope), call.receiver), ())
-                 if c.name == "EC_KEY_generate_key" or c.name in EC_KEY_SETTERS]
-        if steps and steps[0] is not call:
+        first = next(
+            (c for c in self.by_receiver.get((id(call.scope), call.receiver), ())
+             if c.name == "EC_KEY_generate_key" or c.name in EC_KEY_SETTERS), call)
+        if first is not call:
             return
         self._add(call.node, "ECC", "OpenSSL", None, None, f"{call.name}(...)",
                   GEN if call.name == "EC_KEY_generate_key" else LOAD, UNKNOWN)
@@ -692,7 +753,6 @@ class _Analyser:
     def _later_calls(self, call: _Call, creators) -> list[_Call]:
         """Uses of the variable `call` fills, until it is filled again."""
         key = (id(call.scope), call.target)
-        start = call.node.start_byte
         if call.target:
             uses = self.by_receiver.get(key, ())
             refills = [c for c in self.by_target.get(key, ()) if c.name in creators]
@@ -703,10 +763,12 @@ class _Analyser:
             if creators is not CTX_CREATORS or len(refills) != 1:
                 return []
             uses = [c for c in self.calls if c.scope is call.scope]
-        end = min((c.node.start_byte for c in refills if c.node.start_byte > start),
-                  default=None)
-        return [c for c in uses if c.node.start_byte > start
-                and (end is None or c.node.start_byte < end)]
+
+        # Both lists are in source order, so jump to the part after `call`.
+        at = bisect_right(refills, call.start, key=_start)
+        end = refills[at].start if at < len(refills) else float("inf")
+        return uses[bisect_right(uses, call.start, key=_start):
+                    bisect_left(uses, end, key=_start)]
 
     def _context(self, call: _Call):
         found = self._algorithm(call, CTX_CREATORS[call.name])
@@ -726,11 +788,17 @@ class _Analyser:
 
     # ---- operations: reported only when the key's algorithm is known
 
-    def _key_algorithm(self, scope: _Scope, variable: Optional[str],
-                       depth: int = 0) -> Optional[Algorithm]:
+    def _key_algorithm(self, scope: _Scope,
+                       variable: Optional[str]) -> Optional[Algorithm]:
         """The algorithm of an EVP_PKEY variable, from what was put in it."""
-        if variable is None or depth > MAX_DEPTH:
+        if variable is None:
             return None
+        key = (id(scope), variable)
+        if key not in self.key_algorithms:
+            self.key_algorithms[key] = self._find_key_algorithm(scope, variable)
+        return self.key_algorithms[key]
+
+    def _find_key_algorithm(self, scope: _Scope, variable: str) -> Optional[Algorithm]:
         found = set()
         for call in self.by_target.get((id(scope), variable), ()):
             rule = RULES.get(call.name)
