@@ -2,7 +2,7 @@
 //
 // The Python side (backend/) scans code and writes a policy such as
 //
-//     crypto_mode: PQC_HYBRID
+//     crypto_mode: PQC_HYBRID      # or CLASSICAL, or PQC_ONLY
 //     pqc:
 //       algorithm: ML-KEM-768
 //     classical:
@@ -13,15 +13,17 @@
 // so the application never names an algorithm itself.  Changing the policy
 // file changes the algorithm; no application code changes.
 //
-// !!! WARNING - DEMONSTRATION ONLY !!!
-// The providers in this file (ToyClassicalKem, ToyPqcKem) are NOT secure.
-// They use a toy hash so the project builds with no dependencies and the
-// agility logic (policy -> provider -> hybrid combination) can be tested.
-// For real use, implement KemProvider on top of OpenSSL (classical) and
-// liboqs (ML-KEM-768); the rest of the shim does not need to change.
+// All cryptography comes from OpenSSL 3.5 or later.  This is still a student
+// project: the way it combines algorithms has not been independently reviewed.
+//
+// C callers and the PQ_KEM_* functions: see pq_kem.h.
 #pragma once
 
+#include <openssl/crypto.h>
+
+#include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <memory>
 #include <stdexcept>
 #include <string>
@@ -29,14 +31,37 @@
 
 namespace pqc_shim {
 
-using Bytes = std::vector<std::uint8_t>;
+// Wipes memory before releasing it, so secrets do not linger on the heap.
+template <typename T>
+struct CleansingAllocator {
+    using value_type = T;
+    CleansingAllocator() = default;
+    template <typename U>
+    CleansingAllocator(const CleansingAllocator<U>&) noexcept {}
+    T* allocate(std::size_t n) { return std::allocator<T>().allocate(n); }
+    void deallocate(T* p, std::size_t n) noexcept {
+        OPENSSL_cleanse(p, n * sizeof(T));
+        std::allocator<T>().deallocate(p, n);
+    }
+};
+template <typename T, typename U>
+bool operator==(const CleansingAllocator<T>&, const CleansingAllocator<U>&) { return true; }
+template <typename T, typename U>
+bool operator!=(const CleansingAllocator<T>&, const CleansingAllocator<U>&) { return false; }
 
-enum class Mode { Classical, PqcHybrid };
+using Bytes = std::vector<std::uint8_t>;
+using SecretBytes = std::vector<std::uint8_t, CleansingAllocator<std::uint8_t>>;
+
+// ------------------------------------------------------------------ policy
+enum class Mode { Classical, PqcHybrid, PqcOnly };
 
 struct Policy {
     Mode mode = Mode::Classical;
     std::string pqc_algorithm = "ML-KEM-768";
     bool classical_enabled = true;
+    // What to do when the post-quantum algorithm is NOT AVAILABLE on this
+    // machine: true = use the classical one and say so, false = refuse to
+    // start.  It is never used because an operation failed.
     bool fallback = false;
 };
 
@@ -45,8 +70,14 @@ public:
     using std::runtime_error::runtime_error;
 };
 
+// An OpenSSL call failed (for example, a malformed key).
+class CryptoError : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
+};
+
 // Parse the small YAML subset written by the backend. Throws PolicyError on
-// an unknown crypto_mode or when crypto_mode is missing.
+// a missing or unknown crypto_mode, an unknown algorithm, or a bad boolean.
 Policy parse_policy(const std::string& yaml_text);
 
 // Read and parse a policy file. Throws PolicyError if it cannot be read.
@@ -54,67 +85,100 @@ Policy load_policy(const std::string& path);
 
 std::string to_string(Mode mode);
 
+// --------------------------------------------------------------------- KEM
 struct KeyPair {
     Bytes public_key;
-    Bytes secret_key;
+    SecretBytes secret_key;
 };
 
 struct Encapsulation {
     Bytes ciphertext;
-    Bytes shared_secret;
+    SecretBytes shared_secret;
+};
+
+struct KemSizes {
+    std::size_t public_key;
+    std::size_t secret_key;
+    std::size_t ciphertext;
+    std::size_t shared_secret;
 };
 
 // Key-encapsulation interface every algorithm implements.
+//
+// Inputs of the wrong length throw std::invalid_argument.  A ciphertext that
+// was tampered with may throw CryptoError OR return a different secret:
+// ML-KEM does the latter on purpose (FIPS 203 "implicit rejection"), so the
+// application must use the secret with authenticated encryption to notice.
 class KemProvider {
 public:
     virtual ~KemProvider() = default;
     virtual std::string name() const = 0;
+    virtual KemSizes sizes() const = 0;
     virtual KeyPair generate_keypair() = 0;
     virtual Encapsulation encapsulate(const Bytes& public_key) = 0;
-    virtual Bytes decapsulate(const Bytes& secret_key, const Bytes& ciphertext) = 0;
+    virtual SecretBytes decapsulate(const SecretBytes& secret_key,
+                                    const Bytes& ciphertext) = 0;
 };
 
-// Stand-ins for a classical KEM (e.g. ECDH) and ML-KEM-768. NOT SECURE.
-class ToyClassicalKem : public KemProvider {
+// ECDH on P-256 used as a KEM: the "ciphertext" is a one-time public key.
+// The secret is HKDF-SHA256 over the ECDH result, bound to both public keys.
+class EcdhP256Kem : public KemProvider {
 public:
-    std::string name() const override { return "toy-classical"; }
+    std::string name() const override { return "ECDH-P256"; }
+    KemSizes sizes() const override { return {65, 32 + 65, 65, 32}; }
     KeyPair generate_keypair() override;
     Encapsulation encapsulate(const Bytes& public_key) override;
-    Bytes decapsulate(const Bytes& secret_key, const Bytes& ciphertext) override;
+    SecretBytes decapsulate(const SecretBytes& secret_key, const Bytes& ciphertext) override;
 };
 
-class ToyPqcKem : public KemProvider {
+// ML-KEM-768 (NIST FIPS 203), implemented by OpenSSL.
+class MlKem768 : public KemProvider {
 public:
-    explicit ToyPqcKem(std::string algorithm = "ML-KEM-768")
-        : algorithm_(std::move(algorithm)) {}
-    std::string name() const override { return "toy-" + algorithm_; }
+    std::string name() const override { return "ML-KEM-768"; }
+    KemSizes sizes() const override { return {1184, 2400, 1088, 32}; }
     KeyPair generate_keypair() override;
     Encapsulation encapsulate(const Bytes& public_key) override;
-    Bytes decapsulate(const Bytes& secret_key, const Bytes& ciphertext) override;
+    SecretBytes decapsulate(const SecretBytes& secret_key, const Bytes& ciphertext) override;
 
-private:
-    std::string algorithm_;
+    // False when the installed OpenSSL has no ML-KEM (older than 3.5).
+    static bool available();
 };
 
-// Runs both KEMs and combines the two shared secrets, so the result stays
-// safe as long as EITHER algorithm is unbroken.
+// Runs both KEMs and derives one secret from the two, with the aim that it
+// stays safe as long as EITHER algorithm is unbroken.
+//
+// NOTE: this combination is this project's own construction (HKDF-SHA256 over
+// both secrets and both ciphertexts).  It is NOT the X25519MLKEM768 hybrid
+// used in TLS and cannot talk to it.  Use the TLS one for network traffic.
 class HybridKem : public KemProvider {
 public:
-    HybridKem(std::unique_ptr<KemProvider> classical,
-              std::unique_ptr<KemProvider> pqc);
+    HybridKem(std::unique_ptr<KemProvider> classical, std::unique_ptr<KemProvider> pqc);
     std::string name() const override;
+    KemSizes sizes() const override;
     KeyPair generate_keypair() override;
     Encapsulation encapsulate(const Bytes& public_key) override;
-    Bytes decapsulate(const Bytes& secret_key, const Bytes& ciphertext) override;
+    SecretBytes decapsulate(const SecretBytes& secret_key, const Bytes& ciphertext) override;
 
 private:
+    SecretBytes combine(const SecretBytes& classical_secret, const SecretBytes& pqc_secret,
+                        const Bytes& ciphertext) const;
     std::unique_ptr<KemProvider> classical_;
     std::unique_ptr<KemProvider> pqc_;
 };
 
-// Choose a provider from the policy: Classical -> classical KEM,
-// PqcHybrid -> hybrid KEM. Throws PolicyError if the policy disables the
-// classical algorithm in hybrid mode (a hybrid needs both halves).
-std::unique_ptr<KemProvider> make_provider(const Policy& policy);
+// --------------------------------------------------------------- selection
+struct Selection {
+    std::unique_ptr<KemProvider> provider;
+    bool fell_back = false;   // true: policy wanted PQC but got classical
+    std::string notice;       // non-empty when fell_back; show it to the user
+};
+
+// Makes the post-quantum provider, or returns nullptr if it is unavailable.
+using PqcFactory = std::function<std::unique_ptr<KemProvider>(const std::string& algorithm)>;
+std::unique_ptr<KemProvider> default_pqc_factory(const std::string& algorithm);
+
+// Choose a provider from the policy.  Throws PolicyError when the policy
+// contradicts itself, or when PQC is unavailable and fallback is false.
+Selection select_provider(const Policy& policy, const PqcFactory& pqc = default_pqc_factory);
 
 }  // namespace pqc_shim
