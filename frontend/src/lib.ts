@@ -121,9 +121,13 @@ export function round2(n: number): number {
 }
 
 /** Plain-language verdict for the timeline. */
-export function verdict(a: Assessment, scanned: boolean): string {
+export function verdict(
+  a: Assessment,
+  scanned: boolean,
+  idle = "Run the demo to count the keys you would have to replace.",
+): string {
   if (!scanned) {
-    return "Run the demo to count the keys you would have to replace.";
+    return idle;
   }
   if (a.at_risk) {
     return `Exposed for ${plural(a.exposure_years, "year")}: the data would still matter after quantum computers can read it.`;
@@ -147,4 +151,9 @@ export function download(filename: string, text: string, type = "text/plain") {
   link.download = filename;
   link.click();
   URL.revokeObjectURL(url);
+}
+
+/** Quantum-vulnerable findings of one scan, tagged with the file they came from. */
+export function vulnerableOf(components: Component[], file: string): Component[] {
+  return components.filter((c) => c.quantum_vulnerable).map((c) => ({ ...c, file }));
 }

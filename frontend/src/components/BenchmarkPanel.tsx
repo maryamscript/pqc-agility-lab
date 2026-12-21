@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { benchmark } from "../api";
-import type { BenchmarkResponse } from "../types";
+import { useShared } from "../state";
 
 const NAMES: Record<string, string> = {
   python: "Python scanner",
@@ -13,9 +13,10 @@ function prettyName(raw: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-export default function BenchmarkView() {
+/** Runs the backend benchmark and shows accuracy, speed and known blind spots. */
+export function BenchmarkPanel() {
+  const { benchmark: cached, setBenchmark } = useShared();
   const [includeCrypto, setIncludeCrypto] = useState(false);
-  const [data, setData] = useState<{ result: BenchmarkResponse; ms: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -23,30 +24,24 @@ export default function BenchmarkView() {
     setBusy(true);
     setError(null);
     try {
-      setData(await benchmark(includeCrypto));
+      setBenchmark(await benchmark(includeCrypto));
     } catch (e) {
-      setData(null);
       setError((e as Error).message);
     } finally {
       setBusy(false);
     }
   }
 
-  const result = data?.result;
+  const result = cached?.result;
   const sizes = result ? Array.from(new Set(result.throughput.map((r) => r.keys))) : [];
   const scanners = result ? Object.keys(result.accuracy.by_scanner) : [];
-  const slowest = result ? Math.max(...result.throughput.map((r) => r.median_ms)) : 1;
 
   return (
-    <div className="single">
-      <h1 className="page-title">How accurate and how fast is the scanner?</h1>
-      <p className="sub">
-        Runs the built-in benchmark on the backend: a small set of labelled code snippets for accuracy, and generated
-        files of growing size for speed.
-      </p>
-
+    <div>
       <div className="toolbar">
-        <button className="primary" onClick={run} disabled={busy}>{busy ? "Running benchmark" : "Run benchmark"}</button>
+        <button className="primary" onClick={run} disabled={busy}>
+          {busy ? "Running checks" : result ? "Run the checks again" : "Run the checks"}
+        </button>
         <label className="check-row">
           <input type="checkbox" checked={includeCrypto} onChange={(e) => setIncludeCrypto(e.target.checked)} />
           Also time RSA and elliptic-curve key generation (a few seconds longer)
@@ -58,10 +53,9 @@ export default function BenchmarkView() {
       {result && (
         <div className="bench" aria-live="polite">
           <section>
-            <h2>Accuracy</h2>
+            <h3>Accuracy</h3>
             <p className="sub">
-              {result.accuracy.cases} labelled snippets. Precision is how many reported keys were real; recall is how
-              many real keys were found.
+              {result.accuracy.cases} labelled snippets. Precision is how many reported keys were real, recall is how many real keys were found.
             </p>
             <table>
               <thead>
@@ -75,21 +69,21 @@ export default function BenchmarkView() {
                       <th scope="row">{NAMES[s] ?? s}</th>
                       <td>{a.tp}</td><td>{a.fn}</td><td>{a.fp}</td>
                       <td>{a.precision.toFixed(2)}</td>
-                      <td><span className="meter"><span style={{ width: `${a.recall * 100}%` }} /></span>{a.recall.toFixed(2)}</td>
+                      <td>{a.recall.toFixed(2)}</td>
                     </tr>
                   );
                 })}
               </tbody>
             </table>
             <p className="note">
-              These snippets were written by the same team as the scanners, so this is a regression check, not proof
-              of accuracy on real-world code. The basic C/C++ scanner misses keys because it only knows two OpenSSL calls.
+              The same team wrote the snippets and the scanners, so this is a regression check, not proof of real-world
+              accuracy. The basic C/C++ scanner knows only two OpenSSL calls.
             </p>
           </section>
 
           <section>
-            <h2>Speed</h2>
-            <p className="sub">Median time to scan a file, in milliseconds, as the number of keys grows.</p>
+            <h3>Speed</h3>
+            <p className="sub">Median milliseconds to scan one file as it grows.</p>
             <table>
               <thead>
                 <tr><th>Scanner</th>{sizes.map((k) => <th key={k}>{k.toLocaleString()} keys</th>)}</tr>
@@ -103,10 +97,7 @@ export default function BenchmarkView() {
                       return (
                         <td key={k}>
                           {row ? (
-                            <>
-                              <span className="meter slow"><span style={{ width: `${Math.max(2, (row.median_ms / slowest) * 100)}%` }} /></span>
-                              {row.median_ms.toFixed(1)}
-                            </>
+                            (row.median_ms < 1 ? row.median_ms.toFixed(2) : row.median_ms.toFixed(1))
                           ) : "-"}
                         </td>
                       );
@@ -118,12 +109,11 @@ export default function BenchmarkView() {
           </section>
 
           <section>
-            <h2>What the scanners cannot see</h2>
+            <h3>What the scanners cannot see</h3>
             <ul className="limits">
               {result.accuracy.known_limitations.map((l) => (
                 <li key={l.name}>
-                  <strong>{prettyName(l.name)}.</strong> {l.why}
-                  {l.handled_correctly ? " (Now handled.)" : ""}
+                  <strong>{prettyName(l.name)}.</strong> {l.why}{l.handled_correctly ? " (Now handled.)" : ""}
                 </li>
               ))}
             </ul>
@@ -131,7 +121,7 @@ export default function BenchmarkView() {
 
           {result.crypto && (
             <section>
-              <h2>Key generation time</h2>
+              <h3>Key generation time</h3>
               <table>
                 <thead><tr><th>Operation</th><th>Median</th></tr></thead>
                 <tbody>
@@ -146,9 +136,7 @@ export default function BenchmarkView() {
             </section>
           )}
 
-          <p className="muted">
-            Measured on {result.environment.platform}, Python {result.environment.python}. Timings change from machine to machine.
-          </p>
+          <p className="muted">Measured on {result.environment.platform}, Python {result.environment.python}.</p>
         </div>
       )}
     </div>

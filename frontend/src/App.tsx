@@ -1,24 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
 import { health, START_BACKEND_HINT } from "./api";
-import BenchmarkView from "./views/BenchmarkView";
-import DemoView from "./views/DemoView";
-import ScannerView from "./views/ScannerView";
+import { NAV, hrefFor, parseHash, titleFor, type Route } from "./routes";
+import { SharedProvider } from "./state";
+import HomeView from "./views/HomeView";
+import ShowcaseView from "./views/ShowcaseView";
+import ToolView from "./views/ToolView";
 
-type Route = "demo" | "scanner" | "benchmark";
-
-const ROUTES: { id: Route; label: string }[] = [
-  { id: "demo", label: "Demo" },
-  { id: "scanner", label: "Scan code" },
-  { id: "benchmark", label: "Benchmark" },
-];
-
-function routeFromHash(): Route {
-  const id = window.location.hash.replace(/^#\/?/, "");
-  return ROUTES.some((r) => r.id === id) ? (id as Route) : "demo";
-}
+const REPO = "https://github.com/maryamscript/pqc-agility-lab";
 
 export default function App() {
-  const [route, setRoute] = useState<Route>(routeFromHash());
+  const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash));
   const [online, setOnline] = useState<boolean | null>(null);
 
   const check = useCallback(() => {
@@ -26,7 +17,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const onHash = () => setRoute(routeFromHash());
+    const onHash = () => setRoute(parseHash(window.location.hash));
     window.addEventListener("hashchange", onHash);
     window.addEventListener("focus", check);
     check();
@@ -36,14 +27,26 @@ export default function App() {
     };
   }, [check]);
 
+  // Each page gets its own title and starts at the top.
+  useEffect(() => {
+    document.title = titleFor(route);
+    window.scrollTo({ top: 0 });
+  }, [route.page, route.tab]); // eslint-disable-line react-hooks/exhaustive-deps
+
   return (
-    <>
+    <SharedProvider>
+      <a className="skip" href="#content" onClick={(e) => { e.preventDefault(); document.getElementById("content")?.focus(); }}>
+        Skip to content
+      </a>
+
       <header className="top">
         <div className="wrap top-inner">
-          <a className="brand" href="#/demo">PQC Agility Lab</a>
+          <a className="brand" href={hrefFor("home")}>PQC Agility Lab</a>
           <nav aria-label="Main">
-            {ROUTES.map((r) => (
-              <a key={r.id} href={`#/${r.id}`} aria-current={route === r.id ? "page" : undefined}>{r.label}</a>
+            {NAV.map((item) => (
+              <a key={item.page} href={hrefFor(item.page)} aria-current={route.page === item.page ? "page" : undefined}>
+                {item.label}
+              </a>
             ))}
           </nav>
           <p className="status" role="status">
@@ -53,7 +56,7 @@ export default function App() {
         </div>
       </header>
 
-      {online === false && (
+      {online === false && route.page !== "home" && (
         <div className="offline" role="alert">
           <div className="wrap">
             <span>{START_BACKEND_HINT}</span>
@@ -62,11 +65,18 @@ export default function App() {
         </div>
       )}
 
-      <main className="wrap">
-        {route === "demo" && <DemoView />}
-        {route === "scanner" && <ScannerView />}
-        {route === "benchmark" && <BenchmarkView />}
+      <main id="content" className="wrap" tabIndex={-1}>
+        {route.page === "home" && <HomeView />}
+        {route.page === "tool" && <ToolView tab={route.tab} />}
+        {route.page === "showcase" && <ShowcaseView />}
       </main>
-    </>
+
+      <footer className="foot">
+        <div className="wrap foot-inner">
+          <span>PQC Agility Lab, a senior project prototype</span>
+          <a href={REPO} target="_blank" rel="noreferrer">Source code on GitHub</a>
+        </div>
+      </footer>
+    </SharedProvider>
   );
 }

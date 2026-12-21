@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   aggregate, buildSchedule, keyLabel, languageOf, migratedCount, migratedKeys, mosca,
-  plural, rankComponents, verdict, yearsNeeded,
+  plural, rankComponents, verdict, vulnerableOf, yearsNeeded,
 } from "./lib";
 import type { Component, FileScan, Level } from "./types";
 
@@ -137,6 +137,15 @@ describe("mosca", () => {
   });
 });
 
+describe("vulnerableOf", () => {
+  it("keeps only vulnerable findings and tags them with the file", () => {
+    const safe = { ...comp("x", 1, 2), quantum_vulnerable: false };
+    const result = vulnerableOf([comp("", 3, 35), safe], "a/b.py");
+    expect(result).toHaveLength(1);
+    expect(result[0].file).toBe("a/b.py");
+  });
+});
+
 describe("wording", () => {
   it("pluralises", () => {
     expect(plural(1, "year")).toBe("1 year");
@@ -145,6 +154,7 @@ describe("wording", () => {
   });
   it("explains the verdict in plain language", () => {
     expect(verdict(mosca(10, 5, 20), false)).toMatch(/Run the demo/);
+    expect(verdict(mosca(10, 5, 20), false, "Scan first.")).toBe("Scan first.");
     expect(verdict(mosca(10, 8, 15), true)).toMatch(/Exposed for 3 years/);
     expect(verdict(mosca(10, 5, 15), true)).toMatch(/Just in time/);
     expect(verdict(mosca(10, 2, 20), true)).toMatch(/Safe with 8 years to spare/);

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Assessment } from "../types";
 import { plural } from "../lib";
 
@@ -17,7 +17,6 @@ const BAR_H = 34;
  * computers can break RSA and ECC. Crossing the line means exposure.
  */
 export function ExposureTimeline({ a, scanned }: { a: Assessment; scanned: boolean }) {
-  const hatch = useId();
   const wrap = useRef<HTMLDivElement>(null);
   const [W, setW] = useState(600);
 
@@ -69,13 +68,6 @@ export function ExposureTimeline({ a, scanned }: { a: Assessment; scanned: boole
   return (
     <div ref={wrap} className="timeline-wrap">
     <svg className="timeline" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={description}>
-      <defs>
-        <pattern id={hatch} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="7" height="7" fill="var(--danger-soft)" />
-          <line x1="0" y1="0" x2="0" y2="7" stroke="var(--danger)" strokeWidth="2.4" />
-        </pattern>
-      </defs>
-
       {/* axis */}
       <line x1={x(0)} x2={x(span)} y1={AXIS_Y} y2={AXIS_Y} className="axis" />
       {ticks.map((t) => (
@@ -92,12 +84,12 @@ export function ExposureTimeline({ a, scanned }: { a: Assessment; scanned: boole
       <line className="crqc" x1={x(crqc)} x2={x(crqc)} y1="30" y2={AXIS_Y} />
 
       {/* migration, then the time the data must stay secret */}
-      <rect className="seg seg-migration" x={x(0)} y={BAR_Y} width={Math.max(0, x(migration) - x(0))} height={BAR_H} rx="5" />
-      <rect className="seg seg-secret" x={x(migration)} y={BAR_Y} width={Math.max(0, x(total) - x(migration))} height={BAR_H} rx="5" />
+      <rect className="seg seg-migration" x={x(0)} y={BAR_Y} width={Math.max(0, x(migration) - x(0))} height={BAR_H} rx="4" />
+      <rect className="seg seg-secret" x={x(migration)} y={BAR_Y} width={Math.max(0, x(total) - x(migration))} height={BAR_H} rx="4" />
 
       {/* exposure or margin */}
       {a.at_risk && (
-        <rect className="seg" x={x(crqc)} y={BAR_Y + BAR_H + 8} width={Math.max(0, x(total) - x(crqc))} height="14" rx="3" fill={`url(#${hatch})`} />
+        <rect className="seg seg-exposed" x={x(crqc)} y={BAR_Y + BAR_H + 8} width={Math.max(0, x(total) - x(crqc))} height="14" rx="3" />
       )}
       {!a.at_risk && scanned && (
         <rect className="seg seg-margin" x={x(total)} y={BAR_Y + BAR_H + 8} width={Math.max(0, x(crqc) - x(total))} height="14" rx="3" />
