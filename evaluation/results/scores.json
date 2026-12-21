@@ -302,6 +302,112 @@
       0.097
      ]
     }
+   },
+   "new": {
+    "paramiko": {
+     "rows": 49,
+     "tp": 14,
+     "fp": 0,
+     "fn": 5,
+     "tn": 30,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.785,
+      1.0
+     ],
+     "recall": 0.737,
+     "recall_ci95": [
+      0.512,
+      0.882
+     ],
+     "f1": 0.848,
+     "f1_ci95": [
+      0.686,
+      0.963
+     ]
+    },
+    "pyjwt": {
+     "rows": 50,
+     "tp": 4,
+     "fp": 0,
+     "fn": 3,
+     "tn": 43,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.51,
+      1.0
+     ],
+     "recall": 0.571,
+     "recall_ci95": [
+      0.25,
+      0.842
+     ],
+     "f1": 0.727,
+     "f1_ci95": [
+      0.286,
+      1.0
+     ]
+    },
+    "libssh2": {
+     "rows": 49,
+     "tp": 5,
+     "fp": 0,
+     "fn": 16,
+     "tn": 28,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.566,
+      1.0
+     ],
+     "recall": 0.238,
+     "recall_ci95": [
+      0.106,
+      0.451
+     ],
+     "f1": 0.385,
+     "f1_ci95": [
+      0.105,
+      0.6
+     ]
+    },
+    "mosquitto": {
+     "rows": 22,
+     "tp": 0,
+     "fp": 0,
+     "fn": 16,
+     "tn": 6,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.194
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "ALL": {
+     "rows": 170,
+     "tp": 23,
+     "fp": 0,
+     "fn": 40,
+     "tn": 107,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.857,
+      1.0
+     ],
+     "recall": 0.365,
+     "recall_ci95": [
+      0.257,
+      0.489
+     ],
+     "f1": 0.535,
+     "f1_ci95": [
+      0.4,
+      0.653
+     ]
+    }
    }
   },
   "supported": {
@@ -604,6 +710,112 @@
       0.15
      ]
     }
+   },
+   "new": {
+    "paramiko": {
+     "rows": 45,
+     "tp": 14,
+     "fp": 0,
+     "fn": 1,
+     "tn": 30,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.785,
+      1.0
+     ],
+     "recall": 0.933,
+     "recall_ci95": [
+      0.702,
+      0.988
+     ],
+     "f1": 0.966,
+     "f1_ci95": [
+      0.875,
+      1.0
+     ]
+    },
+    "pyjwt": {
+     "rows": 50,
+     "tp": 4,
+     "fp": 0,
+     "fn": 3,
+     "tn": 43,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.51,
+      1.0
+     ],
+     "recall": 0.571,
+     "recall_ci95": [
+      0.25,
+      0.842
+     ],
+     "f1": 0.727,
+     "f1_ci95": [
+      0.286,
+      1.0
+     ]
+    },
+    "libssh2": {
+     "rows": 40,
+     "tp": 5,
+     "fp": 0,
+     "fn": 7,
+     "tn": 28,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.566,
+      1.0
+     ],
+     "recall": 0.417,
+     "recall_ci95": [
+      0.193,
+      0.68
+     ],
+     "f1": 0.588,
+     "f1_ci95": [
+      0.222,
+      0.828
+     ]
+    },
+    "mosquitto": {
+     "rows": 14,
+     "tp": 0,
+     "fp": 0,
+     "fn": 8,
+     "tn": 6,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.324
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "ALL": {
+     "rows": 149,
+     "tp": 23,
+     "fp": 0,
+     "fn": 19,
+     "tn": 107,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.857,
+      1.0
+     ],
+     "recall": 0.548,
+     "recall_ci95": [
+      0.399,
+      0.688
+     ],
+     "f1": 0.708,
+     "f1_ci95": [
+      0.571,
+      0.824
+     ]
+    }
    }
   },
   "keygen": {
@@ -880,6 +1092,100 @@
      "f1_ci95": [
       0.0,
       0.667
+     ]
+    }
+   },
+   "new": {
+    "paramiko": {
+     "rows": 49,
+     "tp": 2,
+     "fp": 0,
+     "fn": 2,
+     "tn": 45,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.342,
+      1.0
+     ],
+     "recall": 0.5,
+     "recall_ci95": [
+      0.15,
+      0.85
+     ],
+     "f1": 0.667,
+     "f1_ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "pyjwt": {
+     "rows": 50,
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "tn": 49,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 1.0,
+     "recall_ci95": [
+      0.207,
+      1.0
+     ],
+     "f1": 1.0,
+     "f1_ci95": null
+    },
+    "libssh2": {
+     "rows": 49,
+     "tp": 0,
+     "fp": 0,
+     "fn": 2,
+     "tn": 47,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.658
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "mosquitto": {
+     "rows": 22,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "tn": 22,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": null,
+     "recall_ci95": null,
+     "f1": null,
+     "f1_ci95": null
+    },
+    "ALL": {
+     "rows": 170,
+     "tp": 3,
+     "fp": 0,
+     "fn": 4,
+     "tn": 163,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.438,
+      1.0
+     ],
+     "recall": 0.429,
+     "recall_ci95": [
+      0.158,
+      0.75
+     ],
+     "f1": 0.6,
+     "f1_ci95": [
+      0.0,
+      0.909
      ]
     }
    }

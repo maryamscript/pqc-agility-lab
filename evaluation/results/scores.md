@@ -20,6 +20,10 @@ Brackets are 95% intervals. TP, FP and FN count sampled statements.
 | old_basic | pyjwt | 26 | 9479 | 4 | 4 | 0 | 0.0563 |
 | old_basic | libssh2 | 138 | 61237 | 2 | 0 | 0 | 0.105 |
 | old_basic | mosquitto | 1041 | 154462 | 0 | 0 | 2 | 0.419 |
+| new | paramiko | 70 | 27711 | 35 | 13 | 0 | 0.1402 |
+| new | pyjwt | 26 | 9479 | 29 | 10 | 0 | 0.0545 |
+| new | libssh2 | 138 | 61237 | 35 | 7 | 0 | 0.1972 |
+| new | mosquitto | 1041 | 154462 | 0 | 0 | 2 | 0.2743 |
 
 ## Accuracy: all
 
@@ -42,6 +46,11 @@ Counts every kind of use, any library.
 | old_basic | libssh2 | 0 | 0 | 21 | n/a | 0.00 (0.00-0.15) | 0.00 |
 | old_basic | mosquitto | 0 | 0 | 16 | n/a | 0.00 (0.00-0.19) | 0.00 |
 | old_basic | ALL | 1 | 0 | 62 | 1.00 (0.21-1.00) | 0.02 (0.00-0.09) | 0.03 (0.00-0.10) |
+| new | paramiko | 14 | 0 | 5 | 1.00 (0.79-1.00) | 0.74 (0.51-0.88) | 0.85 (0.69-0.96) |
+| new | pyjwt | 4 | 0 | 3 | 1.00 (0.51-1.00) | 0.57 (0.25-0.84) | 0.73 (0.29-1.00) |
+| new | libssh2 | 5 | 0 | 16 | 1.00 (0.57-1.00) | 0.24 (0.11-0.45) | 0.39 (0.10-0.60) |
+| new | mosquitto | 0 | 0 | 16 | n/a | 0.00 (0.00-0.19) | 0.00 |
+| new | ALL | 23 | 0 | 40 | 1.00 (0.86-1.00) | 0.36 (0.26-0.49) | 0.54 (0.40-0.65) |
 
 ## Accuracy: supported
 
@@ -64,6 +73,11 @@ Counts every kind of use, only OpenSSL, cryptography and PyCryptodome (plus hard
 | old_basic | libssh2 | 0 | 0 | 12 | n/a | 0.00 (0.00-0.24) | 0.00 |
 | old_basic | mosquitto | 0 | 0 | 8 | n/a | 0.00 (0.00-0.32) | 0.00 |
 | old_basic | ALL | 1 | 0 | 41 | 1.00 (0.21-1.00) | 0.02 (0.00-0.12) | 0.05 (0.00-0.15) |
+| new | paramiko | 14 | 0 | 1 | 1.00 (0.79-1.00) | 0.93 (0.70-0.99) | 0.97 (0.88-1.00) |
+| new | pyjwt | 4 | 0 | 3 | 1.00 (0.51-1.00) | 0.57 (0.25-0.84) | 0.73 (0.29-1.00) |
+| new | libssh2 | 5 | 0 | 7 | 1.00 (0.57-1.00) | 0.42 (0.19-0.68) | 0.59 (0.22-0.83) |
+| new | mosquitto | 0 | 0 | 8 | n/a | 0.00 (0.00-0.32) | 0.00 |
+| new | ALL | 23 | 0 | 19 | 1.00 (0.86-1.00) | 0.55 (0.40-0.69) | 0.71 (0.57-0.82) |
 
 ## Accuracy: keygen
 
@@ -86,3 +100,8 @@ Counts key generation only, any library.
 | old_basic | libssh2 | 0 | 0 | 2 | n/a | 0.00 (0.00-0.66) | 0.00 |
 | old_basic | mosquitto | 0 | 0 | 0 | n/a | n/a | n/a |
 | old_basic | ALL | 1 | 0 | 6 | 1.00 (0.21-1.00) | 0.14 (0.03-0.51) | 0.25 (0.00-0.67) |
+| new | paramiko | 2 | 0 | 2 | 1.00 (0.34-1.00) | 0.50 (0.15-0.85) | 0.67 (0.00-1.00) |
+| new | pyjwt | 1 | 0 | 0 | 1.00 (0.21-1.00) | 1.00 (0.21-1.00) | 1.00 |
+| new | libssh2 | 0 | 0 | 2 | n/a | 0.00 (0.00-0.66) | 0.00 |
+| new | mosquitto | 0 | 0 | 0 | n/a | n/a | n/a |
+| new | ALL | 3 | 0 | 4 | 1.00 (0.44-1.00) | 0.43 (0.16-0.75) | 0.60 (0.00-0.91) |

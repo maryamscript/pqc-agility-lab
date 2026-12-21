@@ -1,0 +1,329 @@
+{
+ "scanner": "new",
+ "repo": "paramiko",
+ "commit": "e93073265bd7d3347ccf9f04fc1d37708edf5ea2",
+ "files": 70,
+ "lines": 27711,
+ "skipped": [],
+ "seconds_median": 0.1402,
+ "runs": 5,
+ "finding_count": 35,
+ "known_parameter_count": 13,
+ "findings": [
+  {
+   "file": "paramiko/ecdsakey.py",
+   "line": 169,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "EllipticCurvePublicKey.from_encoded_point(...)"
+  },
+  {
+   "file": "paramiko/ecdsakey.py",
+   "line": 227,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "signing",
+   "evidence": ".sign(ec.ECDSA(...))"
+  },
+  {
+   "file": "paramiko/ecdsakey.py",
+   "line": 243,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "signing",
+   "evidence": ".verify(ec.ECDSA(...))"
+  },
+  {
+   "file": "paramiko/ecdsakey.py",
+   "line": 270,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "ec.generate_private_key(...)"
+  },
+  {
+   "file": "paramiko/ecdsakey.py",
+   "line": 307,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "ec.derive_private_key(...)"
+  },
+  {
+   "file": "paramiko/kex_curve25519.py",
+   "line": 30,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "X25519",
+   "usage": "key_generation",
+   "evidence": "X25519PrivateKey.generate(...)"
+  },
+  {
+   "file": "paramiko/kex_curve25519.py",
+   "line": 37,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "X25519",
+   "usage": "key_exchange",
+   "evidence": "X25519 key .exchange(...)"
+  },
+  {
+   "file": "paramiko/kex_curve25519.py",
+   "line": 45,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "X25519",
+   "usage": "key_generation",
+   "evidence": "X25519PrivateKey.generate(...)"
+  },
+  {
+   "file": "paramiko/kex_curve25519.py",
+   "line": 71,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "X25519",
+   "usage": "key_loading",
+   "evidence": "X25519PublicKey.from_public_bytes(...)"
+  },
+  {
+   "file": "paramiko/kex_curve25519.py",
+   "line": 109,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "X25519",
+   "usage": "key_loading",
+   "evidence": "X25519PublicKey.from_public_bytes(...)"
+  },
+  {
+   "file": "paramiko/kex_ecdh_nist.py",
+   "line": 59,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "ec.generate_private_key(...)"
+  },
+  {
+   "file": "paramiko/kex_ecdh_nist.py",
+   "line": 67,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "EllipticCurvePublicKey.from_encoded_point(...)"
+  },
+  {
+   "file": "paramiko/kex_ecdh_nist.py",
+   "line": 71,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_exchange",
+   "evidence": ".exchange(ec.ECDH(...))"
+  },
+  {
+   "file": "paramiko/kex_ecdh_nist.py",
+   "line": 113,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "EllipticCurvePublicKey.from_encoded_point(...)"
+  },
+  {
+   "file": "paramiko/kex_ecdh_nist.py",
+   "line": 117,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_exchange",
+   "evidence": ".exchange(ec.ECDH(...))"
+  },
+  {
+   "file": "paramiko/kex_mlkem.py",
+   "line": 76,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "X25519",
+   "usage": "key_generation",
+   "evidence": "X25519PrivateKey.generate(...)"
+  },
+  {
+   "file": "paramiko/kex_mlkem.py",
+   "line": 84,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "X25519",
+   "usage": "key_generation",
+   "evidence": "X25519PrivateKey.generate(...)"
+  },
+  {
+   "file": "paramiko/kex_mlkem.py",
+   "line": 111,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "X25519",
+   "usage": "key_loading",
+   "evidence": "X25519PublicKey.from_public_bytes(...)"
+  },
+  {
+   "file": "paramiko/kex_mlkem.py",
+   "line": 112,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "X25519",
+   "usage": "key_exchange",
+   "evidence": "X25519 key .exchange(...)"
+  },
+  {
+   "file": "paramiko/rsakey.py",
+   "line": 79,
+   "primitive": "RSA",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "rsa.RSAPublicNumbers(...)"
+  },
+  {
+   "file": "paramiko/rsakey.py",
+   "line": 142,
+   "primitive": "RSA",
+   "key_size": null,
+   "curve": null,
+   "usage": "signing",
+   "evidence": ".sign(padding.PKCS1v15(...))"
+  },
+  {
+   "file": "paramiko/rsakey.py",
+   "line": 171,
+   "primitive": "RSA",
+   "key_size": null,
+   "curve": null,
+   "usage": "signing",
+   "evidence": ".verify(padding.PKCS1v15(...))"
+  },
+  {
+   "file": "paramiko/rsakey.py",
+   "line": 189,
+   "primitive": "RSA",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "rsa.generate_private_key(...)"
+  },
+  {
+   "file": "paramiko/rsakey.py",
+   "line": 208,
+   "primitive": "RSA",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "load_der_private_key(...)"
+  },
+  {
+   "file": "paramiko/rsakey.py",
+   "line": 215,
+   "primitive": "RSA",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "rsa.RSAPublicNumbers(...)"
+  },
+  {
+   "file": "paramiko/rsakey.py",
+   "line": 216,
+   "primitive": "RSA",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "rsa.RSAPrivateNumbers(...)"
+  },
+  {
+   "file": "tests/test_kex.py",
+   "line": 61,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "SECP256R1",
+   "usage": "key_loading",
+   "evidence": "EllipticCurvePublicKey.from_encoded_point(...)"
+  },
+  {
+   "file": "tests/test_kex.py",
+   "line": 64,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "ec.EllipticCurvePrivateNumbers(...)"
+  },
+  {
+   "file": "tests/test_kex.py",
+   "line": 68,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "SECP256R1",
+   "usage": "key_loading",
+   "evidence": "EllipticCurvePublicKey.from_encoded_point(...)"
+  },
+  {
+   "file": "tests/test_kex.py",
+   "line": 72,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "SECP256R1",
+   "usage": "key_loading",
+   "evidence": "EllipticCurvePublicKey.from_encoded_point(...)"
+  },
+  {
+   "file": "tests/test_kex.py",
+   "line": 142,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "X25519",
+   "usage": "key_loading",
+   "evidence": "X25519PrivateKey.from_private_bytes(...)"
+  },
+  {
+   "file": "tests/test_pkey.py",
+   "line": 69,
+   "primitive": "RSA",
+   "key_size": null,
+   "curve": null,
+   "usage": "hardcoded_key",
+   "evidence": "RSA private key in a string"
+  },
+  {
+   "file": "tests/test_pkey.py",
+   "line": 87,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "hardcoded_key",
+   "evidence": "ECC private key in a string"
+  },
+  {
+   "file": "tests/test_pkey.py",
+   "line": 95,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "hardcoded_key",
+   "evidence": "ECC private key in a string"
+  },
+  {
+   "file": "tests/test_pkey.py",
+   "line": 104,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "hardcoded_key",
+   "evidence": "ECC private key in a string"
+  }
+ ]
+}
