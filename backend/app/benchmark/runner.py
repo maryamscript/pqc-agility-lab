@@ -4,8 +4,8 @@ Benchmarks for PQC-Agility-Lab.
 Three measurements:
 
 1. accuracy   - precision/recall of the scanners on a labelled corpus
-                 (Python, C/C++ "extended", and the original C/C++ "basic"
-                 analyzer, so the improvement is visible)
+                 (Python, C/C++ "ast", and the two earlier regex versions
+                 "extended" and "basic", so the improvement is visible)
 2. throughput - scan time against input size (median of several runs)
 3. crypto     - key-generation time for classical algorithms (needs the
                 'cryptography' package) and ML-KEM-768 (needs 'oqs');
@@ -131,31 +131,79 @@ CORPUS: list[dict[str, Any]] = [
         "source": "EVP_Digest(d, n, md, &len, EVP_sha256(), nullptr);\n",
         "expected": [],
     },
-]
-
-# Cases the scanners are known to miss or mishandle.
-KNOWN_LIMITS: list[dict[str, Any]] = [
+    # Harder cases: these need a syntax tree or traced values.
     {
         "name": "py_direct_function_import",
         "language": "python",
         "source": "from Crypto.PublicKey.RSA import generate\nk = generate(2048)\n",
         "expected": [("RSA", 2048, None)],
-        "why": "Calls through a directly imported function are not tracked.",
     },
     {
-        "name": "py_rsa_wrapped_in_helper",
+        "name": "py_size_in_constant",
         "language": "python",
-        "source": PY_HEADER
-        + "def make(bits):\n    return RSA.generate(bits)\nk = make(2048)\n",
-        "expected": [("RSA", 2048, None)],
-        "why": "Key size comes from a variable, so it is reported as unknown.",
+        "source": PY_HEADER + "BITS = 3072\nk = RSA.generate(BITS)\n",
+        "expected": [("RSA", 3072, None)],
     },
     {
         "name": "py_positional_rsa_exponent",
         "language": "python",
         "source": PY_HEADER + "k = rsa.generate_private_key(65537, 2048)\n",
         "expected": [("RSA", 2048, None)],
-        "why": "The first integer argument is taken as the key size.",
+    },
+    {
+        "name": "cpp_size_in_constant",
+        "language": "cpp",
+        "source": "static const int kBits = 3072;\n"
+                  "void f(RSA *r) { RSA_generate_key_ex(r, kBits, e, nullptr); }\n",
+        "expected": [("RSA", 3072, None)],
+    },
+    {
+        "name": "cpp_size_in_macro",
+        "language": "cpp",
+        "source": "#define BITS 2048\n"
+                  "void f(RSA *r) { RSA_generate_key_ex(r, BITS, e, nullptr); }\n",
+        "expected": [("RSA", 2048, None)],
+    },
+    {
+        "name": "cpp_curve_in_parameter",
+        "language": "cpp",
+        "source": "void f(int curve) { EC_KEY_new_by_curve_name(curve); }\n",
+        "expected": [("ECC", None, None)],
+    },
+    {
+        "name": "cpp_negative_disabled_code",
+        "language": "cpp",
+        "source": "#if 0\nvoid f() { EVP_RSA_gen(1024); }\n#endif\n",
+        "expected": [],
+    },
+]
+
+# Cases the scanners are known to miss or mishandle.
+KNOWN_LIMITS: list[dict[str, Any]] = [
+    {
+        "name": "py_rsa_wrapped_in_helper",
+        "language": "python",
+        "source": PY_HEADER
+        + "def make(bits):\n    return RSA.generate(bits)\nk = make(2048)\n",
+        "expected": [("RSA", 2048, None)],
+        "why": "The key is found inside the helper, but values are not followed "
+               "from a caller into a function, so its size is unknown.",
+    },
+    {
+        "name": "py_loader_without_evidence",
+        "language": "python",
+        "source": "from cryptography.hazmat.primitives import serialization\n"
+                  "k = serialization.load_pem_private_key(rsa_pem, None)\n",
+        "expected": [("RSA", None, None)],
+        "why": "The loader accepts any algorithm and nothing else in the file "
+               "says which one this key uses.",
+    },
+    {
+        "name": "cpp_call_inside_macro",
+        "language": "cpp",
+        "source": "#define MAKE_KEY() EVP_RSA_gen(2048)\nvoid f() { MAKE_KEY(); }\n",
+        "expected": [("RSA", 2048, None)],
+        "why": "The preprocessor is not run, so calls in macro bodies are not seen.",
     },
 ]
 
@@ -165,7 +213,7 @@ def _signature(finding) -> tuple:
 
 
 def _score_case(
-    case: dict[str, Any], cpp_engine: str = "extended"
+    case: dict[str, Any], cpp_engine: str = "ast"
 ) -> tuple[int, int, int]:
     """Return (true_positives, false_positives, false_negatives)."""
 
@@ -208,7 +256,8 @@ def benchmark_accuracy() -> dict[str, Any]:
 
     # (label, language, cpp_engine) - one row of results per scanner
     scanners = [
-        ("python", "python", "extended"),
+        ("python", "python", "ast"),
+        ("cpp_ast", "cpp", "ast"),
         ("cpp_extended", "cpp", "extended"),
         ("cpp_basic", "cpp", "basic"),
     ]
@@ -287,13 +336,14 @@ def benchmark_throughput(
     sizes: tuple[int, ...] = (10, 100, 1000, 5000),
     repeats: int = 5,
 ) -> list[dict[str, Any]]:
-    """Time both scanners on inputs with N key-generation calls."""
+    """Time every scanner on inputs with N key-generation calls."""
 
     results = []
 
     # (label, language, cpp_engine, source builder)
     scanners = [
-        ("python", "python", "extended", _python_source),
+        ("python", "python", "ast", _python_source),
+        ("cpp_ast", "cpp", "ast", _cpp_source),
         ("cpp_extended", "cpp", "extended", _cpp_source),
         ("cpp_basic", "cpp", "basic", _cpp_source),
     ]

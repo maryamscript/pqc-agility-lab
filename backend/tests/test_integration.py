@@ -1,9 +1,8 @@
 """
 Integration tests: the new code must agree with the team's existing code.
 
-* /scan (team) and /cbom (new) must return the same findings, scores and
-  policy for everything the team's scanners handle.  /cbom may only ADD
-  findings (extra OpenSSL calls); it must never change or drop one.
+* /scan and /cbom use the same scanner, so with default risk inputs they must
+  return the same findings, scores and policy.
 * The CLI (run_scan.py, team) must agree with the API.
 * test_main_app_registers_the_new_routes tells you whether the routers have
   been added to app/main.py yet (it skips, not fails, until they are).
@@ -69,14 +68,13 @@ def test_scan_and_cbom_agree(name):
     assert scan.json()["policy_yaml"] == cbom.json()["policy_yaml"]
 
 
-def test_cbom_only_adds_findings_for_extra_openssl_calls():
+def test_scan_and_cbom_agree_on_the_extended_openssl_calls():
     source = (EXAMPLES / "vulnerable_app_extended.cpp").read_text()
     body = {"source_code": source, "language": "cpp"}
-    basic = components(client.post("/scan", json=body))
-    extended = components(client.post("/cbom", json=body))
+    scan = components(client.post("/scan", json=body))
+    cbom = components(client.post("/cbom", json=body))
 
-    assert len(extended) > len(basic)
-    assert set(basic) <= set(extended)        # nothing changed, only added
+    assert scan == cbom and len(scan) == 5
 
 
 @pytest.mark.parametrize("filename,language", [
