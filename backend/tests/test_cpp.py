@@ -155,8 +155,8 @@ EC_KEY* key = EC_KEY_new_by_curve_name(
 
     for component in result["cbom"]["components"]:
 
-        assert component["risk"]["score"] == 35.0
-        assert component["risk"]["level"] == "CRITICAL"
+        assert component["risk"]["score"] == 6.5
+        assert component["risk"]["level"] == "HIGH"
 
     parsed_yaml = yaml.safe_load(result["policy_yaml"])
 

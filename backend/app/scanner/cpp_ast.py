@@ -29,7 +29,7 @@ from tree_sitter import Language, Parser
 
 from app.scanner.pem import find_private_key
 from app.scanner.python_ast import (
-    ENC, GEN, KEM, KEX, LOAD, SIG, SIGN, UNKNOWN, CryptoFinding,
+    ENC, GEN, KEM, KEX, LOAD, SIG, SIGN, UNKNOWN, UNKNOWN_ALGORITHM, CryptoFinding,
 )
 
 
@@ -99,6 +99,24 @@ for _type, _primitive, _purpose in (
         RULES[_name + _type] = Rule(_primitive, LOAD, _purpose)
     for _suffix in ("", "_bio", "_fp"):
         RULES["d2i_" + _type + _suffix] = Rule(_primitive, LOAD, _purpose)
+
+# These load a key of any algorithm: which one depends on the key file, so the
+# finding asks a person to check it.  A key given to TLS signs the handshake.
+for _name in (
+    *(f"PEM_read_{b}{k}" for b in ("", "bio_") for k in (
+        "PrivateKey", "PrivateKey_ex", "PUBKEY", "PUBKEY_ex")),
+    *(f"d2i_{k}{s}" for s in ("", "_bio", "_fp") for k in ("PrivateKey", "PUBKEY")),
+    "d2i_PrivateKey_ex", "d2i_PrivateKey_ex_bio", "d2i_PublicKey", "d2i_PUBKEY_ex",
+    "d2i_AutoPrivateKey", "d2i_AutoPrivateKey_ex",
+    "d2i_PKCS8PrivateKey_bio", "d2i_PKCS8PrivateKey_fp",
+    "EVP_PKCS82PKEY", "EVP_PKCS82PKEY_ex",
+    "ENGINE_load_private_key", "ENGINE_load_public_key",
+):
+    RULES[_name] = Rule(UNKNOWN_ALGORITHM, LOAD)
+for _owner in ("SSL_CTX", "SSL"):
+    for _suffix in ("", "_file", "_ASN1"):
+        RULES[f"{_owner}_use_PrivateKey{_suffix}"] = Rule(UNKNOWN_ALGORITHM, LOAD, SIG)
+        RULES[f"{_owner}_use_RSAPrivateKey{_suffix}"] = Rule("RSA", LOAD, SIG)
 
 # Algorithm names as they appear in EVP_PKEY_<name> and in "<name>" strings.
 ALGORITHMS = {
@@ -183,7 +201,7 @@ NID_FROM_STRING = {
 }
 
 # A file without any of these cannot contain a finding: skip parsing it.
-WORTH_PARSING = re.compile(r"RSA|EVP_|EC_KEY|ECDSA|ECDH|ECP|DH_|DHparams|DSA|PRIVATE KEY")
+WORTH_PARSING = re.compile(r"RSA|EVP_|EC_KEY|ECDSA|ECDH|ECP|DH_|DHparams|DSA|PRIVATE KEY|PrivateKey|PUBKEY|PublicKey|_load_p")
 
 MAX_DEPTH = 8           # how far a constant is followed
 MAX_NAME_BYTES = 200    # longer expressions are not treated as variables
@@ -715,6 +733,11 @@ class _Analyser:
     # ---- calls whose name says the algorithm
 
     def _named(self, call: _Call, rule: Rule):
+        if call.name.startswith("d2i_PrivateKey"):      # the type may be given
+            found = self._algorithm(call, 0)
+            if found:
+                self._report(call, found, LOAD)
+                return
         self._add(call.node, rule.primitive, "OpenSSL",
                   self._integer(call, rule.size_arg),
                   self._curve(call, rule.curve_arg),

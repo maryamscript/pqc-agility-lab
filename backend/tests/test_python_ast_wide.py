@@ -141,11 +141,16 @@ def test_sign_is_reported_when_the_key_type_is_known(body):
     "from .local import rsa\nrsa.generate_private_key(65537, 2048)\n",
     "from mylib import RSA\nRSA.generate(2048)\n",
     "def f(rsa):\n    rsa.generate_private_key(65537, 2048)\n",
-    "serialization.load_pem_private_key(d, None)\n",    # algorithm not visible
     "from cryptography.hazmat.primitives.ciphers.aead import AESGCM\nAESGCM(k).encrypt(n, d, None)\n",
 ])
 def test_no_finding_without_evidence(body):
     assert scan(ALL + body) == []
+
+
+def test_generic_loader_without_evidence_is_reported_as_unknown():
+    f, = scan(ALL + "k = serialization.load_ssh_private_key(d, None)\n")
+    assert (f.primitive, f.usage, f.purpose) == ("UNKNOWN", "key_loading", "unknown")
+    assert (f.key_size, f.curve) == (None, None)
 
 
 @pytest.mark.parametrize("body", [

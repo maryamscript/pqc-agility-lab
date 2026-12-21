@@ -246,3 +246,24 @@ def test_hostile_input_is_fast_and_does_not_crash(source):
     start = time.perf_counter()
     scan(source[:100000])
     assert time.perf_counter() - start < 3.0
+
+
+# ------------------------------------------------ keys of an unknown algorithm
+
+@pytest.mark.parametrize("source, purpose", [
+    ("k = PEM_read_bio_PrivateKey(bio, NULL, NULL, NULL);", "unknown"),
+    ("k = ENGINE_load_private_key(engine, path, ui, NULL);", "unknown"),
+    ("SSL_CTX_use_PrivateKey_file(ctx, path, SSL_FILETYPE_PEM);", "signature"),
+])
+def test_key_loading_without_a_visible_algorithm(source, purpose):
+    f = one(source)
+    assert (f.primitive, f.usage, f.purpose) == ("UNKNOWN", "key_loading", purpose)
+    assert (f.key_size, f.curve) == (None, None)
+
+
+def test_algorithm_given_to_a_general_loader_is_used():
+    assert one("d2i_PrivateKey(EVP_PKEY_RSA, NULL, &p, n);").primitive == "RSA"
+
+
+def test_certificates_and_key_writing_are_not_key_loading():
+    assert scan("SSL_CTX_use_certificate_file(c, p, 1); PEM_write_bio_PrivateKey(b, k, 0, 0, 0, 0, 0);") == []

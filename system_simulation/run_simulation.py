@@ -182,7 +182,7 @@ def load_ground_truth(root: Path):
     Markers sit on the line ABOVE the statement they describe:
 
         # @plant RSA 2048           expected by every scanner
-        # @plant-ext ECC X25519     expected only by the extended C++ rules
+        # @plant-ext ECC X25519     the original two-rule C++ scanner missed it
         # @blind direct-import      documented blind spot (reported, not scored)
     """
     plants, blinds, files = [], [], []
@@ -282,7 +282,10 @@ def find_or_build_shim(workdir: Path):
     for candidate in (SHIM / "build" / "pqc_shim_demo", SHIM / "build" / "pqc_shim_demo.exe",
                       SHIM / "build" / "Debug" / "pqc_shim_demo.exe",
                       SHIM / "build" / "Release" / "pqc_shim_demo.exe"):
-        if candidate.exists():
+        # An older build would test code that is no longer there.
+        sources = [*(SHIM / "src").glob("*"), *(SHIM / "include").glob("*")]
+        if candidate.exists() and candidate.stat().st_mtime >= max(
+                s.stat().st_mtime for s in sources):
             return candidate, f"using existing build {candidate.relative_to(REPO)}"
 
     compiler = next((shutil.which(c) for c in ("c++", "g++", "clang++") if shutil.which(c)), None)
@@ -291,9 +294,11 @@ def find_or_build_shim(workdir: Path):
 
     binary = workdir / "pqc_shim_demo"
     command = [compiler, "-std=c++17", "-I", str(SHIM / "include"),
-               str(SHIM / "src" / "pqc_shim.cpp"), str(SHIM / "src" / "demo_main.cpp"),
-               "-o", str(binary)]
+               *(str(SHIM / "src" / name) for name in ("pqc_shim.cpp", "pq_kem.cpp", "demo_main.cpp")),
+               "-o", str(binary), "-lcrypto", "-pthread"]
     result = subprocess.run(command, capture_output=True, text=True)
+    if re.search(r"openssl/\w+\.h: No such file", result.stderr):
+        return None, "OpenSSL 3.5 headers not installed; run 'docker compose run --rm tests'"
     if result.returncode != 0:
         return None, "COMPILE FAILED: " + result.stderr.strip().splitlines()[-1][:200]
     return binary, f"compiled with {Path(compiler).name}"
@@ -311,7 +316,7 @@ def run_demo(binary, policy_text, workdir, name):
 # ============================================================================
 
 PY_CALL = re.compile(
-    r"(RSA\.generate\([^)]*\)|rsa\.generate_private_key\([^)]*\)"
+    r"(RSA\.generate\([^)]*\)|\bgenerate\([^)]*\)|rsa\.generate_private_key\([^)]*\)"
     r"|ec\.generate_private_key\(ec\.\w+\(\)\))")
 
 
@@ -365,11 +370,11 @@ def stage_discovery(r: Results, api, ctx):
     files, plants, blinds = ctx["files"], ctx["plants"], ctx["blinds"]
     r.add("sample project", "NOTE", "observation",
           f"{len(files)} files, {len(plants)} planted keys "
-          f"({sum(p['ext'] for p in plants)} only the extended rules can see), "
+          f"({sum(p['ext'] for p in plants)} missed by the original C++ scanner), "
           f"{len(blinds)} documented blind spots")
 
     results = {}
-    for endpoint, include_ext in (("/scan", False), ("/cbom", True)):
+    for endpoint, include_ext in (("/scan", True), ("/cbom", True)):
         scanned = scan_all(api, endpoint, files)
         results[endpoint] = scanned
         bad_status = [rel for rel, (s, _) in scanned.items() if s != 200]
@@ -388,18 +393,12 @@ def stage_discovery(r: Results, api, ctx):
                  bad="unexpected: " + "; ".join(f"{rel}:{c['line']} {c['primitive']}"
                                                 for rel, c in score["extras"]))
 
-    # coverage difference between the two C++ engines
-    ext_plants = [p for p in plants if p["ext"]]
-    basic_hits = [p for p in ext_plants
-                  if any(rel == p["file"] and c["line"] == p["line"]
-                         for rel, c in components_of(results["/scan"]))]
-    cbom_hits = [p for p in ext_plants
-                 if any(rel == p["file"] and c["line"] == p["line"]
-                        for rel, c in components_of(results["/cbom"]))]
-    r.expect("/cbom (extended rules) finds MORE C++ keys than /scan (basic)",
-             len(cbom_hits) == len(ext_plants) and len(basic_hits) < len(ext_plants),
-             ok=f"/scan sees {len(basic_hits)} of {len(ext_plants)} extra calls, /cbom sees {len(cbom_hits)}",
-             bad=f"/scan sees {len(basic_hits)}, /cbom sees {len(cbom_hits)} of {len(ext_plants)}")
+    def found_by(endpoint):
+        return sorted((rel, c["line"], c["column"], c["primitive"], c["usage"], c["risk"]["score"])
+                      for rel, c in components_of(results[endpoint]))
+
+    r.expect("/scan and /cbom use one scanner and agree", found_by("/scan") == found_by("/cbom"),
+             ok=f"{len(found_by('/scan'))} identical findings", bad="the endpoints disagree")
 
     # decoys
     decoy_files = [rel for rel, _, text in files
@@ -443,18 +442,18 @@ def stage_risk(r: Results, api, ctx):
     r.expect("CBOM summary counts match the components in every file", consistent,
              ok="all files consistent", bad="a summary does not match its components")
 
-    rsa = sorted((c["key_size"], c["risk"]["score"]) for c in comps
-                 if c["primitive"] == "RSA" and c["key_size"])
-    monotonic = all(rsa[i][1] >= rsa[i + 1][1] for i in range(len(rsa) - 1)
-                    if rsa[i][0] < rsa[i + 1][0])
+    # Only keys that protect the same kind of data for the same purpose compare.
+    rsa = sorted((c["key_size"], c["risk"]["score"],
+                  (c["oman_data_classification"], c["exposure"], c["purpose"]))
+                 for c in comps if c["primitive"] == "RSA" and c["key_size"])
+    monotonic = all(a[1] >= b[1] for a in rsa for b in rsa if a[0] < b[0] and a[2] == b[2])
     r.expect("larger RSA keys never score higher than smaller ones", monotonic,
-             ok="sizes " + ", ".join(f"{s}:{sc}" for s, sc in sorted(set(rsa))),
+             ok="sizes " + ", ".join(f"{s}:{sc}" for s, sc, _ in sorted(set(rsa))),
              bad=f"unexpected ordering: {rsa}")
 
     levels = {c["risk"]["level"] for c in comps}
-    r.add("risk levels in this project", "NOTE", "observation",
-          f"{sorted(levels)} (with default inputs every vulnerable finding is CRITICAL; "
-          "see docs/pqc-design.md section 7)")
+    r.expect("the risk score separates findings into at least three levels", len(levels) >= 3,
+             ok=", ".join(sorted(levels)), bad=f"only {sorted(levels)}")
 
     # custom risk inputs change the score
     sample = next(f for f in ctx["files"] if f[0] == "auth/key_management.py")
@@ -526,6 +525,13 @@ def stage_shim(r: Results, ctx, workdir, options):
             r.add("shim builds", "FAIL", "functional", note)
         else:
             r.add("shim stage", "SKIP", "functional", note)
+        return
+    try:
+        subprocess.run([str(binary)], capture_output=True)
+    except OSError as error:            # Windows security policy, for example
+        r.add("shim stage", "SKIP", "functional",
+              f"this computer refuses to run the shim ({error.strerror}); "
+              "run 'docker compose run --rm tests'")
         return
     r.add("shim demo ready", "NOTE", "observation", note)
 
@@ -602,7 +608,7 @@ def stage_migration(r: Results, api, ctx, options):
     sequence = [score_of[(m["file"], m["line"])] for s in plan["schedule"] for m in s["migrated"]]
     r.expect("plan migrates the highest-risk findings first",
              all(sequence[i] >= sequence[i + 1] for i in range(len(sequence) - 1)),
-             ok="scores in plan order: " + ", ".join(str(int(s)) for s in sequence),
+             ok="scores in plan order: " + ", ".join(f"{s:g}" for s in sequence),
              bad=f"scores out of order: {sequence}")
 
     # --- execute the plan on a copy of the project, rescan each year ------
@@ -641,9 +647,10 @@ def stage_migration(r: Results, api, ctx, options):
     # --- what the scanner can no longer see -------------------------------
     leftover_blind = [b for b in ctx["blinds"] if (b["file"], b["line"]) not in migrated]
     r.add("residual risk after 'full migration'", "NOTE", "observation",
-          f"scanner reports 0 findings, but {len(leftover_blind)} RSA key(s) the scanner cannot "
-          f"see remain ({', '.join(b['label'] for b in leftover_blind)} in "
-          "legacy/blind_spots.py). A clean scan is not proof of safety")
+          (f"{len(leftover_blind)} known key(s) the scanner cannot see remain "
+           f"({', '.join(b['label'] for b in leftover_blind)}). " if leftover_blind else "")
+          + "A clean scan is not proof of safety: real code can hide keys in ways this "
+          "sample does not")
 
     # policy after migration (design observation)
     rescanned = scan_all(api, "/cbom", [(rel, lang, text) for rel, (lang, text) in project.items()])
@@ -654,8 +661,8 @@ def stage_migration(r: Results, api, ctx, options):
 
     # shape of the project-level view
     r.add("API scope", "NOTE", "observation",
-          "the API scans one file per request; a project-level CBOM and plan are assembled by "
-          "this simulation, not by the system")
+          "the API scans one file per request; use the command line to scan a whole folder "
+          "into one CBOM")
 
 
 def stage_robustness(r: Results, api, options):
@@ -729,10 +736,10 @@ def stage_benchmark(r: Results, api):
         r.add("GET /benchmark", "FAIL", "functional", f"HTTP {status}")
         return
     scanners = data["accuracy"]["by_scanner"]
-    r.expect("benchmark: python and extended C++ scanners are exact on its corpus",
-             all(scanners[k]["fp"] == 0 and scanners[k]["fn"] == 0 for k in ("python", "cpp_extended")),
+    r.expect("benchmark: the Python and C++ scanners are exact on its corpus",
+             all(scanners[k]["fp"] == 0 and scanners[k]["fn"] == 0 for k in ("python", "cpp_ast")),
              ok="f1 = " + ", ".join(f"{k} {v['f1']}" for k, v in scanners.items()),
-             bad=json.dumps({k: scanners[k] for k in ("python", "cpp_extended")}))
+             bad=json.dumps({k: scanners[k] for k in ("python", "cpp_ast")}))
     limits = data["accuracy"]["known_limitations"]
     r.add("benchmark: documented limitations", "NOTE", "observation",
           f"{sum(not x['handled_correctly'] for x in limits)} of {len(limits)} known-limitation "

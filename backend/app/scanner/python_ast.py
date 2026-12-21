@@ -28,6 +28,9 @@ class CryptoFinding:
     file: str
     line: int
     column: int
+
+    # "RSA", "ECC", "DH", "DSA", or "UNKNOWN" when a public-key key is loaded
+    # but the code does not show which algorithm the key file holds.
     primitive: str
     library: str
     key_size: Optional[int]
@@ -122,7 +125,9 @@ for _module, _curve, _purpose in (
     RULES[_path + "PrivateKey.from_private_bytes"] = _load
     RULES[_path + "PublicKey.from_public_bytes"] = _load
 
-# These load any algorithm, so they need evidence of which one it is.
+# These load any algorithm.  The file may show which one it is; otherwise the
+# finding is reported with this primitive, so that a person checks the key.
+UNKNOWN_ALGORITHM = "UNKNOWN"
 GENERIC_LOADERS = {
     SERIAL + name for name in (
         "load_pem_private_key", "load_der_private_key", "load_ssh_private_key",
@@ -684,13 +689,13 @@ class CryptoScanner:
                     ".".join(path.split(".")[-2:]) + "(...)", rule.usage, purpose)
 
             elif path in GENERIC_LOADERS:
-                key = self._loaded_type(node, scope)
-                if key:
-                    purpose = {"DH": KEM, "DSA": SIG}.get(key.primitive)
-                    self._report(
-                        node, key.primitive, PYCA, None, key.curve,
-                        path.rsplit(".", 1)[1] + "(...)", LOAD,
-                        purpose or self._purpose_from_uses(node, scope))
+                key = self._loaded_type(node, scope) or KeyType(
+                    UNKNOWN_ALGORITHM, None, PYCA)
+                purpose = {"DH": KEM, "DSA": SIG}.get(key.primitive)
+                self._report(
+                    node, key.primitive, PYCA, None, key.curve,
+                    path.rsplit(".", 1)[1] + "(...)", LOAD,
+                    purpose or self._purpose_from_uses(node, scope))
 
             elif path == "Crypto.Signature.DSS.new" and node.args:
                 key = self._key_type(node.args[0], scope)     # DSA or ECDSA

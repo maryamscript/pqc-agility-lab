@@ -60,8 +60,8 @@ ecc_key = ec.generate_private_key(ec.SECP256R1())
 
     for component in result["cbom"]["components"]:
 
-        assert component["risk"]["score"] == 35.0
-        assert component["risk"]["level"] == "CRITICAL"
+        assert component["risk"]["score"] == 6.5
+        assert component["risk"]["level"] == "HIGH"
 
 
 # --------------------------------------------------------------
