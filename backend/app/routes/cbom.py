@@ -10,10 +10,13 @@ router = APIRouter(tags=["CBOM"])
 
 
 class CbomRequest(ScanRequest):
-    """Same input as /scan, plus the risk-model inputs."""
+    """Same input as /scan, plus the risk-model inputs.
 
-    data_value: float = Field(default=10.0, ge=0, le=100)
-    exposure_weight: float = Field(default=1.5, ge=0, le=10)
+    When they are left out, the risk rules decide from the filename.
+    """
+
+    data_value: float | None = Field(default=None, ge=0, le=100)
+    exposure_weight: float | None = Field(default=None, ge=0, le=10)
 
 
 @router.post("/cbom")

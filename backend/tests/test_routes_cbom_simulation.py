@@ -39,9 +39,23 @@ def test_cbom_cpp_uses_the_extended_rules():
 
 def test_cbom_custom_risk_inputs_change_the_score():
     base = client.post("/cbom", json={"source_code": PY}).json()
-    high = client.post("/cbom", json={"source_code": PY, "data_value": 50}).json()
+    high = client.post("/cbom", json={"source_code": PY, "data_value": 100}).json()
     assert (high["cbom"]["components"][0]["risk"]["score"]
             > base["cbom"]["components"][0]["risk"]["score"])
+
+
+def test_cbom_uses_the_filename_to_apply_the_rules():
+    body = {"source_code": PY, "filename": "transport/keys.py"}
+    c = client.post("/cbom", json=body).json()["cbom"]["components"][0]
+    assert c["oman_data_classification"] == "SENSITIVE" and c["risk"]["level"] == "CRITICAL"
+
+
+def test_cbom_accepts_the_full_input_ranges():
+    for data_value, exposure, score in ((0, 0, 5), (100, 10, 10)):
+        r = client.post("/cbom", json={"source_code": PY, "data_value": data_value,
+                                       "exposure_weight": exposure})
+        assert r.json()["cbom"]["components"][0]["risk"]["score"] == score
+    assert client.post("/cbom", json={"source_code": PY, "data_value": 101}).status_code == 422
 
 
 def test_cbom_clean_code_gives_classical_policy():
