@@ -1,0 +1,58 @@
+# Risk rules: how sensitive is the data behind a source file, and how exposed is it?
+#
+# These labels and numbers are THIS PROJECT'S OWN heuristic. They do not come
+# from an Omani law, regulation or classification scheme, and nobody has
+# validated them. Replace them with your organisation's own classification.
+#
+# To use your own file, copy this one, edit it, and set the environment
+# variable PQC_RISK_RULES to its path.
+#
+# Rules are checked from top to bottom and the first match wins. Matching
+# ignores upper/lower case. "*" matches any text, including "/", and "*/auth/*"
+# also matches an "auth" folder at the top of the project.
+
+version: 1
+
+# V_data: value of the protected data, 0 (worthless) to 10 (most valuable).
+classifications:
+  CRITICAL_INFRASTRUCTURE: 10
+  SENSITIVE: 8
+  INTERNAL: 5
+  PUBLIC: 2
+
+# W_exp: how easily an attacker can record the data, 0 to 0.5.
+exposures:
+  external: 0.5     # crosses a network an attacker may be recording
+  internal: 0.3     # stays on servers inside the organisation
+  isolated: 0.1     # never leaves one machine, for example test code
+
+# Used when no rule matches.
+default:
+  classification: INTERNAL
+  exposure: internal
+
+rules:
+  - name: test code and documentation
+    paths: ["*/test/*", "*/tests/*", "*/docs/*"]
+    classification: PUBLIC
+    exposure: isolated
+
+  - name: national and industrial systems
+    paths: ["*/scada/*", "*/grid/*", "*/national/*", "*/government/*", "*/critical/*"]
+    classification: CRITICAL_INFRASTRUCTURE
+    exposure: external
+
+  - name: network transport
+    paths: ["*/transport/*", "*/net/*", "*/network/*", "*/tls/*", "*/ssl/*", "*/vpn/*"]
+    classification: SENSITIVE
+    exposure: external
+
+  - name: identity and access
+    paths: ["*/auth/*", "*/identity/*", "*/login/*", "*/iam/*"]
+    classification: SENSITIVE
+    exposure: internal
+
+  - name: money and customer records
+    paths: ["*/payment/*", "*/payments/*", "*/billing/*", "*/banking/*", "*/customers/*"]
+    classification: SENSITIVE
+    exposure: internal
