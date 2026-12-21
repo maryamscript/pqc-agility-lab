@@ -2,13 +2,19 @@
 import json
 import yaml
 
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from app.scanner.python_ast import CryptoFinding
+from app.risk.rules import RiskRules, load_rules
 from app.risk.scoring import (
+    LEVEL_THRESHOLDS,
+    NOT_QUANTUM_BROKEN,
+    QUANTUM_BROKEN,
     RiskInput,
+    algorithm_weight,
     calculate_risk,
     classify_risk,
 )
@@ -23,34 +29,28 @@ GENERATED_DIR = PROJECT_ROOT / "generated"
 
 
 # --------------------------------------------------------------
-# Algorithm weighting
+# Purpose and replacement
 # --------------------------------------------------------------
 
-def get_algorithm_weight(finding: CryptoFinding) -> float:
-    """
-    Determine the algorithm/key-size weighting.
+# These algorithms can only be used for one thing.
+FIXED_PURPOSE = {"DH": "key_establishment", "DSA": "signature"}
 
-    These values are project-specific and are intended
-    for demonstrating risk prioritization.
-    """
+REPLACEMENT = {
+    "key_establishment": "ML-KEM-768 (FIPS 203)",
+    "signature": "ML-DSA-65 (FIPS 204)",
+    "unknown": (
+        "Review: ML-KEM-768 (FIPS 203) for key establishment, "
+        "ML-DSA-65 (FIPS 204) for signatures"
+    ),
+}
 
-    if finding.primitive == "RSA":
-        if finding.key_size is not None:
 
-            if finding.key_size <= 2048:
-                return 2.0
+def get_purpose(finding: CryptoFinding) -> str:
 
-            if finding.key_size <= 3072:
-                return 1.5
+    if finding.purpose in ("key_establishment", "signature"):
+        return finding.purpose
 
-            return 1.0
-
-        return 2.0
-
-    if finding.primitive == "ECC":
-        return 2.0
-
-    return 1.0
+    return FIXED_PURPOSE.get(finding.primitive, "unknown")
 
 
 # --------------------------------------------------------------
@@ -59,33 +59,58 @@ def get_algorithm_weight(finding: CryptoFinding) -> float:
 
 def create_cbom(
     findings: list[CryptoFinding],
-    data_value: float = 10.0,
-    exposure_weight: float = 1.5,
+    data_value: float | None = None,
+    exposure_weight: float | None = None,
+    rules: RiskRules | None = None,
 ) -> dict[str, Any]:
     """
     Convert scanner findings into a Cryptography
     Bill of Materials (CBOM).
+
+    data_value (0 to 100) and exposure_weight (0 to 10) override what the
+    rules file says about each path. They are scaled onto the risk model's
+    V_data (0 to 10) and W_exp (0 to 0.5).
     """
+
+    rules = rules or load_rules()
+
+    # Numbered by position in the code, so the same input gives the same IDs.
+    by_position = sorted(
+        range(len(findings)),
+        key=lambda i: (findings[i].file, findings[i].line, findings[i].column),
+    )
+    asset_ids = {
+        index: f"CRYPTO-ASSET-{number:03d}"
+        for number, index in enumerate(by_position, 1)
+    }
 
     components = []
 
-    for finding in findings:
+    for index, finding in enumerate(findings):
 
-        algorithm_weight = get_algorithm_weight(finding)
+        context = rules.context_for(finding.file)
+        purpose = get_purpose(finding)
 
-        risk_input = RiskInput(
-            crypto_strength=10.0
-            if finding.quantum_vulnerable
-            else 2.0,
-            algorithm_weight=algorithm_weight,
-            data_value=data_value,
-            exposure_weight=exposure_weight,
+        risk_score = calculate_risk(
+            RiskInput(
+                crypto_strength=QUANTUM_BROKEN
+                if finding.quantum_vulnerable
+                else NOT_QUANTUM_BROKEN,
+                algorithm_weight=algorithm_weight(
+                    finding.primitive, finding.key_size, purpose
+                ),
+                data_value=context.data_value
+                if data_value is None
+                else data_value / 10,
+                exposure_weight=context.exposure_weight
+                if exposure_weight is None
+                else exposure_weight / 20,
+            )
         )
-
-        risk_score = calculate_risk(risk_input)
         risk_level = classify_risk(risk_score)
 
-        component = {
+        components.append({
+            "asset_id": asset_ids[index],
             "file": finding.file,
             "line": finding.line,
             "column": finding.column,
@@ -95,22 +120,47 @@ def create_cbom(
             "curve": finding.curve,
             "quantum_vulnerable": finding.quantum_vulnerable,
             "evidence": finding.evidence,
+            "usage": finding.usage,
+            "purpose": purpose,
+            "exposure": context.exposure
+            if exposure_weight is None
+            else "custom",
             "risk": {
                 "score": risk_score,
                 "level": risk_level,
             },
-        }
 
-        components.append(component)
+            # The names used in the project report. They repeat the values
+            # above; the short names stay because the website reads them.
+            "file_path": finding.file,
+            "line_number": finding.line,
+            "detected_primitive": finding.primitive,
+            "key_length_bits": finding.key_size,
+            "quantum_risk_level": risk_level,
+            "oman_data_classification": context.classification
+            if data_value is None
+            else "CUSTOM",
+            "calculated_risk_score": risk_score,
+            "recommended_pqc_replacement": REPLACEMENT[purpose]
+            if finding.quantum_vulnerable
+            else None,
+        })
+
+    levels = Counter(c["quantum_risk_level"] for c in components)
 
     return {
-        "cbom_version": "1.0",
+        "cbom_version": "1.1",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "summary": {
             "total_findings": len(findings),
             "quantum_vulnerable": sum(
                 finding.quantum_vulnerable
                 for finding in findings
+            ),
+            "by_level": {level: levels[level] for level, _ in LEVEL_THRESHOLDS},
+            "by_usage": dict(Counter(c["usage"] for c in components)),
+            "by_classification": dict(
+                Counter(c["oman_data_classification"] for c in components)
             ),
         },
         "components": components,
@@ -168,6 +218,30 @@ def create_policy(
     else:
         crypto_mode = "CLASSICAL"
 
+    # RSA and ECC are always listed; DH and DSA only when they were found.
+    found = {
+        component["primitive"]
+        for component in cbom["components"]
+        if component["quantum_vulnerable"]
+    }
+
+    advice = {}
+
+    for primitive in ("RSA", "ECC", "DH", "DSA"):
+
+        if primitive in FIXED_PURPOSE and primitive not in found:
+            continue
+
+        entry = {"action": "review_and_migrate"}
+
+        if FIXED_PURPOSE.get(primitive) != "signature":
+            entry["key_establishment"] = "ML-KEM-768"
+
+        if FIXED_PURPOSE.get(primitive) != "key_establishment":
+            entry["signature"] = "ML-DSA"
+
+        advice[primitive] = entry
+
     policy = {
         "version": 1,
         "crypto_mode": crypto_mode,
@@ -181,19 +255,7 @@ def create_policy(
             "fallback": False,
         },
 
-        "policy": {
-            "RSA": {
-                "action": "review_and_migrate",
-                "key_establishment": "ML-KEM-768",
-                "signature": "ML-DSA",
-            },
-
-            "ECC": {
-                "action": "review_and_migrate",
-                "key_establishment": "ML-KEM-768",
-                "signature": "ML-DSA",
-            },
-        },
+        "policy": advice,
     }
 
     return policy
