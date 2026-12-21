@@ -1,0 +1,86 @@
+{
+ "scanner": "old",
+ "repo": "libssh2",
+ "commit": "42e3e67ecf648c2f63ee733171ae4bc743d00af2",
+ "files": 138,
+ "lines": 61237,
+ "skipped": [],
+ "seconds_median": 0.3457,
+ "runs": 5,
+ "finding_count": 8,
+ "known_parameter_count": 1,
+ "findings": [
+  {
+   "file": "src/openssl.c",
+   "line": 275,
+   "primitive": "RSA",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "EVP_PKEY_CTX_new_id(EVP_PKEY_RSA)"
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 719,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "EVP_PKEY_CTX_new_id(EVP_PKEY_EC)"
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 759,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "curve",
+   "usage": "key_generation",
+   "evidence": "EC_KEY_new_by_curve_name(...)"
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 1615,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "X25519",
+   "usage": "key_generation",
+   "evidence": "EVP_PKEY_CTX_new_id(EVP_PKEY_X25519)"
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 2667,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "EVP_PKEY_CTX_new_id(EVP_PKEY_EC)"
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 2939,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "curve",
+   "usage": "key_generation",
+   "evidence": "EVP_PKEY_CTX_new_id(EVP_PKEY_EC)"
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 2986,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "curve",
+   "usage": "key_generation",
+   "evidence": "EC_KEY_new_by_curve_name(...)"
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 3064,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "EVP_PKEY_CTX_new_id(EVP_PKEY_EC)"
+  }
+ ]
+}

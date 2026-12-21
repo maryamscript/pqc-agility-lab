@@ -1,0 +1,41 @@
+{
+ "scanner": "old",
+ "repo": "paramiko",
+ "commit": "e93073265bd7d3347ccf9f04fc1d37708edf5ea2",
+ "files": 70,
+ "lines": 27711,
+ "skipped": [],
+ "seconds_median": 0.1312,
+ "runs": 5,
+ "finding_count": 3,
+ "known_parameter_count": 0,
+ "findings": [
+  {
+   "file": "paramiko/ecdsakey.py",
+   "line": 270,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "ec.generate_private_key(...)"
+  },
+  {
+   "file": "paramiko/kex_ecdh_nist.py",
+   "line": 59,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "ec.generate_private_key(...)"
+  },
+  {
+   "file": "paramiko/rsakey.py",
+   "line": 189,
+   "primitive": "RSA",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "rsa.generate_private_key(...)"
+  }
+ ]
+}

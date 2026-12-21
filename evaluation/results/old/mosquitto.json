@@ -1,0 +1,22 @@
+{
+ "scanner": "old",
+ "repo": "mosquitto",
+ "commit": "bc585281971cd97e7830655b57c2af93c8de4a03",
+ "files": 1041,
+ "lines": 154462,
+ "skipped": [
+  {
+   "file": "misc/currentcost/cc128_read.py",
+   "reason": "SyntaxError"
+  },
+  {
+   "file": "misc/currentcost/gnome-panel/CurrentCostMQTT.py",
+   "reason": "SyntaxError"
+  }
+ ],
+ "seconds_median": 0.8099,
+ "runs": 5,
+ "finding_count": 0,
+ "known_parameter_count": 0,
+ "findings": []
+}

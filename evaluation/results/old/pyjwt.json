@@ -1,0 +1,50 @@
+{
+ "scanner": "old",
+ "repo": "pyjwt",
+ "commit": "0d231bfe088fc9af9a102ad04533daa50cbb2ac5",
+ "files": 26,
+ "lines": 9479,
+ "skipped": [],
+ "seconds_median": 0.0544,
+ "runs": 5,
+ "finding_count": 4,
+ "known_parameter_count": 4,
+ "findings": [
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1774,
+   "primitive": "RSA",
+   "key_size": 1024,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "rsa.generate_private_key(...)"
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1788,
+   "primitive": "RSA",
+   "key_size": 1024,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "rsa.generate_private_key(...)"
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1807,
+   "primitive": "RSA",
+   "key_size": 1024,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "rsa.generate_private_key(...)"
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1824,
+   "primitive": "RSA",
+   "key_size": 1024,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "rsa.generate_private_key(...)"
+  }
+ ]
+}
