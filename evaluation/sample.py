@@ -18,7 +18,7 @@ FIELDS = ["id", "file", "line", "end_line", "excerpt", "proposed_label", "librar
 
 BROAD = {
     "python": re.compile(
-        r"\b(?:rsa|dsa|ec|dh|RSA|DSA|DSS|ECC|x25519|x448|ed25519|ed448|padding)\.\w+"
+        r"\b(?:rsa|dsa|ec|dh|RSA|DSA|DSS|ECC|x25519|x448|ed25519|ed448|padding)\.(?!key\b|pub\b)\w+"
         r"|\b(?:X25519|X448|Ed25519|Ed448|RSA|EC|EllipticCurve|DSA|DH)(?:Private|Public)\w*"
         r"|\bload_\w*(?:key|certificate|parameters)\w*\s*\(|\bgenerate_(?:private_key|parameters)\b"
         r"|\.(?:sign|verify|exchange|derive|import_?key|public_key|private_key|private_bytes|public_bytes)\s*\("
@@ -31,7 +31,7 @@ BROAD = {
         r"|\bSSL_(?:CTX_)?(?:use_\w*(?:PrivateKey|certificate)\w*|set_\w*(?:ecdh|tmp_dh|dh_auto|groups|curves)\w*)"
         r"|\bmbedtls_(?:rsa|ecp|ecdsa|ecdh|pk|dhm)_\w+|\bgcry_pk_\w+|\bpsa_(?:sign|verify|raw_key|generate_key|import_key)\w*"
         r"|\bBCrypt(?:ImportKeyPair|GenerateKeyPair|FinalizeKeyPair|SignHash|VerifySignature|SecretAgreement|DeriveKey|Encrypt|Decrypt)\b"
-        r"|\bQc3\w+|\bbn_mod_exp\b|\bBN_mod_exp\w*|BEGIN [A-Z ]*PRIVATE KEY"),
+        r"|\bQc3(?:CalculateSignature|VerifySignature|GenerateDiffieHellman\w*|CalculateDiffieHellman\w*|GenerateDH\w*|CalculateDH\w*|EncryptData|DecryptData|ExtractPublicKey|ImportKey)\w*|\bbn_mod_exp\b|\bBN_mod_exp\w*|BEGIN [A-Z ]*PRIVATE KEY"),
 }
 
 
