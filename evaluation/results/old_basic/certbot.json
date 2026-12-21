@@ -1,0 +1,140 @@
+{
+ "scanner": "old_basic",
+ "repo": "certbot",
+ "commit": "95e7f398fffdfdbe606501255fb605d418e8a19d",
+ "files": 366,
+ "lines": 75744,
+ "skipped": [],
+ "seconds_median": 0.4502,
+ "runs": 5,
+ "finding_count": 14,
+ "known_parameter_count": 10,
+ "findings": [
+  {
+   "file": "acme/examples/http01_example.py",
+   "line": 72,
+   "primitive": "RSA",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "rsa.generate_private_key(...)"
+  },
+  {
+   "file": "acme/examples/http01_example.py",
+   "line": 161,
+   "primitive": "RSA",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "rsa.generate_private_key(...)"
+  },
+  {
+   "file": "acme/src/acme/_internal/tests/client_test.py",
+   "line": 688,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "SECP256R1",
+   "usage": "key_generation",
+   "evidence": "ec.generate_private_key(...)"
+  },
+  {
+   "file": "acme/src/acme/_internal/tests/crypto_util_test.py",
+   "line": 120,
+   "primitive": "RSA",
+   "key_size": 2048,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "rsa.generate_private_key(...)"
+  },
+  {
+   "file": "acme/src/acme/_internal/tests/crypto_util_test.py",
+   "line": 206,
+   "primitive": "RSA",
+   "key_size": 2048,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "rsa.generate_private_key(...)"
+  },
+  {
+   "file": "certbot-ci/src/certbot_integration_tests/utils/misc.py",
+   "line": 218,
+   "primitive": "RSA",
+   "key_size": 2048,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "rsa.generate_private_key(...)"
+  },
+  {
+   "file": "certbot-ci/src/certbot_integration_tests/utils/misc.py",
+   "line": 220,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "SECP384R1",
+   "usage": "key_generation",
+   "evidence": "ec.generate_private_key(...)"
+  },
+  {
+   "file": "certbot/src/certbot/_internal/tests/renewal_test.py",
+   "line": 28,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "SECP256R1",
+   "usage": "key_generation",
+   "evidence": "ec.generate_private_key(...)"
+  },
+  {
+   "file": "certbot/src/certbot/_internal/tests/san_test.py",
+   "line": 70,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "SECP256R1",
+   "usage": "key_generation",
+   "evidence": "ec.generate_private_key(...)"
+  },
+  {
+   "file": "certbot/src/certbot/_internal/tests/san_test.py",
+   "line": 89,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "SECP256R1",
+   "usage": "key_generation",
+   "evidence": "ec.generate_private_key(...)"
+  },
+  {
+   "file": "certbot/src/certbot/_internal/tests/san_test.py",
+   "line": 113,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "SECP256R1",
+   "usage": "key_generation",
+   "evidence": "ec.generate_private_key(...)"
+  },
+  {
+   "file": "certbot/src/certbot/_internal/tests/san_test.py",
+   "line": 134,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "SECP256R1",
+   "usage": "key_generation",
+   "evidence": "ec.generate_private_key(...)"
+  },
+  {
+   "file": "certbot/src/certbot/crypto_util.py",
+   "line": 251,
+   "primitive": "RSA",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "rsa.generate_private_key(...)"
+  },
+  {
+   "file": "certbot/src/certbot/crypto_util.py",
+   "line": 261,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "ec.generate_private_key(...)"
+  }
+ ]
+}

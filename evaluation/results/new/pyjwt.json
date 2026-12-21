@@ -5,11 +5,47 @@
  "files": 26,
  "lines": 9479,
  "skipped": [],
- "seconds_median": 0.0545,
+ "seconds_median": 0.0796,
  "runs": 5,
- "finding_count": 29,
+ "finding_count": 39,
  "known_parameter_count": 10,
  "findings": [
+  {
+   "file": "jwt/algorithms.py",
+   "line": 333,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "load_der_public_key(...)"
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 544,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "load_ssh_public_key(...)"
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 548,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "load_pem_private_key(...)"
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 555,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "load_pem_public_key(...)"
+  },
   {
    "file": "jwt/algorithms.py",
    "line": 641,
@@ -66,6 +102,33 @@
   },
   {
    "file": "jwt/algorithms.py",
+   "line": 744,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "load_ssh_public_key(...)"
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 746,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "load_pem_public_key(...)"
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 757,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "load_pem_private_key(...)"
+  },
+  {
+   "file": "jwt/algorithms.py",
    "line": 766,
    "primitive": "ECC",
    "key_size": null,
@@ -117,6 +180,33 @@
    "curve": null,
    "usage": "signing",
    "evidence": ".verify(padding.PSS(...))"
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 976,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "load_pem_public_key(...)"
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 978,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "load_pem_private_key(...)"
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 980,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "load_ssh_public_key(...)"
   },
   {
    "file": "jwt/algorithms.py",

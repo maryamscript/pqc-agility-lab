@@ -14,9 +14,82 @@
    "reason": "SyntaxError"
   }
  ],
- "seconds_median": 0.2743,
+ "seconds_median": 0.4212,
  "runs": 5,
- "finding_count": 0,
+ "finding_count": 8,
  "known_parameter_count": 0,
- "findings": []
+ "findings": [
+  {
+   "file": "lib/net_mosq.c",
+   "line": 855,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "ENGINE_load_private_key(...)"
+  },
+  {
+   "file": "lib/net_mosq.c",
+   "line": 862,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "SSL_CTX_use_PrivateKey(...)"
+  },
+  {
+   "file": "lib/net_mosq.c",
+   "line": 870,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "SSL_CTX_use_PrivateKey_file(...)"
+  },
+  {
+   "file": "src/net.c",
+   "line": 567,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "SSL_CTX_use_PrivateKey_file(...)"
+  },
+  {
+   "file": "src/net.c",
+   "line": 635,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "ENGINE_load_private_key(...)"
+  },
+  {
+   "file": "src/net.c",
+   "line": 641,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "SSL_CTX_use_PrivateKey(...)"
+  },
+  {
+   "file": "test/lib/c/08-ssl-connect-cert-auth-custom-ssl-ctx.c",
+   "line": 67,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "SSL_CTX_use_PrivateKey_file(...)"
+  },
+  {
+   "file": "test/lib/cpp/08-ssl-connect-cert-auth-custom-ssl-ctx.cpp",
+   "line": 73,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "SSL_CTX_use_PrivateKey_file(...)"
+  }
+ ]
 }

@@ -1,0 +1,41 @@
+{
+ "scanner": "old_basic",
+ "repo": "openvpn",
+ "commit": "730aacbb59552c8e250cae96b8cb503b402f5049",
+ "files": 342,
+ "lines": 161771,
+ "skipped": [
+  {
+   "file": "sample/sample-plugins/keying-material-exporter-demo/http-client.py",
+   "reason": "SyntaxError"
+  },
+  {
+   "file": "sample/sample-plugins/keying-material-exporter-demo/http-server.py",
+   "reason": "SyntaxError"
+  }
+ ],
+ "seconds_median": 0.3273,
+ "runs": 5,
+ "finding_count": 2,
+ "known_parameter_count": 1,
+ "findings": [
+  {
+   "file": "src/openvpn/ssl_openssl.c",
+   "line": 763,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "nid",
+   "usage": "key_generation",
+   "evidence": "EC_KEY_new_by_curve_name(...)"
+  },
+  {
+   "file": "src/openvpn/ssl_openssl.c",
+   "line": 766,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "NID_secp384r1",
+   "usage": "key_generation",
+   "evidence": "EC_KEY_new_by_curve_name(...)"
+  }
+ ]
+}

@@ -16,7 +16,7 @@ from common import HERE, load_repos
 SUPPORTED = {"openssl", "cryptography", "pycryptodome"}
 USES = {"key_generation", "key_loading", "signing", "key_exchange", "encryption", "hardcoded_key"}
 LABELS = USES | {"not_use", "unsure"}
-SCANNERS = ["regex", "old", "old_basic", "new"]
+SCANNERS = ["regex", "old", "old_basic", "new_first", "new"]
 SCOPES = {
     "all": "every kind of use, any library",
     "supported": "every kind of use, only OpenSSL, cryptography and PyCryptodome (plus hardcoded keys)",
@@ -107,9 +107,10 @@ def show(value, interval):
 
 
 def main():
-    labels, scans = {}, {}
+    labels, scans, sets = {}, {}, {}
     for repo in load_repos():
         name = repo["name"]
+        sets.setdefault(repo["set"], []).append(name)
         with (HERE / "labels" / f"{name}.csv").open(encoding="utf-8", newline="") as handle:
             labels[name] = list(csv.DictReader(handle))
         for scanner in SCANNERS:
@@ -137,13 +138,10 @@ def main():
         lines += ["", f"## Accuracy: {scope}", "", f"Counts {meaning}.", "",
                   "| Scanner | Repo | TP | FP | FN | Precision | Recall | F1 |", "|---|---|---|---|---|---|---|---|"]
         for scanner in present:
-            pooled = []
-            for name in [*labels, "ALL"]:
-                if name == "ALL":
-                    pairs = pooled
-                else:
-                    pairs = judge(labels[name], scans[(scanner, name)]["findings"], scope)
-                    pooled += pairs
+            judged = {n: judge(labels[n], scans[(scanner, n)]["findings"], scope) for n in labels}
+            # Never pooled together: the scanner was improved on the first set.
+            groups = {f"ALL {which}": [p for n in names for p in judged[n]] for which, names in sets.items()}
+            for name, pairs in {**judged, **groups}.items():
                 m = metrics(pairs)
                 report["scores"].setdefault(scope, {}).setdefault(scanner, {})[name] = m
                 lines.append(f"| {scanner} | {name} | {m['tp']} | {m['fp']} | {m['fn']} | "

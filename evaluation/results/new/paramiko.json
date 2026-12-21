@@ -5,9 +5,9 @@
  "files": 70,
  "lines": 27711,
  "skipped": [],
- "seconds_median": 0.1402,
+ "seconds_median": 0.1842,
  "runs": 5,
- "finding_count": 35,
+ "finding_count": 38,
  "known_parameter_count": 13,
  "findings": [
   {
@@ -45,6 +45,15 @@
    "curve": null,
    "usage": "key_generation",
    "evidence": "ec.generate_private_key(...)"
+  },
+  {
+   "file": "paramiko/ecdsakey.py",
+   "line": 287,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "load_der_private_key(...)"
   },
   {
    "file": "paramiko/ecdsakey.py",
@@ -180,6 +189,24 @@
    "curve": "X25519",
    "usage": "key_exchange",
    "evidence": "X25519 key .exchange(...)"
+  },
+  {
+   "file": "paramiko/pkey.py",
+   "line": 219,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "load_ssh_private_key(...)"
+  },
+  {
+   "file": "paramiko/pkey.py",
+   "line": 224,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "load_pem_private_key(...)"
   },
   {
    "file": "paramiko/rsakey.py",

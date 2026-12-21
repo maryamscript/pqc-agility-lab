@@ -1,0 +1,470 @@
+{
+ "scanner": "regex",
+ "repo": "certbot",
+ "commit": "95e7f398fffdfdbe606501255fb605d418e8a19d",
+ "files": 366,
+ "lines": 75744,
+ "skipped": [],
+ "seconds_median": 0.2733,
+ "runs": 5,
+ "finding_count": 57,
+ "known_parameter_count": 11,
+ "findings": [
+  {
+   "file": "acme/examples/http01_example.py",
+   "line": 72,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "acme/examples/http01_example.py",
+   "line": 161,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "acme/src/acme/_internal/tests/challenges_test.py",
+   "line": 56,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "acme/src/acme/_internal/tests/challenges_test.py",
+   "line": 62,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "acme/src/acme/_internal/tests/challenges_test.py",
+   "line": 68,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "acme/src/acme/_internal/tests/challenges_test.py",
+   "line": 75,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "acme/src/acme/_internal/tests/challenges_test.py",
+   "line": 318,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "acme/src/acme/_internal/tests/challenges_test.py",
+   "line": 326,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "acme/src/acme/_internal/tests/challenges_test.py",
+   "line": 356,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "acme/src/acme/_internal/tests/client_test.py",
+   "line": 688,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP256R1"
+  },
+  {
+   "file": "acme/src/acme/_internal/tests/client_test.py",
+   "line": 702,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "acme/src/acme/_internal/tests/crypto_util_test.py",
+   "line": 120,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": 2048,
+   "curve": null
+  },
+  {
+   "file": "acme/src/acme/_internal/tests/crypto_util_test.py",
+   "line": 206,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": 2048,
+   "curve": null
+  },
+  {
+   "file": "acme/src/acme/_internal/tests/crypto_util_test.py",
+   "line": 264,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "acme/src/acme/_internal/tests/jws_test.py",
+   "line": 47,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "acme/src/acme/_internal/tests/jws_test.py",
+   "line": 60,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "acme/src/acme/challenges.py",
+   "line": 243,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "acme/src/acme/challenges.py",
+   "line": 310,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "acme/src/acme/challenges.py",
+   "line": 417,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "acme/src/acme/challenges.py",
+   "line": 429,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "acme/src/acme/client.py",
+   "line": 661,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "acme/src/acme/crypto_util.py",
+   "line": 97,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "acme/src/acme/crypto_util.py",
+   "line": 133,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "acme/src/acme/crypto_util.py",
+   "line": 297,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "acme/src/acme/jws.py",
+   "line": 56,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "acme/src/acme/messages.py",
+   "line": 321,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/assertions.py",
+   "line": 33,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/assertions.py",
+   "line": 48,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "certbot-ci/src/certbot_integration_tests/utils/misc.py",
+   "line": 218,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": 2048,
+   "curve": null
+  },
+  {
+   "file": "certbot-ci/src/certbot_integration_tests/utils/misc.py",
+   "line": 220,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP384R1"
+  },
+  {
+   "file": "certbot-ci/src/certbot_integration_tests/utils/misc.py",
+   "line": 238,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "certbot-ci/src/certbot_integration_tests/utils/pebble_ocsp_server.py",
+   "line": 34,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "certbot-ci/src/certbot_integration_tests/utils/pebble_ocsp_server.py",
+   "line": 77,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "certbot-compatibility-test/src/certbot_compatibility_test/util.py",
+   "line": 102,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "certbot/src/certbot/_internal/client.py",
+   "line": 199,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "certbot/src/certbot/_internal/renewal.py",
+   "line": 758,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "certbot/src/certbot/_internal/storage.py",
+   "line": 1098,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "certbot/src/certbot/_internal/tests/crypto_util_test.py",
+   "line": 212,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": 2048,
+   "curve": null
+  },
+  {
+   "file": "certbot/src/certbot/_internal/tests/crypto_util_test.py",
+   "line": 219,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "certbot/src/certbot/_internal/tests/plugins/webroot_test.py",
+   "line": 260,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "certbot/src/certbot/_internal/tests/renewal_test.py",
+   "line": 28,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP256R1"
+  },
+  {
+   "file": "certbot/src/certbot/_internal/tests/renewal_test.py",
+   "line": 40,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "certbot/src/certbot/_internal/tests/san_test.py",
+   "line": 70,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP256R1"
+  },
+  {
+   "file": "certbot/src/certbot/_internal/tests/san_test.py",
+   "line": 81,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "certbot/src/certbot/_internal/tests/san_test.py",
+   "line": 89,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP256R1"
+  },
+  {
+   "file": "certbot/src/certbot/_internal/tests/san_test.py",
+   "line": 105,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "certbot/src/certbot/_internal/tests/san_test.py",
+   "line": 113,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP256R1"
+  },
+  {
+   "file": "certbot/src/certbot/_internal/tests/san_test.py",
+   "line": 126,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "certbot/src/certbot/_internal/tests/san_test.py",
+   "line": 134,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP256R1"
+  },
+  {
+   "file": "certbot/src/certbot/_internal/tests/san_test.py",
+   "line": 147,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "certbot/src/certbot/crypto_util.py",
+   "line": 164,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "certbot/src/certbot/crypto_util.py",
+   "line": 251,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "certbot/src/certbot/crypto_util.py",
+   "line": 261,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "certbot/src/certbot/crypto_util.py",
+   "line": 292,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "certbot/src/certbot/crypto_util.py",
+   "line": 355,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "certbot/src/certbot/crypto_util.py",
+   "line": 359,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "certbot/src/certbot/tests/util.py",
+   "line": 126,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  }
+ ]
+}

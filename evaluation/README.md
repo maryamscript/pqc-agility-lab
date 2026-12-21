@@ -1,7 +1,30 @@
 # Real-repo evaluation
 
-Measures the scanner on four pinned open-source projects, next to the old
+Measures the scanner on six pinned open-source projects, next to the old
 scanner and a plain RegEx tool. Results: [`results/scores.md`](results/scores.md).
+
+## What the numbers say
+
+Libraries the scanner supports, provisional labels:
+
+| Projects | Scanner | Found | Missed | False alarms |
+|---|---|---|---|---|
+| Unseen (certbot, OpenVPN) | Plain RegEx | 13 | 2 | 3 |
+| | Original scanner | 2 | 13 | 0 |
+| | New scanner, first version | 5 | 10 | 0 |
+| | New scanner, improved | 9 | 6 | 0 |
+| Used for improving (other four) | Plain RegEx | 33 | 9 | 19 |
+| | Original scanner | 1 | 41 | 0 |
+| | New scanner, first version | 23 | 19 | 0 |
+| | New scanner, improved | 36 | 6 | 0 |
+
+- The new scanner finds far more than the original and gave no false alarm in
+  any sample.
+- **On unseen projects plain RegEx still found more.** The sample is too small
+  to say which is better overall. The new scanner trades some misses for
+  results that need no sorting through.
+- Quote the *unseen* rows. The scanner was improved after its misses on the
+  other four were read, so those rows flatter it.
 
 ## Commands
 
@@ -12,6 +35,7 @@ python fetch_repos.py
 python run_scanners.py regex
 python run_scanners.py old            # tag baseline-2026-12-21, best C++ rules
 python run_scanners.py old_basic      # same tag, the two-rule C++ scanner /scan used
+python run_scanners.py new_first --python ../backend/.venv/Scripts/python.exe  # before improvement
 python run_scanners.py new --backend ../backend --python ../backend/.venv/Scripts/python.exe
 python score.py                       # rewrites results/scores.md and scores.json
 python -m pytest tests                # needs pytest
@@ -25,7 +49,7 @@ The labels were **proposed by an AI assistant**. Until a person checks them,
 every score is provisional.
 
 1. Read [`LABELLING.md`](LABELLING.md).
-2. For each row in `labels/*.csv` (174 in total), open the file at that line and
+2. For each row in `labels/*.csv` (274 in total), open the file at that line and
    decide **before** looking at `proposed_label`.
 3. Write your label in `human_label` and your name in `reviewer`, even if you
    agree. Do not look at scanner results first.
@@ -44,6 +68,11 @@ they agree.
   statement, so calls spread over several lines are treated fairly.
 - **Order of work.** The RegEx patterns, sampler and labelling rules were
   committed before any row was labelled, and the labels before any scanner ran.
+- **Held-out projects.** After the first run, the misses were read and one kind
+  was fixed: loading a key whose algorithm the code does not show. Certbot and
+  OpenVPN were sampled before that change and labelled without seeing any
+  scanner output. The scanner has not been changed since they were scored; any
+  later change based on them needs new unseen projects.
 - **One correction.** The first draw was full of IBM `Qc3_*` constants and
   `"rsa.key"` file names. Those two patterns were narrowed and the sample was
   redrawn once, before labelling and before any scanner ran.
@@ -59,7 +88,7 @@ they agree.
 - Calls to a project's own wrapper (`algo.sign(...)`) count as not a use.
   Fifteen of the 16 sampled RegEx false alarms in PyJWT are of this kind, so its
   precision there depends on that rule.
-- The four repositories were chosen by hand. They are crypto-heavy apart from
+- The six repositories were chosen by hand. They are crypto-heavy apart from
   mosquitto and do not represent all software.
 - Some excerpts and strings in the labels are public test keys from those
   projects; only their first line is copied.

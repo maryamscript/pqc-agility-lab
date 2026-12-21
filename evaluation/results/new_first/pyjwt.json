@@ -1,0 +1,275 @@
+{
+ "scanner": "new_first",
+ "repo": "pyjwt",
+ "commit": "0d231bfe088fc9af9a102ad04533daa50cbb2ac5",
+ "files": 26,
+ "lines": 9479,
+ "skipped": [],
+ "seconds_median": 0.0706,
+ "runs": 5,
+ "finding_count": 29,
+ "known_parameter_count": 10,
+ "findings": [
+  {
+   "file": "jwt/algorithms.py",
+   "line": 641,
+   "primitive": "RSA",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "rsa.RSAPublicNumbers(...)"
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 647,
+   "primitive": "RSA",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "rsa.RSAPrivateNumbers(...)"
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 662,
+   "primitive": "RSA",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "rsa.RSAPrivateNumbers(...)"
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 675,
+   "primitive": "RSA",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "rsa.RSAPublicNumbers(...)"
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 683,
+   "primitive": "RSA",
+   "key_size": null,
+   "curve": null,
+   "usage": "signing",
+   "evidence": ".sign(padding.PKCS1v15(...))"
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 688,
+   "primitive": "RSA",
+   "key_size": null,
+   "curve": null,
+   "usage": "signing",
+   "evidence": ".verify(padding.PKCS1v15(...))"
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 766,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "signing",
+   "evidence": ".sign(ec.ECDSA(...))"
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 782,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "signing",
+   "evidence": ".verify(ec.ECDSA(...))"
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 894,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "ec.EllipticCurvePublicNumbers(...)"
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 909,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "ec.EllipticCurvePrivateNumbers(...)"
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 919,
+   "primitive": "RSA",
+   "key_size": null,
+   "curve": null,
+   "usage": "signing",
+   "evidence": ".sign(padding.PSS(...))"
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 931,
+   "primitive": "RSA",
+   "key_size": null,
+   "curve": null,
+   "usage": "signing",
+   "evidence": ".verify(padding.PSS(...))"
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 1109,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "Ed25519",
+   "usage": "key_loading",
+   "evidence": "Ed25519PublicKey.from_public_bytes(...)"
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 1110,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "Ed448",
+   "usage": "key_loading",
+   "evidence": "Ed448PublicKey.from_public_bytes(...)"
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 1114,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "Ed25519",
+   "usage": "key_loading",
+   "evidence": "Ed25519PrivateKey.from_private_bytes(...)"
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 1116,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "Ed448",
+   "usage": "key_loading",
+   "evidence": "Ed448PrivateKey.from_private_bytes(...)"
+  },
+  {
+   "file": "tests/keys/__init__.py",
+   "line": 35,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "SECP521R1",
+   "usage": "key_loading",
+   "evidence": "ec.EllipticCurvePublicNumbers(...)"
+  },
+  {
+   "file": "tests/test_advisory.py",
+   "line": 9,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": "Ed25519",
+   "usage": "hardcoded_key",
+   "evidence": "ECC private key in a string"
+  },
+  {
+   "file": "tests/test_advisory.py",
+   "line": 17,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "hardcoded_key",
+   "evidence": "ECC private key in a string"
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1774,
+   "primitive": "RSA",
+   "key_size": 1024,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "rsa.generate_private_key(...)"
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1788,
+   "primitive": "RSA",
+   "key_size": 1024,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "rsa.generate_private_key(...)"
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1807,
+   "primitive": "RSA",
+   "key_size": 1024,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "rsa.generate_private_key(...)"
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1824,
+   "primitive": "RSA",
+   "key_size": 1024,
+   "curve": null,
+   "usage": "key_generation",
+   "evidence": "rsa.generate_private_key(...)"
+  },
+  {
+   "file": "tests/test_api_jws.py",
+   "line": 221,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "load_pem_private_key(...)"
+  },
+  {
+   "file": "tests/test_api_jws.py",
+   "line": 223,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "load_pem_public_key(...)"
+  },
+  {
+   "file": "tests/test_api_jws.py",
+   "line": 236,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "load_pem_private_key(...)"
+  },
+  {
+   "file": "tests/test_api_jws.py",
+   "line": 238,
+   "primitive": "ECC",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "load_pem_public_key(...)"
+  },
+  {
+   "file": "tests/test_api_jws.py",
+   "line": 798,
+   "primitive": "RSA",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "load_pem_private_key(...)"
+  },
+  {
+   "file": "tests/test_api_jws.py",
+   "line": 805,
+   "primitive": "RSA",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "load_ssh_public_key(...)"
+  }
+ ]
+}

@@ -5,9 +5,9 @@
  "files": 138,
  "lines": 61237,
  "skipped": [],
- "seconds_median": 0.1972,
+ "seconds_median": 0.3489,
  "runs": 5,
- "finding_count": 35,
+ "finding_count": 40,
  "known_parameter_count": 7,
  "findings": [
   {
@@ -120,12 +120,30 @@
   },
   {
    "file": "src/openssl.c",
+   "line": 1345,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "PEM_read_bio_PrivateKey(...)"
+  },
+  {
+   "file": "src/openssl.c",
    "line": 1348,
    "primitive": "RSA",
    "key_size": null,
    "curve": null,
    "usage": "key_loading",
    "evidence": "PEM_read_bio_RSAPrivateKey(...)"
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 1586,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "PEM_read_bio_PrivateKey(...)"
   },
   {
    "file": "src/openssl.c",
@@ -162,6 +180,15 @@
    "curve": "Ed25519",
    "usage": "key_loading",
    "evidence": "EVP_PKEY_new_raw_public_key(EVP_PKEY_ED25519)"
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 2005,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "PEM_read_bio_PrivateKey(...)"
   },
   {
    "file": "src/openssl.c",
@@ -246,6 +273,15 @@
   },
   {
    "file": "src/openssl.c",
+   "line": 2908,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "PEM_read_bio_PrivateKey(...)"
+  },
+  {
+   "file": "src/openssl.c",
    "line": 2911,
    "primitive": "ECC",
    "key_size": null,
@@ -315,6 +351,15 @@
    "curve": "X25519",
    "usage": "key_exchange",
    "evidence": "EVP_PKEY_derive_init(...)"
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 3603,
+   "primitive": "UNKNOWN",
+   "key_size": null,
+   "curve": null,
+   "usage": "key_loading",
+   "evidence": "PEM_read_bio_PrivateKey(...)"
   },
   {
    "file": "tests/test_simple.c",

@@ -1,0 +1,262 @@
+{
+ "scanner": "regex",
+ "repo": "openvpn",
+ "commit": "730aacbb59552c8e250cae96b8cb503b402f5049",
+ "files": 342,
+ "lines": 161771,
+ "skipped": [],
+ "seconds_median": 0.5471,
+ "runs": 5,
+ "finding_count": 31,
+ "known_parameter_count": 1,
+ "findings": [
+  {
+   "file": "sample/management/omi_server_demo.py",
+   "line": 285,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sample/sample-scripts/totpauth.py",
+   "line": 91,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openvpn/crypto_openssl.c",
+   "line": 1420,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openvpn/cryptoapi.c",
+   "line": 621,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openvpn/pkcs11_openssl.c",
+   "line": 346,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openvpn/ssl_openssl.c",
+   "line": 763,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openvpn/ssl_openssl.c",
+   "line": 766,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "NID_secp384r1"
+  },
+  {
+   "file": "src/openvpn/ssl_openssl.c",
+   "line": 859,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openvpn/ssl_openssl.c",
+   "line": 987,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openvpn/ssl_openssl.c",
+   "line": 1304,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openvpn/ssl_openssl.c",
+   "line": 1312,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openvpn/ssl_openssl.c",
+   "line": 1586,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openvpn/ssl_openssl.c",
+   "line": 1718,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openvpn/ssl_openssl.c",
+   "line": 1759,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openvpn/xkey_provider.c",
+   "line": 1147,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/unit_tests/openvpn/cert_data.h",
+   "line": 55,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/unit_tests/openvpn/cert_data.h",
+   "line": 106,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/unit_tests/openvpn/pkey_test_utils.c",
+   "line": 82,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/unit_tests/openvpn/pkey_test_utils.c",
+   "line": 86,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/unit_tests/openvpn/pkey_test_utils.c",
+   "line": 91,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/unit_tests/openvpn/pkey_test_utils.c",
+   "line": 103,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/unit_tests/openvpn/pkey_test_utils.c",
+   "line": 117,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/unit_tests/openvpn/pkey_test_utils.c",
+   "line": 119,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/unit_tests/openvpn/pkey_test_utils.c",
+   "line": 122,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/unit_tests/openvpn/test_cryptoapi.c",
+   "line": 173,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/unit_tests/openvpn/test_provider.c",
+   "line": 113,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/unit_tests/openvpn/test_provider.c",
+   "line": 257,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/unit_tests/openvpn/test_provider.c",
+   "line": 259,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/unit_tests/openvpn/test_provider.c",
+   "line": 264,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/unit_tests/openvpn/test_provider.c",
+   "line": 271,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/unit_tests/openvpn/test_ssl.c",
+   "line": 128,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  }
+ ]
+}
