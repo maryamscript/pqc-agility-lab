@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { scan } from "../../api";
 import { SCANNER_EXAMPLES } from "../../demoProject";
-import { download, keyLabel } from "../../lib";
+import { download, keyLabel, usageText } from "../../lib";
 import { hrefFor } from "../../routes";
 import { useShared } from "../../state";
-import type { Engine, Language } from "../../types";
+import type { Language } from "../../types";
 import { CopyButton } from "../../components/CopyButton";
 import { RiskChip } from "../../components/RiskChip";
 import { Segmented } from "../../components/Segmented";
@@ -16,9 +16,9 @@ export default function ScanTab() {
   const { scan: record, setScan } = useShared();
   const [language, setLanguage] = useState<Language>(record?.language ?? SCANNER_EXAMPLES[0].language);
   const [source, setSource] = useState(SCANNER_EXAMPLES[0].text);
-  const [engine, setEngine] = useState<Engine>(record?.engine ?? "extended");
-  const [dataValue, setDataValue] = useState(10);
-  const [exposure, setExposure] = useState(1.5);
+  // undefined = let the backend's risk rules decide
+  const [dataValue, setDataValue] = useState<number | undefined>();
+  const [exposure, setExposure] = useState<number | undefined>();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [view, setView] = useState<View>("findings");
@@ -35,8 +35,8 @@ export default function ScanTab() {
     setError(null);
     const filename = language === "python" ? "input.py" : "input.cpp";
     try {
-      const answer = await scan({ source, language, filename, engine, dataValue, exposureWeight: exposure });
-      setScan({ ...answer, engine, language, filename });
+      const answer = await scan({ source, language, filename, dataValue, exposureWeight: exposure });
+      setScan({ ...answer, language, filename });
       setView("findings");
     } catch (e) {
       setScan(null);
@@ -71,21 +71,13 @@ export default function ScanTab() {
         <textarea id="source" spellCheck={false} value={source} onChange={(e) => setSource(e.target.value)} />
 
         <div className="settings">
-          <div className="engine-row">
-            <Segmented label="Scanner" value={engine} onChange={setEngine}
-              options={[
-                { value: "extended", label: "Extended scanner", hint: "POST /cbom" },
-                { value: "basic", label: "Basic scanner", hint: "POST /scan" },
-              ]} />
-            <small>
-              {engine === "extended"
-                ? "Knows more OpenSSL calls and lets you adjust the risk inputs."
-                : "Knows two C++ patterns and uses fixed risk inputs."}
-            </small>
-          </div>
-          <Slider label="Data sensitivity" value={dataValue} min={0} max={50} disabled={engine === "basic"} onChange={setDataValue} />
-          <Slider label="Exposure weight" value={exposure} min={0} max={5} step={0.5} disabled={engine === "basic"}
-            format={(v) => v.toFixed(1)} onChange={setExposure} />
+          <Slider label="Data sensitivity" value={dataValue ?? 50} min={0} max={100} step={10}
+            format={(v) => (dataValue === undefined ? "Automatic" : `${v / 10} of 10`)} onChange={setDataValue} />
+          <Slider label="Exposure to outsiders" value={exposure ?? 6} min={0} max={10}
+            format={(v) => (exposure === undefined ? "Automatic" : `${v} of 10`)} onChange={setExposure} />
+          {(dataValue !== undefined || exposure !== undefined) && (
+            <button className="link" onClick={() => { setDataValue(undefined); setExposure(undefined); }}>Back to automatic</button>
+          )}
         </div>
 
         <button className="primary" onClick={run} disabled={busy || !source.trim()}>
@@ -99,7 +91,7 @@ export default function ScanTab() {
         {!response && !error && (
           <div className="empty">
             <h2>No results yet</h2>
-            <p>Scan some code to list its RSA and elliptic-curve keys.</p>
+            <p>Scan some code to list the keys quantum computers can break.</p>
           </div>
         )}
 
@@ -111,12 +103,6 @@ export default function ScanTab() {
               <span className="muted"> Answered in {Math.round(record.ms)} ms.</span>
             </p>
 
-            {record.engine === "basic" && record.language === "cpp" && (
-              <p className="note">
-                The basic scanner knows only two OpenSSL calls and can miss keys. Try the extended scanner.
-              </p>
-            )}
-
             <div className="tabs" role="tablist">
               {([["findings", "Findings"], ["cbom", "CBOM (JSON)"]] as [View, string][]).map(([id, label]) => (
                 <button key={id} role="tab" aria-selected={view === id} onClick={() => setView(id)}>{label}</button>
@@ -125,14 +111,14 @@ export default function ScanTab() {
 
             {view === "findings" && (
               components.length === 0 ? (
-                <p className="empty-line">No RSA or elliptic-curve key generation found in this code.</p>
+                <p className="empty-line">No quantum-vulnerable keys found in this code.</p>
               ) : (
                 <ul className="ranking">
                   {components.map((c, i) => (
                     <li key={i}>
                       <div className="row-static">
                         <span className="what">{keyLabel(c)}</span>
-                        <span className="where">line {c.line}, {c.library}: {c.evidence}</span>
+                        <span className="where">line {c.line}, {usageText(c)}, {c.library}: {c.evidence}</span>
                         <span className="score">{c.risk.score}</span>
                         <RiskChip level={c.risk.level} />
                       </div>

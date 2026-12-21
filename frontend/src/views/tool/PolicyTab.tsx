@@ -3,10 +3,8 @@ import { hrefFor } from "../../routes";
 import { useShared } from "../../state";
 import { CopyButton } from "../../components/CopyButton";
 
-const SHIM_COMMANDS = `cd shim
-cmake -S . -B build
-cmake --build build
-./build/pqc_shim_demo ../examples/config.yaml`;
+const SHIM_COMMANDS = `docker compose build
+docker compose run --rm demo`;
 
 const FIELDS: [string, string][] = [
   ["crypto_mode", "PQC_HYBRID uses a classical and a post-quantum algorithm together. CLASSICAL means no vulnerable keys were found."],
@@ -63,11 +61,11 @@ export default function PolicyTab() {
           <h2 className="small-title">Try it on the C++ shim</h2>
           <p className="sub first">
             The shim reads this file and picks the algorithm. It runs outside the browser. Save the policy as
-            config.yaml, then run:
+            examples/config.yaml, then run this in the project folder with Docker Desktop open:
           </p>
           <pre className="cmd">{SHIM_COMMANDS}</pre>
           <CopyButton text={SHIM_COMMANDS} label="Copy commands" />
-          <p className="note">The shim uses toy algorithms and is not secure cryptography.</p>
+          <p className="note">The shim uses ML-KEM-768 from OpenSSL. It is a student prototype and has not been security reviewed.</p>
         </div>
       </div>
     </div>

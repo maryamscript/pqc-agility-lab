@@ -120,8 +120,8 @@ RSA *make_session_rsa(BIGNUM *e) {
 LEGACY_KEY = generate(2048)
 `,
     note:
-      "This file holds an RSA key, but the scanner reads calls like RSA.generate(...) and does not follow " +
-      "directly imported functions. A clean scan is not proof that code is safe.",
+      "This key is created by a function imported on its own, so searching for the text RSA.generate would miss it. " +
+      "The scanner follows the import.",
   },
 ];
 

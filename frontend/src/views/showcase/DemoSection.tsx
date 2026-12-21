@@ -4,23 +4,19 @@ import { DEMO_FILES, DEMO_NAME } from "../../demoProject";
 import {
   aggregate, componentKey, download, keyLabel, levelText, migratedKeys, plural, rankComponents,
 } from "../../lib";
-import type { Component, Engine, ProjectScan } from "../../types";
+import type { Component, ProjectScan } from "../../types";
 import { CodeView, type Mark } from "../../components/CodeView";
 import { CopyButton } from "../../components/CopyButton";
 import { ExposurePanel, useExposure } from "../../components/ExposurePanel";
 import { RiskChip } from "../../components/RiskChip";
 import { ScheduleList } from "../../components/ScheduleList";
-import { Segmented } from "../../components/Segmented";
 import { Slider } from "../../components/Slider";
 
-const SHIM_COMMANDS = `cd shim
-cmake -S . -B build
-cmake --build build
-./build/pqc_shim_demo ../examples/config.yaml`;
+const SHIM_COMMANDS = `docker compose build
+docker compose run --rm demo`;
 
 export default function DemoSection() {
-  const [engine, setEngine] = useState<Engine>("extended");
-  const [dataValue, setDataValue] = useState(10);
+  const [dataValue, setDataValue] = useState<number | undefined>(); // undefined = the risk rules decide
   const [scan, setScan] = useState<ProjectScan | null>(null);
   const [busy, setBusy] = useState(false);
   const [rescoring, setRescoring] = useState(false);
@@ -36,12 +32,12 @@ export default function DemoSection() {
   const exposure = useExposure(scan ? components.length : null);
   const { perYear, migrationYears } = exposure;
 
-  const runScan = useCallback(async (which: Engine, value: number, quiet: boolean) => {
+  const runScan = useCallback(async (value: number | undefined, quiet: boolean) => {
     const mine = ++token.current;
     quiet ? setRescoring(true) : setBusy(true);
     setError(null);
     try {
-      const scans = await scanProject(DEMO_FILES, which, value);
+      const scans = await scanProject(DEMO_FILES, value);
       if (mine === token.current) setScan(aggregate(scans));
     } catch (e) {
       if (mine === token.current) setError((e as Error).message);
@@ -53,7 +49,7 @@ export default function DemoSection() {
     }
   }, []);
 
-  // Changing the scanner or the data sensitivity re-scans (after a short pause for the slider).
+  // Changing the data sensitivity re-scans (after a short pause for the slider).
   const firstRun = useRef(true);
   useEffect(() => {
     if (firstRun.current) {
@@ -61,10 +57,10 @@ export default function DemoSection() {
       return;
     }
     if (!scan) return;
-    const timer = window.setTimeout(() => runScan(engine, dataValue, true), 320);
+    const timer = window.setTimeout(() => runScan(dataValue, true), 320);
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [engine, dataValue]);
+  }, [dataValue]);
 
   const ranked = useMemo(() => rankComponents(components), [components]);
   const migrated = useMemo(() => migratedKeys(components, perYear, year), [components, perYear, year]);
@@ -78,7 +74,7 @@ export default function DemoSection() {
   for (const c of components.filter((x) => x.file === file.path)) {
     const done = migrated.has(componentKey(c));
     marks[c.line] = done
-      ? { tone: "done", label: "Migrated to ML-KEM hybrid" }
+      ? { tone: "done", label: "Migrated in this plan" }
       : { tone: c.risk.level.toLowerCase() as Mark["tone"], label: `${keyLabel(c)}, ${levelText(c.risk.level).toLowerCase()} risk` };
   }
 
@@ -99,7 +95,7 @@ export default function DemoSection() {
             sliders to see when the data becomes exposed.
           </p>
           <div className="cta-row">
-            <button className="primary big" onClick={() => runScan(engine, dataValue, false)} disabled={busy}>
+            <button className="primary big" onClick={() => runScan(dataValue, false)} disabled={busy}>
               {busy ? `Scanning ${DEMO_FILES.length} files` : scan ? "Run again" : "Run the demo"}
             </button>
             {scan && !busy && (
@@ -126,11 +122,6 @@ export default function DemoSection() {
                   : `${DEMO_FILES.length} files, not scanned yet.`}
               </p>
             </div>
-            <Segmented label="Scanner" value={engine} onChange={setEngine}
-              options={[
-                { value: "extended", label: "Extended scanner", hint: "POST /cbom: recognises more OpenSSL calls" },
-                { value: "basic", label: "Basic scanner", hint: "POST /scan: the original two C++ patterns" },
-              ]} />
           </div>
 
           <div className="workbench">
@@ -176,10 +167,16 @@ export default function DemoSection() {
                   ))}
                 </ul>
                 <div className="rank-side">
-                  <Slider label="How sensitive is the protected data?" value={dataValue} min={0} max={50}
-                    hint="Raising it raises every score" onChange={setDataValue} disabled={engine === "basic"} />
-                  {engine === "basic" && <p className="note">The basic scanner uses fixed scores.</p>}
-                  <p className="formula">Risk = (10 × algorithm weight) + (data sensitivity × 1.5). Smaller RSA keys score higher.</p>
+                  <Slider label="How sensitive is the protected data?" value={dataValue ?? 50} min={0} max={100} step={10}
+                    format={(v) => (dataValue === undefined ? "Automatic" : `${v / 10} of 10`)}
+                    hint="Automatic uses the file's folder, such as payments or auth" onChange={setDataValue} />
+                  {dataValue !== undefined && (
+                    <button className="link" onClick={() => setDataValue(undefined)}>Back to automatic</button>
+                  )}
+                  <p className="formula">
+                    Risk, from 0 to 10 = (10 × algorithm weight) + (data sensitivity × exposure). Smaller keys score
+                    higher because they should be replaced first, not because larger ones are quantum-safe.
+                  </p>
                 </div>
               </div>
             </li>
@@ -228,11 +225,11 @@ export default function DemoSection() {
                   <h4>Try it on the C++ shim</h4>
                   <p>
                     The shim reads this file and picks the algorithm. It runs outside the browser. Save the policy as
-                    config.yaml, then run:
+                    examples/config.yaml, then run this in the project folder with Docker Desktop open:
                   </p>
                   <pre className="cmd">{SHIM_COMMANDS}</pre>
                   <CopyButton text={SHIM_COMMANDS} label="Copy commands" />
-                  <p className="note">The shim uses toy algorithms and is not secure cryptography.</p>
+                  <p className="note">The shim uses ML-KEM-768 from OpenSSL. It is a student prototype and has not been security reviewed.</p>
                 </div>
               </div>
             </li>

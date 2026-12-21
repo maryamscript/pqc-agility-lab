@@ -2,7 +2,7 @@
 
 import { languageOf } from "./lib";
 import type {
-  BenchmarkResponse, DemoFile, Engine, FileScan, Language, ScanResponse, SimulationResponse,
+  BenchmarkResponse, DemoFile, FileScan, Language, ScanResponse, SimulationResponse,
 } from "./types";
 
 export class ApiError extends Error {
@@ -75,33 +75,26 @@ export interface ScanOptions {
   source: string;
   language: Language;
   filename: string;
-  engine: Engine;
   dataValue?: number;
   exposureWeight?: number;
 }
 
-/**
- * Extended engine: POST /cbom (more C/C++ calls, adjustable risk inputs).
- * Basic engine:    POST /scan (the original endpoint, default risk inputs).
- */
+/** Scan one file. Risk inputs that are left out come from the backend's rules for that path. */
 export async function scan(options: ScanOptions): Promise<{ response: ScanResponse; ms: number }> {
   const body: Record<string, unknown> = {
     source_code: options.source,
     language: options.language,
     filename: options.filename,
   };
-  if (options.engine === "extended") {
-    if (options.dataValue !== undefined) body.data_value = options.dataValue;
-    if (options.exposureWeight !== undefined) body.exposure_weight = options.exposureWeight;
-  }
-  const { data, ms } = await request<ScanResponse>("POST", options.engine === "extended" ? "/cbom" : "/scan", body);
+  if (options.dataValue !== undefined) body.data_value = options.dataValue;
+  if (options.exposureWeight !== undefined) body.exposure_weight = options.exposureWeight;
+  const { data, ms } = await request<ScanResponse>("POST", "/cbom", body);
   return { response: data, ms };
 }
 
 export async function scanProject(
   files: DemoFile[],
-  engine: Engine,
-  dataValue: number,
+  dataValue?: number,
 ): Promise<FileScan[]> {
   return Promise.all(
     files.map(async (file) => {
@@ -109,7 +102,6 @@ export async function scanProject(
         source: file.text,
         language: file.language ?? languageOf(file.path),
         filename: file.path,
-        engine,
         dataValue,
       });
       return { file, response, ms };

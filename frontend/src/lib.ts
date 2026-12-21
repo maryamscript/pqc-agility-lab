@@ -14,13 +14,19 @@ export function languageOf(path: string): "python" | "cpp" {
 
 /** Short description of a key: "RSA 2048-bit", "ECC SECP256R1", "RSA, size unknown". */
 export function keyLabel(c: Pick<Component, "primitive" | "key_size" | "curve">): string {
+  if (c.primitive === "UNKNOWN") return "Key of unknown type";
   if (c.key_size) return `${c.primitive} ${c.key_size}-bit`;
   if (c.curve) return `${c.primitive} ${c.curve}`;
   return `${c.primitive}, size unknown`;
 }
 
-export function componentKey(c: Pick<Component, "file" | "line">): string {
-  return `${c.file}:${c.line}`;
+/** What the code does with the key: "key_generation" becomes "key generation". */
+export function usageText(c: Pick<Component, "usage">): string {
+  return (c.usage ?? "key_generation").replace(/_/g, " ");
+}
+
+export function componentKey(c: Pick<Component, "file" | "line" | "column">): string {
+  return `${c.file}:${c.line}:${c.column}`;
 }
 
 /** Highest risk first. Ties keep scan order, so the result is deterministic. */
@@ -95,7 +101,7 @@ export function buildSchedule(components: Component[], perYear: number): PlanYea
   return plan;
 }
 
-/** Set of "file:line" keys already migrated after `year` years of the plan. */
+/** Set of "file:line:column" keys already migrated after `year` years of the plan. */
 export function migratedKeys(components: Component[], perYear: number, year: number): Set<string> {
   const ranked = rankComponents(components);
   const count = migratedCount(ranked.length, perYear, year);

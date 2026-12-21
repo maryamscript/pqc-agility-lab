@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   aggregate, buildSchedule, keyLabel, languageOf, migratedCount, migratedKeys, mosca,
-  plural, rankComponents, verdict, vulnerableOf, yearsNeeded,
+  plural, rankComponents, verdict, vulnerableOf, yearsNeeded, usageText
 } from "./lib";
 import type { Component, FileScan, Level } from "./types";
 
@@ -109,8 +109,8 @@ describe("migration schedule", () => {
   it("lists which keys are migrated at a given year", () => {
     const keys = migratedKeys(items, 2, 1);
     expect(keys.size).toBe(2);
-    expect(keys.has("f.py:1")).toBe(true); // highest score
-    expect(keys.has("f.py:7")).toBe(false);
+    expect(keys.has("f.py:1:0")).toBe(true); // highest score
+    expect(keys.has("f.py:7:0")).toBe(false);
   });
 });
 
@@ -158,5 +158,15 @@ describe("wording", () => {
     expect(verdict(mosca(10, 8, 15), true)).toMatch(/Exposed for 3 years/);
     expect(verdict(mosca(10, 5, 15), true)).toMatch(/Just in time/);
     expect(verdict(mosca(10, 2, 20), true)).toMatch(/Safe with 8 years to spare/);
+  });
+});
+
+describe("finding labels", () => {
+  it("does not invent an algorithm the code does not show", () => {
+    expect(keyLabel({ primitive: "UNKNOWN", key_size: null, curve: null })).toBe("Key of unknown type");
+  });
+
+  it("writes the usage in plain words", () => {
+    expect(usageText({ usage: "key_loading" })).toBe("key loading");
   });
 });

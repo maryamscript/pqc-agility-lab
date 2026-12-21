@@ -3,18 +3,18 @@
 
 export type Language = "python" | "cpp";
 export type Level = "CRITICAL" | "HIGH" | "MEDIUM" | "LOW";
-export type Engine = "extended" | "basic"; // extended = POST /cbom, basic = POST /scan
 
 export interface Component {
   file: string;
   line: number;
   column: number;
-  primitive: string; // "RSA" | "ECC"
+  primitive: string; // "RSA" | "ECC" | "DH" | "DSA" | "UNKNOWN" (the code does not show it)
   library: string;
   key_size: number | null;
   curve: string | null;
   quantum_vulnerable: boolean;
   evidence: string;
+  usage?: string; // "key_generation", "key_loading", "signing", ...
   risk: { score: number; level: Level };
 }
 

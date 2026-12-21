@@ -4,8 +4,9 @@ import { useShared } from "../state";
 
 const NAMES: Record<string, string> = {
   python: "Python scanner",
-  cpp_extended: "C/C++ extended scanner",
-  cpp_basic: "C/C++ basic scanner",
+  cpp_ast: "C/C++ scanner",
+  cpp_extended: "C/C++ RegEx, nine patterns (old)",
+  cpp_basic: "C/C++ RegEx, two patterns (old)",
 };
 
 function prettyName(raw: string): string {
@@ -77,7 +78,7 @@ export function BenchmarkPanel() {
             </table>
             <p className="note">
               The same team wrote the snippets and the scanners, so this is a regression check, not proof of real-world
-              accuracy. The basic C/C++ scanner knows only two OpenSSL calls.
+              accuracy. The two old RegEx versions are kept only for comparison.
             </p>
           </section>
 

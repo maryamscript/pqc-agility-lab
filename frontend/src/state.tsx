@@ -2,12 +2,11 @@
 // page can use it) and the latest benchmark (so it is not re-run on every visit).
 
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
-import type { BenchmarkResponse, Engine, Language, ScanResponse } from "./types";
+import type { BenchmarkResponse, Language, ScanResponse } from "./types";
 
 export interface ScanRecord {
   response: ScanResponse;
   ms: number;
-  engine: Engine;
   language: Language;
   filename: string;
 }

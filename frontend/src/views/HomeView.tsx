@@ -21,7 +21,7 @@ const WHY = [
 ];
 
 const STEPS = [
-  { name: "Find", text: "Lists every place your Python or C/C++ code creates an RSA or elliptic-curve key.", link: "Scan code", to: hrefFor("tool", "scan") },
+  { name: "Find", text: "Lists where your Python or C/C++ code creates, loads or uses keys that quantum computers can break.", link: "Scan code", to: hrefFor("tool", "scan") },
   { name: "Rank", text: "Scores each key by risk and records them in a CBOM, a list of the cryptography in use.", link: "See the scores", to: hrefFor("tool", "scan") },
   { name: "Plan", text: "Estimates how long migration takes and whether your data is exposed meanwhile.", link: "Plan a migration", to: hrefFor("tool", "plan") },
   { name: "Protect", text: "Writes a policy file that switches a C++ crypto layer to hybrid post-quantum algorithms.", link: "Get the policy", to: hrefFor("tool", "policy") },
@@ -83,8 +83,8 @@ export default function HomeView() {
       <section className="home-section scope">
         <h2>Scope and limits</h2>
         <p>
-          A student prototype. It finds where keys are created, not every place they are used, so a clean scan does not
-          prove code is safe. The C++ layer uses toy algorithms to show the mechanism and is not secure cryptography.
+          A student prototype. It knows three crypto libraries and can miss keys, so a clean scan does not prove code is
+          safe. The C++ layer uses ML-KEM-768 from OpenSSL, but it has not been security reviewed.
         </p>
       </section>
 
