@@ -1,0 +1,28 @@
+# Build once (needs the internet):   docker compose build
+# Then, with no internet needed:
+#   docker compose run --rm tests
+#   docker compose run --rm demo
+#   docker compose run --rm bench            (add --quick for a fast check)
+# After changing code, run "docker compose build" again.
+
+x-lab: &lab
+  build: .
+  image: pqc-agility-lab
+  # No network at all: proves the demo works offline.
+  network_mode: none
+
+services:
+  tests:
+    <<: *lab
+    command: ["sh", "shim/scripts/tests.sh"]
+
+  demo:
+    <<: *lab
+    command: ["sh", "shim/scripts/demo.sh"]
+
+  bench:
+    <<: *lab
+    entrypoint: ["sh", "shim/scripts/bench.sh"]
+    command: []
+    volumes:
+      - ./shim/bench/results:/app/shim/bench/results

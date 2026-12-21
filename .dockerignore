@@ -1,0 +1,11 @@
+.*
+**/__pycache__
+**/.venv
+**/.pytest_cache
+**/node_modules
+frontend
+shim/build
+shim/build-*
+shim/bench/results
+system_simulation/output
+evaluation
