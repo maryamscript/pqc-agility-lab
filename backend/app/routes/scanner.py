@@ -1,13 +1,11 @@
 
-import ast
 import yaml
 
 from fastapi import APIRouter, HTTPException
 
 from app.models import ScanRequest
 
-from app.scanner.python_ast import CryptoScanner
-from app.scanner.cpp_analyzer import scan_cpp_source
+from app.scanner.dispatch import SourceTooComplex, scan_text
 
 from app.risk.cbom import create_cbom, create_policy
 
@@ -19,50 +17,32 @@ router = APIRouter(tags=["Scanner"])
 def scan_source(request: ScanRequest):
 
     # ----------------------------------------------------------
-    # Python scanner
+    # Shared scanner (syntax tree for Python and C/C++)
     # ----------------------------------------------------------
 
-    if request.language == "python":
+    try:
 
-        try:
-
-            tree = ast.parse(
-                request.source_code,
-                filename=request.filename
-            )
-
-            scanner = CryptoScanner(request.filename)
-
-            scanner.visit(tree)
-
-        except SyntaxError as error:
-
-            raise HTTPException(
-                status_code=400,
-                detail=(
-                    f"Invalid Python syntax "
-                    f"at line {error.lineno}"
-                )
-            )
-
-        except RecursionError:
-
-            raise HTTPException(
-                status_code=400,
-                detail="Source is nested too deeply to analyse"
-            )
-
-        findings = scanner.findings
-
-    # ----------------------------------------------------------
-    # C++ scanner
-    # ----------------------------------------------------------
-
-    elif request.language == "cpp":
-
-        findings = scan_cpp_source(
+        findings = scan_text(
             request.source_code,
-            request.filename
+            request.filename,
+            request.language
+        )
+
+    except SyntaxError as error:
+
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                f"Invalid Python syntax "
+                f"at line {error.lineno}"
+            )
+        )
+
+    except SourceTooComplex as error:
+
+        raise HTTPException(
+            status_code=400,
+            detail=str(error)
         )
 
     # ----------------------------------------------------------

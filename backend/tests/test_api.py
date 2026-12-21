@@ -161,3 +161,24 @@ def test_policy_yaml():
     parsed_yaml = yaml.safe_load(result["policy_yaml"])
 
     assert parsed_yaml == result["policy"]
+
+
+
+# --------------------------------------------------------------
+# Test 7: /scan uses the same syntax-tree scanner as /cbom
+# --------------------------------------------------------------
+
+def test_scan_finds_calls_the_old_two_rules_missed():
+
+    response = client.post(
+        "/scan",
+        json={
+            "filename": "keys.cpp",
+            "language": "cpp",
+            "source_code": "void f() { EVP_RSA_gen(3072); }"
+        }
+    )
+
+    components = response.json()["cbom"]["components"]
+
+    assert [c["key_size"] for c in components] == [3072]

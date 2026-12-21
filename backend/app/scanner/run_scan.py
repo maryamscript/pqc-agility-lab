@@ -3,8 +3,7 @@ import argparse
 
 from pathlib import Path
 
-from app.scanner.python_ast import scan_file
-from app.scanner.cpp_analyzer import scan_cpp_file
+from app.scanner.paths import scan_path
 
 from app.risk.cbom import (
     GENERATED_DIR,
@@ -12,43 +11,6 @@ from app.risk.cbom import (
     save_cbom,
     generate_policy,
 )
-
-
-# --------------------------------------------------------------
-# Supported file extensions
-# --------------------------------------------------------------
-
-PYTHON_EXTENSIONS = {".py"}
-
-CPP_EXTENSIONS = {
-    ".cpp",
-    ".cc",
-    ".cxx",
-    ".h",
-    ".hpp",
-    ".hh",
-    ".hxx",
-    ".c",
-}
-
-
-# --------------------------------------------------------------
-# Automatic language detection
-# --------------------------------------------------------------
-
-def detect_language(filename: str) -> str:
-
-    extension = Path(filename).suffix.lower()
-
-    if extension in PYTHON_EXTENSIONS:
-        return "python"
-
-    if extension in CPP_EXTENSIONS:
-        return "cpp"
-
-    raise ValueError(
-        f"Unsupported file extension: {extension}"
-    )
 
 
 # --------------------------------------------------------------
@@ -63,25 +25,27 @@ def run_scan(
 
     print(f"Scanning: {input_file}")
 
-    language = detect_language(input_file)
-
-    print(f"Detected language: {language}")
-
-    # Select the appropriate scanner
-
-    if language == "python":
-
-        findings = scan_file(input_file)
-
-    else:
-
-        findings = scan_cpp_file(input_file)
+    findings, skipped = scan_path(input_file)
 
     print(f"Findings discovered: {len(findings)}")
+
+    if skipped:
+
+        print(f"Files skipped (NOT scanned): {len(skipped)}")
+
+        for item in skipped:
+
+            print(f"  {item.file}: {item.reason}")
 
     # Generate CBOM and risk assessment
 
     cbom = create_cbom(findings)
+
+    # An honest report says what was not looked at
+
+    if skipped:
+
+        cbom["skipped_files"] = [item._asdict() for item in skipped]
 
     # Save CBOM
 
@@ -114,7 +78,7 @@ def main():
 
     parser.add_argument(
         "input",
-        help="Source file to scan"
+        help="Source file or folder to scan"
     )
 
     parser.add_argument(
