@@ -1,0 +1,112 @@
+{
+    "generated_at": "2026-12-21T16:51:34Z",
+    "quick_run": false,
+    "environment": {
+        "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+        "os": "Linux 6.18.58.1-microsoft-standard-WSL2 x86_64",
+        "openssl": "OpenSSL 3.5.10 1 Dec 2026"
+    },
+    "cycles": {
+        "kind": "reference_cycles",
+        "note": "timestamp-counter ticks: they pass at a fixed rate, so they are elapsed time in another unit, NOT true CPU cycles; the hardware counter is unavailable here"
+    },
+    "memory": {
+        "baseline_peak_rss_kb": 5060,
+        "note": "peak_rss_kb is the whole process, mostly OpenSSL itself; working_memory_kb is the extra OpenSSL heap one full exchange needs"
+    },
+    "algorithms": {
+        "ML-KEM-768": {
+            "operations": {
+                "keygen": {
+                    "median_ms": 0.0372115,
+                    "p10_ms": 0.0368178,
+                    "p90_ms": 0.0396558,
+                    "median_cycles": 108481,
+                    "runs": 2000
+                },
+                "encapsulate": {
+                    "median_ms": 0.023221,
+                    "p10_ms": 0.0229469,
+                    "p90_ms": 0.0251722,
+                    "median_cycles": 67637,
+                    "runs": 2000
+                },
+                "decapsulate": {
+                    "median_ms": 0.035263,
+                    "p10_ms": 0.0350699,
+                    "p90_ms": 0.0367141,
+                    "median_cycles": 102793,
+                    "runs": 2000
+                }
+            },
+            "public_key_bytes": 1184,
+            "public_key_format": "FIPS 203 raw encoding",
+            "ciphertext_bytes": 1088,
+            "exchange_total_bytes": 2272,
+            "peak_rss_kb": 8676,
+            "working_memory_kb": 8.73438
+        },
+        "ECDH-P256": {
+            "operations": {
+                "keygen": {
+                    "median_ms": 0.013748,
+                    "p10_ms": 0.0136579,
+                    "p90_ms": 0.0145513,
+                    "median_cycles": 39992,
+                    "runs": 2000
+                },
+                "encapsulate": {
+                    "median_ms": 0.0698215,
+                    "p10_ms": 0.0693829,
+                    "p90_ms": 0.0766024,
+                    "median_cycles": 203636,
+                    "runs": 2000
+                },
+                "decapsulate": {
+                    "median_ms": 0.057856,
+                    "p10_ms": 0.0573486,
+                    "p90_ms": 0.0633175,
+                    "median_cycles": 168718,
+                    "runs": 2000
+                }
+            },
+            "public_key_bytes": 65,
+            "public_key_format": "uncompressed point",
+            "ciphertext_bytes": 65,
+            "exchange_total_bytes": 130,
+            "peak_rss_kb": 8628,
+            "working_memory_kb": 6.625
+        },
+        "RSA-3072": {
+            "operations": {
+                "keygen": {
+                    "median_ms": 90.6297,
+                    "p10_ms": 30.8129,
+                    "p90_ms": 216.537,
+                    "median_cycles": 264488501,
+                    "runs": 50
+                },
+                "encapsulate": {
+                    "median_ms": 0.030473,
+                    "p10_ms": 0.030339,
+                    "p90_ms": 0.0338235,
+                    "median_cycles": 88836,
+                    "runs": 2000
+                },
+                "decapsulate": {
+                    "median_ms": 1.37202,
+                    "p10_ms": 1.30182,
+                    "p90_ms": 1.57334,
+                    "median_cycles": 4003535,
+                    "runs": 2000
+                }
+            },
+            "public_key_bytes": 398,
+            "public_key_format": "PKCS#1 DER",
+            "ciphertext_bytes": 384,
+            "exchange_total_bytes": 782,
+            "peak_rss_kb": 8300,
+            "working_memory_kb": 28.5781
+        }
+    }
+}

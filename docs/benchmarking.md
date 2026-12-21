@@ -86,7 +86,27 @@ RSA key generation searches for random primes, so three runs are too few for a
 precise figure. ML-KEM is measured by the cryptography benchmark in Docker, not
 here. Never copy ML-KEM numbers from papers into these tables.
 
-## 3. Interpreting for the report
+## 3. Results of the cryptography benchmark
+
+Seven runs in Docker on an i7-13620H laptop; full table in
+[`shim/bench/results/summary.md`](../shim/bench/results/summary.md), raw runs
+beside it. Middle run, fastest and slowest in brackets:
+
+| Algorithm | Agree on a secret (encapsulate + decapsulate) | Sent in total | Working memory |
+|---|---|---|---|
+| ML-KEM-768 | 0.059 ms (0.047 to 0.064) | 2,272 bytes | 8.7 KB |
+| ECDH-P256 | 0.126 ms (0.104 to 0.135) | 130 bytes | 6.6 KB |
+| RSA-3072 | 1.44 ms (1.27 to 1.64) | 782 bytes | 28.6 KB |
+
+- ML-KEM took about half the time of ECDH-P256 here, in every run. Its cost is
+  size: about 17 times more data.
+- Single runs differed by up to 50%, so always quote the middle of several.
+- These are one laptop, one library and one ECDH construction (each exchange
+  makes a new key). X25519 was not measured and may be faster than P-256.
+- CPU cycles could not be measured inside Docker on Windows. The table in
+  `summary.md` gives timestamp ticks, which are elapsed time, not cycles.
+
+## 4. Interpreting for the report
 
 - **Scanner overhead is negligible** next to the cost of the migration itself:
   scanning a 30,000-line Python file takes about a third of a second.
@@ -96,7 +116,7 @@ here. Never copy ML-KEM numbers from papers into these tables.
   well-formed inputs; hostile input is covered by the regression tests for the
   issues in the threat model (T3, T4), not by the benchmark.
 
-## 4. Adding a benchmark case
+## 5. Adding a benchmark case
 
 Append a dict to `CORPUS` in `runner.py` with `name`, `language`, `source` and
 `expected` (a list of `(primitive, key_size, curve)`); `test_benchmark.py`
