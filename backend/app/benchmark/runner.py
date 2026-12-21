@@ -196,7 +196,7 @@ KNOWN_LIMITS: list[dict[str, Any]] = [
                   "k = serialization.load_pem_private_key(rsa_pem, None)\n",
         "expected": [("RSA", None, None)],
         "why": "The loader accepts any algorithm and nothing else in the file "
-               "says which one this key uses.",
+               "says which one, so it is reported as an unknown key.",
     },
     {
         "name": "cpp_call_inside_macro",

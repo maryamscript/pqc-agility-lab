@@ -3,10 +3,10 @@ import { Pipeline } from "../../components/Pipeline";
 const REPO = "https://github.com/maryamscript/pqc-agility-lab";
 
 const PARTS: [string, string][] = [
-  ["Scanners", "A Python scanner reads the code's syntax tree and two C/C++ scanners match OpenSSL calls. None runs the code."],
+  ["Scanners", "One scanner reads Python and one reads C/C++. Both follow the code's structure instead of searching its text, and neither runs it."],
   ["Risk model and CBOM", "Each key is scored from its algorithm and the sensitivity of the data, then saved in a Cryptography Bill of Materials."],
   ["Migration planner", "You are at risk when the years data must stay secret plus the years to migrate exceed the years until quantum computers arrive (Mosca's inequality)."],
-  ["Policy and C++ shim", "The policy says what to switch to. The shim reads it and returns a classical or hybrid provider."],
+  ["Policy and C++ shim", "The policy says what to switch to. The shim reads it and uses a classical, hybrid or post-quantum algorithm to match."],
   ["Backend and website", "A FastAPI backend serves the scanners and planner. This website is a React app that calls it."],
 ];
 

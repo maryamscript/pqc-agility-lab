@@ -1,40 +1,103 @@
 {
-  "cbom_version": "1.0",
-  "generated_at": "2026-12-01T10:20:57.373455+00:00",
+  "cbom_version": "1.1",
+  "generated_at": "2026-12-21T16:39:34.429569+00:00",
   "summary": {
-    "total_findings": 2,
-    "quantum_vulnerable": 2
+    "total_findings": 3,
+    "quantum_vulnerable": 3,
+    "by_level": {
+      "CRITICAL": 0,
+      "HIGH": 3,
+      "MEDIUM": 0,
+      "LOW": 0
+    },
+    "by_usage": {
+      "key_generation": 3
+    },
+    "by_classification": {
+      "INTERNAL": 3
+    }
   },
   "components": [
     {
-      "file": "../examples/vulnerable_app.cpp",
-      "line": 15,
-      "column": 4,
+      "asset_id": "CRYPTO-ASSET-001",
+      "file": "../examples/vulnerable_app.py",
+      "line": 5,
+      "column": 10,
       "primitive": "RSA",
-      "library": "OpenSSL",
+      "library": "PyCryptodome",
       "key_size": 2048,
       "curve": null,
       "quantum_vulnerable": true,
-      "evidence": "RSA_generate_key_ex(...)",
+      "evidence": "RSA.generate(...)",
+      "usage": "key_generation",
+      "purpose": "unknown",
+      "exposure": "internal",
       "risk": {
-        "score": 35.0,
-        "level": "CRITICAL"
-      }
+        "score": 6.5,
+        "level": "HIGH"
+      },
+      "file_path": "../examples/vulnerable_app.py",
+      "line_number": 5,
+      "detected_primitive": "RSA",
+      "key_length_bits": 2048,
+      "quantum_risk_level": "HIGH",
+      "oman_data_classification": "INTERNAL",
+      "calculated_risk_score": 6.5,
+      "recommended_pqc_replacement": "Review: ML-KEM-768 (FIPS 203) for key establishment, ML-DSA-65 (FIPS 204) for signatures"
     },
     {
-      "file": "../examples/vulnerable_app.cpp",
-      "line": 18,
-      "column": 21,
+      "asset_id": "CRYPTO-ASSET-002",
+      "file": "../examples/vulnerable_app.py",
+      "line": 7,
+      "column": 10,
       "primitive": "ECC",
-      "library": "OpenSSL",
+      "library": "cryptography",
       "key_size": null,
-      "curve": "NID_X9_62_prime256v1",
+      "curve": "SECP256R1",
       "quantum_vulnerable": true,
-      "evidence": "EC_KEY_new_by_curve_name(...)",
+      "evidence": "ec.generate_private_key(...)",
+      "usage": "key_generation",
+      "purpose": "unknown",
+      "exposure": "internal",
       "risk": {
-        "score": 35.0,
-        "level": "CRITICAL"
-      }
+        "score": 6.5,
+        "level": "HIGH"
+      },
+      "file_path": "../examples/vulnerable_app.py",
+      "line_number": 7,
+      "detected_primitive": "ECC",
+      "key_length_bits": null,
+      "quantum_risk_level": "HIGH",
+      "oman_data_classification": "INTERNAL",
+      "calculated_risk_score": 6.5,
+      "recommended_pqc_replacement": "Review: ML-KEM-768 (FIPS 203) for key establishment, ML-DSA-65 (FIPS 204) for signatures"
+    },
+    {
+      "asset_id": "CRYPTO-ASSET-003",
+      "file": "../examples/vulnerable_app.py",
+      "line": 11,
+      "column": 18,
+      "primitive": "RSA",
+      "library": "cryptography",
+      "key_size": 2048,
+      "curve": null,
+      "quantum_vulnerable": true,
+      "evidence": "rsa.generate_private_key(...)",
+      "usage": "key_generation",
+      "purpose": "unknown",
+      "exposure": "internal",
+      "risk": {
+        "score": 6.5,
+        "level": "HIGH"
+      },
+      "file_path": "../examples/vulnerable_app.py",
+      "line_number": 11,
+      "detected_primitive": "RSA",
+      "key_length_bits": 2048,
+      "quantum_risk_level": "HIGH",
+      "oman_data_classification": "INTERNAL",
+      "calculated_risk_score": 6.5,
+      "recommended_pqc_replacement": "Review: ML-KEM-768 (FIPS 203) for key establishment, ML-DSA-65 (FIPS 204) for signatures"
     }
   ]
 }

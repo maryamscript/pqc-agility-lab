@@ -43,12 +43,12 @@ Fonts are bundled, so the site looks the same without an internet connection.
 2. **Showcase, Guided demo.** Click **Run the demo**. The verdict turns red: with these numbers the data is
    exposed for 2 years. Drag "Keys your team can replace per year" to 5 and it turns green.
 3. **Find the keys.** Click through the files. Highlighted lines are keys. `symmetric.py` is left alone, and
-   `old_helpers.py` shows no keys even though it holds one, which is a blind spot the page admits.
-4. **Switch to the Basic scanner.** It finds 7 keys instead of 9.
-5. **Rank by risk.** Drag the sensitivity slider to 0 and the levels spread out.
-6. **Plan the migration.** Drag "Preview the migration" and fixed keys turn green.
-7. **Results.** Click **Run the checks** to show accuracy and speed from your own backend.
-8. **Tool.** Paste some code on **Scan code**, then open **Plan migration** and **Policy file**: both use your scan.
+   in `old_helpers.py` the scanner follows an import that a text search for `RSA.generate` would miss.
+4. **Rank by risk.** The scores come from the folder each file is in: network code first, payments later. Move the
+   sensitivity slider to 10 and every score rises.
+5. **Plan the migration.** Drag "Preview the migration" and fixed keys turn green.
+6. **Results.** Click **Run the checks** to show accuracy and speed from your own backend.
+7. **Tool.** Paste some code on **Scan code**, then open **Plan migration** and **Policy file**: both use your scan.
 
 ## What is real and what is an illustration
 
@@ -57,7 +57,7 @@ Fonts are bundled, so the site looks the same without an internet connection.
 * **Illustration:** the picture on the Home page uses fixed example numbers. The year-by-year plan and the
   "Preview the migration" slider are worked out in the browser from the real findings; they do not rescan code.
 * **Not in the browser:** the C++ shim. The site shows the policy it reads and the commands to run it. The shim
-  uses toy algorithms and is not secure cryptography.
+  uses ML-KEM-768 from OpenSSL but has not been security reviewed.
 
 ## Code map
 

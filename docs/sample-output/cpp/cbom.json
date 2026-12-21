@@ -1,12 +1,25 @@
 {
-  "cbom_version": "1.0",
-  "generated_at": "2026-12-02T09:49:47.468489+00:00",
+  "cbom_version": "1.1",
+  "generated_at": "2026-12-21T16:39:34.306805+00:00",
   "summary": {
     "total_findings": 2,
-    "quantum_vulnerable": 2
+    "quantum_vulnerable": 2,
+    "by_level": {
+      "CRITICAL": 0,
+      "HIGH": 2,
+      "MEDIUM": 0,
+      "LOW": 0
+    },
+    "by_usage": {
+      "key_generation": 2
+    },
+    "by_classification": {
+      "INTERNAL": 2
+    }
   },
   "components": [
     {
+      "asset_id": "CRYPTO-ASSET-001",
       "file": "../examples/vulnerable_app.cpp",
       "line": 15,
       "column": 4,
@@ -16,12 +29,24 @@
       "curve": null,
       "quantum_vulnerable": true,
       "evidence": "RSA_generate_key_ex(...)",
+      "usage": "key_generation",
+      "purpose": "unknown",
+      "exposure": "internal",
       "risk": {
-        "score": 35.0,
-        "level": "CRITICAL"
-      }
+        "score": 6.5,
+        "level": "HIGH"
+      },
+      "file_path": "../examples/vulnerable_app.cpp",
+      "line_number": 15,
+      "detected_primitive": "RSA",
+      "key_length_bits": 2048,
+      "quantum_risk_level": "HIGH",
+      "oman_data_classification": "INTERNAL",
+      "calculated_risk_score": 6.5,
+      "recommended_pqc_replacement": "Review: ML-KEM-768 (FIPS 203) for key establishment, ML-DSA-65 (FIPS 204) for signatures"
     },
     {
+      "asset_id": "CRYPTO-ASSET-002",
       "file": "../examples/vulnerable_app.cpp",
       "line": 18,
       "column": 21,
@@ -31,10 +56,21 @@
       "curve": "NID_X9_62_prime256v1",
       "quantum_vulnerable": true,
       "evidence": "EC_KEY_new_by_curve_name(...)",
+      "usage": "key_generation",
+      "purpose": "unknown",
+      "exposure": "internal",
       "risk": {
-        "score": 35.0,
-        "level": "CRITICAL"
-      }
+        "score": 6.5,
+        "level": "HIGH"
+      },
+      "file_path": "../examples/vulnerable_app.cpp",
+      "line_number": 18,
+      "detected_primitive": "ECC",
+      "key_length_bits": null,
+      "quantum_risk_level": "HIGH",
+      "oman_data_classification": "INTERNAL",
+      "calculated_risk_score": 6.5,
+      "recommended_pqc_replacement": "Review: ML-KEM-768 (FIPS 203) for key establishment, ML-DSA-65 (FIPS 204) for signatures"
     }
   ]
 }

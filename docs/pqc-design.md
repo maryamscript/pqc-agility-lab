@@ -34,9 +34,19 @@ and combines the two shared secrets. The result stays secure as long as
 **either** algorithm is unbroken. This protects against a flaw in the newer
 PQC algorithm and against quantum attacks on the classical one.
 
-`shim/src/pqc_shim.cpp` implements the structure: `HybridKem` generates both
-key pairs, encapsulates to both, and derives one secret from the pair
-(`combine_secrets`).
+`shim/src/pqc_shim.cpp` implements this with OpenSSL 3.5:
+
+- **Classical part:** ECDH on P-256 with a fresh key each time, used as a KEM.
+- **Post-quantum part:** ML-KEM-768 (FIPS 203).
+- **Combining:** HKDF-SHA256 over both secrets, bound to both ciphertexts.
+
+The combination is this project's own and does not claim to match a published
+hybrid standard. TLS 1.3 deployments commonly use X25519 with ML-KEM-768.
+
+The three modes are `CLASSICAL`, `PQC_HYBRID` and `PQC_ONLY`. If ML-KEM is not
+available, `fallback: false` makes the program refuse to start; `true` uses the
+classical algorithm and prints a warning. Fallback is never used because an
+operation failed.
 
 ## 4. The risk model
 
@@ -44,27 +54,26 @@ key pairs, encapsulates to both, and derives one secret from the pair
 Risk = (S_crypto x W_alg) + (V_data x W_exp)
 ```
 
-| Symbol | Meaning | Default |
+| Symbol | Meaning | Values |
 |---|---|---|
-| `S_crypto` | Strength term: 10 if quantum-vulnerable, otherwise 2 | 10 |
-| `W_alg` | Algorithm weight (below) | see below |
-| `V_data` | Value of the protected data | 10 (`data_value`) |
-| `W_exp` | Exposure weight | 1.5 (`exposure_weight`) |
+| `S_crypto` | Can a quantum computer break it? | 10 yes, 2 no |
+| `W_alg` | Algorithm weight | 0.5 for ECC, for sizes up to 2048 bits and for unknown sizes; 0.4 up to 3072; 0.3 above. Signatures: multiplied by 0.7 |
+| `V_data` | Value of the protected data | 10 critical infrastructure, 8 sensitive, 5 internal (default), 2 public |
+| `W_exp` | How easily an attacker can record it | 0.5 external, 0.3 internal (default), 0.1 isolated |
 
-Algorithm weights (`get_algorithm_weight`):
+The score runs from 0 to 10. Levels: `CRITICAL >= 8`, `HIGH >= 6`,
+`MEDIUM >= 4`, otherwise `LOW`.
 
-| Finding | `W_alg` |
-|---|---|
-| RSA, key size unknown or <= 2048 | 2.0 |
-| RSA <= 3072 | 1.5 |
-| RSA > 3072 | 1.0 |
-| ECC (any curve) | 2.0 |
+Example: RSA-2048 in `transport/` scores `(10 x 0.5) + (8 x 0.5) = 9.0`,
+CRITICAL. RSA-4096 for payments scores `(10 x 0.3) + (8 x 0.3) = 5.4`, MEDIUM.
 
-Levels: `CRITICAL >= 20`, `HIGH >= 15`, `MEDIUM >= 8`, otherwise `LOW`.
+Signatures weigh less because recorded traffic can be decrypted later, while a
+signature can only be forged once a quantum computer exists.
 
-`POST /cbom` accepts `data_value` (0 to 100) and `exposure_weight` (0 to 10),
-so the same code can be scored for different data sensitivity. `/scan` and
-the CLI use the defaults.
+`backend/app/risk/rules.yaml` chooses `V_data` and `W_exp` from the file's path.
+Point the environment variable `PQC_RISK_RULES` at your own copy to change it.
+`POST /cbom` can override both with `data_value` (0 to 100, divided by 10) and
+`exposure_weight` (0 to 10, divided by 20).
 
 ## 5. Migration simulation (Mosca's inequality)
 
@@ -104,21 +113,17 @@ humans and tools; the shim ignores it.
 
 ## 7. Limitations (read before relying on the results)
 
-1. **The shim's algorithms are toys.** `ToyClassicalKem` and `ToyPqcKem` use a
-   non-cryptographic hash so the project builds with no dependencies. They
-   prove the *agility logic* (policy -> provider -> hybrid combination), not
-   security. A production version implements `KemProvider` with OpenSSL and
-   liboqs; no other shim code needs to change.
+1. **The shim is not production cryptography.** Its algorithms come from
+   OpenSSL, but the hybrid construction, the policy parser and the key handling
+   have not been independently reviewed. The policy file is not signed.
 2. **Key size is not quantum resistance.** Shor's algorithm breaks RSA-4096 as
    surely as RSA-2048. The `W_alg` weights by key size only rank *migration
    priority* (smaller keys also fall to classical attacks sooner). They do not
    mean larger RSA keys are safe.
-3. **With default inputs every vulnerable finding is CRITICAL.** The smallest
-   possible score for a vulnerable finding is `10 x 1.0 + 10 x 1.5 = 25`,
-   above the CRITICAL threshold of 20. Levels only differ when `data_value` or
-   `exposure_weight` are lowered, or for non-vulnerable findings. Tune the
-   thresholds before using levels to prioritise real work.
-4. **The weights are project-specific heuristics**, not an industry standard,
-   and are not validated against real incident data.
+3. **The path is only a hint.** A file in `payments/` is assumed to protect
+   sensitive data; the tool cannot know. Check the labels before acting on them.
+4. **The weights and data labels are project-specific heuristics.** They come
+   from no Omani law, regulation or industry standard and are not validated
+   against real incidents.
 5. **ML-DSA is named but not exercised.** Signature migration appears in the
-   policy; the shim currently only models key encapsulation.
+   policy; the shim only does key encapsulation.

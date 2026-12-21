@@ -1,14 +1,22 @@
 {
   "environment": {
-    "python": "3.12.3",
-    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
-    "processor": "x86_64"
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel"
   },
   "accuracy": {
-    "cases": 14,
+    "cases": 21,
     "by_scanner": {
       "python": {
-        "tp": 6,
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cpp_ast": {
+        "tp": 8,
         "fp": 0,
         "fn": 0,
         "precision": 1.0,
@@ -17,19 +25,19 @@
       },
       "cpp_extended": {
         "tp": 5,
-        "fp": 0,
-        "fn": 0,
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0
+        "fp": 2,
+        "fn": 3,
+        "precision": 0.714,
+        "recall": 0.625,
+        "f1": 0.667
       },
       "cpp_basic": {
         "tp": 2,
-        "fp": 0,
-        "fn": 3,
-        "precision": 1.0,
-        "recall": 0.4,
-        "f1": 0.571
+        "fp": 1,
+        "fn": 6,
+        "precision": 0.667,
+        "recall": 0.25,
+        "f1": 0.364
       }
     },
     "case_results": [
@@ -83,6 +91,104 @@
         "fn": 0
       },
       {
+        "scanner": "python",
+        "name": "py_direct_function_import",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "python",
+        "name": "py_size_in_constant",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "python",
+        "name": "py_positional_rsa_exponent",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "cpp_ast",
+        "name": "cpp_rsa_generate_key_ex",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "cpp_ast",
+        "name": "cpp_evp_rsa_gen",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "cpp_ast",
+        "name": "cpp_evp_ctx_rsa_with_bits",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "cpp_ast",
+        "name": "cpp_ec_key_by_curve",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "cpp_ast",
+        "name": "cpp_x25519",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "cpp_ast",
+        "name": "cpp_negative_commented_out",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "cpp_ast",
+        "name": "cpp_negative_aes_sha",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "cpp_ast",
+        "name": "cpp_size_in_constant",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "cpp_ast",
+        "name": "cpp_size_in_macro",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "cpp_ast",
+        "name": "cpp_curve_in_parameter",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "cpp_ast",
+        "name": "cpp_negative_disabled_code",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
         "scanner": "cpp_extended",
         "name": "cpp_rsa_generate_key_ex",
         "tp": 1,
@@ -132,6 +238,34 @@
         "fn": 0
       },
       {
+        "scanner": "cpp_extended",
+        "name": "cpp_size_in_constant",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "scanner": "cpp_extended",
+        "name": "cpp_size_in_macro",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "scanner": "cpp_extended",
+        "name": "cpp_curve_in_parameter",
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "scanner": "cpp_extended",
+        "name": "cpp_negative_disabled_code",
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      {
         "scanner": "cpp_basic",
         "name": "cpp_rsa_generate_key_ex",
         "tp": 1,
@@ -176,6 +310,34 @@
       {
         "scanner": "cpp_basic",
         "name": "cpp_negative_aes_sha",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "scanner": "cpp_basic",
+        "name": "cpp_size_in_constant",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "scanner": "cpp_basic",
+        "name": "cpp_size_in_macro",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "scanner": "cpp_basic",
+        "name": "cpp_curve_in_parameter",
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "scanner": "cpp_basic",
+        "name": "cpp_negative_disabled_code",
         "tp": 0,
         "fp": 0,
         "fn": 0
@@ -183,18 +345,18 @@
     ],
     "known_limitations": [
       {
-        "name": "py_direct_function_import",
-        "why": "Calls through a directly imported function are not tracked.",
-        "handled_correctly": false
-      },
-      {
         "name": "py_rsa_wrapped_in_helper",
-        "why": "Key size comes from a variable, so it is reported as unknown.",
+        "why": "The key is found inside the helper, but values are not followed from a caller into a function, so its size is unknown.",
         "handled_correctly": false
       },
       {
-        "name": "py_positional_rsa_exponent",
-        "why": "The first integer argument is taken as the key size.",
+        "name": "py_loader_without_evidence",
+        "why": "The loader accepts any algorithm and nothing else in the file says which one this key uses.",
+        "handled_correctly": false
+      },
+      {
+        "name": "cpp_call_inside_macro",
+        "why": "The preprocessor is not run, so calls in macro bodies are not seen.",
         "handled_correctly": false
       }
     ]
@@ -204,102 +366,130 @@
       "scanner": "python",
       "keys": 10,
       "lines": 62,
-      "median_ms": 0.34,
-      "lines_per_second": 183499
+      "median_ms": 0.46,
+      "lines_per_second": 134724
     },
     {
       "scanner": "python",
       "keys": 100,
       "lines": 602,
-      "median_ms": 3.72,
-      "lines_per_second": 161945
+      "median_ms": 3.82,
+      "lines_per_second": 157736
     },
     {
       "scanner": "python",
       "keys": 1000,
       "lines": 6002,
-      "median_ms": 59.51,
-      "lines_per_second": 100861
+      "median_ms": 42.48,
+      "lines_per_second": 141288
     },
     {
       "scanner": "python",
       "keys": 5000,
       "lines": 30002,
-      "median_ms": 287.47,
-      "lines_per_second": 104364
+      "median_ms": 284.11,
+      "lines_per_second": 105599
+    },
+    {
+      "scanner": "cpp_ast",
+      "keys": 10,
+      "lines": 50,
+      "median_ms": 0.42,
+      "lines_per_second": 119047
+    },
+    {
+      "scanner": "cpp_ast",
+      "keys": 100,
+      "lines": 500,
+      "median_ms": 5.21,
+      "lines_per_second": 95880
+    },
+    {
+      "scanner": "cpp_ast",
+      "keys": 1000,
+      "lines": 5000,
+      "median_ms": 49.52,
+      "lines_per_second": 100970
+    },
+    {
+      "scanner": "cpp_ast",
+      "keys": 5000,
+      "lines": 25000,
+      "median_ms": 291.57,
+      "lines_per_second": 85741
     },
     {
       "scanner": "cpp_extended",
       "keys": 10,
       "lines": 50,
-      "median_ms": 0.11,
-      "lines_per_second": 476172
+      "median_ms": 0.17,
+      "lines_per_second": 285877
     },
     {
       "scanner": "cpp_extended",
       "keys": 100,
       "lines": 500,
-      "median_ms": 0.97,
-      "lines_per_second": 514641
+      "median_ms": 1.77,
+      "lines_per_second": 282949
     },
     {
       "scanner": "cpp_extended",
       "keys": 1000,
       "lines": 5000,
-      "median_ms": 10.0,
-      "lines_per_second": 499861
+      "median_ms": 18.57,
+      "lines_per_second": 269268
     },
     {
       "scanner": "cpp_extended",
       "keys": 5000,
       "lines": 25000,
-      "median_ms": 57.85,
-      "lines_per_second": 432134
+      "median_ms": 101.29,
+      "lines_per_second": 246823
     },
     {
       "scanner": "cpp_basic",
       "keys": 10,
       "lines": 50,
-      "median_ms": 0.03,
-      "lines_per_second": 1696525
+      "median_ms": 0.05,
+      "lines_per_second": 1052632
     },
     {
       "scanner": "cpp_basic",
       "keys": 100,
       "lines": 500,
-      "median_ms": 0.48,
-      "lines_per_second": 1036181
+      "median_ms": 0.62,
+      "lines_per_second": 807493
     },
     {
       "scanner": "cpp_basic",
       "keys": 1000,
       "lines": 5000,
-      "median_ms": 23.57,
-      "lines_per_second": 212150
+      "median_ms": 22.13,
+      "lines_per_second": 225984
     },
     {
       "scanner": "cpp_basic",
       "keys": 5000,
       "lines": 25000,
-      "median_ms": 464.62,
-      "lines_per_second": 53807
+      "median_ms": 495.19,
+      "lines_per_second": 50485
     }
   ],
   "crypto": {
     "RSA-2048 keygen": {
-      "median_ms": 42.145,
+      "median_ms": 34.186,
       "runs": 3
     },
     "RSA-3072 keygen": {
-      "median_ms": 215.792,
+      "median_ms": 48.264,
       "runs": 3
     },
     "ECDH P-256 keygen": {
-      "median_ms": 0.012,
+      "median_ms": 0.016,
       "runs": 20
     },
     "X25519 keygen": {
-      "median_ms": 0.026,
+      "median_ms": 0.034,
       "runs": 20
     },
     "ML-KEM-768": {

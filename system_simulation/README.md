@@ -16,7 +16,7 @@ python system_simulation/run_simulation.py
 ```
 
 No server needs to be running: the simulation calls the real FastAPI app
-directly. It takes about 7 seconds. A report is written to
+directly. It takes a few seconds. A report is written to
 `system_simulation/output/report.md` (and `report.json`).
 
 | Option | What it does |
@@ -36,10 +36,10 @@ The same functional checks also run inside `python -m pytest`
 | Stage | Question | How |
 |---|---|---|
 | 0. Environment | Is the API up and fully wired? | `/health` and the list of registered routes. |
-| 1. Discovery | Are the right keys found and nothing else? | 9 keys are planted in the sample project; markers in the code give the ground truth. Both `/scan` and `/cbom` are scored for missed keys and false positives. Symmetric-only code must give zero findings. |
-| 2. Risk and CBOM | Are scores, summaries and the policy consistent? | Larger RSA keys must not score higher; custom risk inputs must change scores; the policy must be `PQC_HYBRID` for RSA/ECC code and `CLASSICAL` otherwise. |
+| 1. Discovery | Are the right keys found and nothing else? | 9 keys are planted in the sample project; markers in the code give the ground truth. Both `/scan` and `/cbom` are scored for missed keys and false positives, and must agree with each other. Symmetric-only code must give zero findings. |
+| 2. Risk and CBOM | Are scores, summaries and the policy consistent? | Larger RSA keys must not score higher when the data and purpose are the same; the levels must spread out; custom risk inputs must change scores; the policy must be `PQC_HYBRID` for RSA/ECC code and `CLASSICAL` otherwise. |
 | 3. CLI vs API | Do the command line and API agree? | The CLI is run on a Python and a C++ file and compared with `/scan`. |
-| 4. Policy to shim | Does the policy actually change behaviour? | The generated policies are fed to the compiled C++ shim: hybrid and classical providers are built, a key exchange succeeds, and tampered, unknown or missing policies are refused. |
+| 4. Policy to shim | Does the policy actually change behaviour? | Skipped where the shim cannot be built or run; `docker compose run --rm tests` always runs it. The generated policies are fed to the compiled C++ shim: hybrid and classical providers are built, a key exchange succeeds, and tampered, unknown or missing policies are refused. |
 | 5. Migration | Is the plan right, and does reality match it? | Mosca's inequality is compared with a hand-computed formula. Then the plan is carried out on a copy of the project, year by year: each fix is applied, the project is rescanned, and the result must match the plan's prediction exactly. |
 | 6. Robustness | Can bad input crash it? | Invalid, empty, oversized, null-byte, deeply nested and crafted input, plus 4,000 findings in one file. |
 | 7. Benchmark | Does the built-in benchmark agree? | `/benchmark` accuracy must still be exact on its corpus. |
@@ -60,13 +60,11 @@ The same functional checks also run inside `python -m pytest`
 
 It proves the parts work together on one realistic project. It does **not**
 prove the scanner is accurate on arbitrary real-world code, because the sample
-project was written by the same team as the scanner. The shim uses toy
-algorithms, so its stage proves the *policy mechanism*, not cryptographic
-security.
+project was written by the same team as the scanner. The shim stage
+proves the *policy mechanism*; the shim's own tests check the cryptography. For
+accuracy on real projects, see [`evaluation/`](../evaluation/README.md).
 
-To make the simulation tougher, add more planted keys or decoys (see below),
-or point it at code from a real open-source project and check the results by
-hand.
+To make the simulation tougher, add more planted keys or decoys (see below).
 
 ## Adding a planted key
 
@@ -77,8 +75,8 @@ Put a marker comment on the line **above** the statement:
 # @plant ECC SECP256R1
 ```
 ```cpp
-// @plant-ext ECC X25519     // found only by the extended C++ rules (/cbom)
-// @blind direct-import      // a documented blind spot: reported, not scored
+// @plant-ext ECC X25519     // the original C++ scanner missed this one
+// @blind direct-import      // hard case: reported, not scored
 ```
 
 Add the call on the next line, and the simulation picks it up automatically.

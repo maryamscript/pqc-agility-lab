@@ -821,7 +821,7 @@ def write_reports(r: Results, api, started):
               "keys were planted on purpose.",
               "- It does **not** prove the scanner works on arbitrary real-world code: the sample "
               "project was written by the same team as the scanner.",
-              "- The shim uses toy algorithms, so a passing shim stage proves the *policy "
+              "- The shim has its own cryptography tests; a passing shim stage here proves the *policy "
               "mechanism*, not cryptographic security."]
     (OUTPUT / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
