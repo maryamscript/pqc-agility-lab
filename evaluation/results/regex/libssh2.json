@@ -1,0 +1,438 @@
+{
+ "scanner": "regex",
+ "repo": "libssh2",
+ "commit": "42e3e67ecf648c2f63ee733171ae4bc743d00af2",
+ "files": 138,
+ "lines": 61237,
+ "skipped": [],
+ "seconds_median": 0.2281,
+ "runs": 5,
+ "finding_count": 53,
+ "known_parameter_count": 0,
+ "findings": [
+  {
+   "file": "src/crypto.h",
+   "line": 323,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/crypto.h",
+   "line": 327,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/crypto.h",
+   "line": 331,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/crypto.h",
+   "line": 335,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/crypto.h",
+   "line": 337,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 429,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 434,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 659,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 668,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 759,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 855,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 863,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 871,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 885,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 890,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 895,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 1345,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 1348,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 1586,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 1589,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 1620,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 2005,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 2084,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 2254,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 2263,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 2268,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 2271,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 2324,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 2337,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 2402,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 2415,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 2908,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 2911,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 2943,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 2986,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 2989,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 3124,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 3128,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 3170,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 3225,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 3227,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 3237,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 3297,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 3306,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 3340,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 3343,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 3349,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 3352,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/openssl.c",
+   "line": 3603,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/pem.c",
+   "line": 388,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_simple.c",
+   "line": 522,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_simple.c",
+   "line": 733,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_simple.c",
+   "line": 754,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  }
+ ]
+}

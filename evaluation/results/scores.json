@@ -1,0 +1,888 @@
+{
+ "label_status": "PROVISIONAL, AI-proposed labels: 0 of 174 rows checked by a person",
+ "unsure_rows": 4,
+ "scores": {
+  "all": {
+   "regex": {
+    "paramiko": {
+     "rows": 49,
+     "tp": 12,
+     "fp": 0,
+     "fn": 7,
+     "tn": 30,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.757,
+      1.0
+     ],
+     "recall": 0.632,
+     "recall_ci95": [
+      0.41,
+      0.809
+     ],
+     "f1": 0.774,
+     "f1_ci95": [
+      0.581,
+      0.919
+     ]
+    },
+    "pyjwt": {
+     "rows": 50,
+     "tp": 7,
+     "fp": 16,
+     "fn": 0,
+     "tn": 27,
+     "precision": 0.304,
+     "precision_ci95": [
+      0.156,
+      0.509
+     ],
+     "recall": 1.0,
+     "recall_ci95": [
+      0.646,
+      1.0
+     ],
+     "f1": 0.467,
+     "f1_ci95": [
+      0.214,
+      0.667
+     ]
+    },
+    "libssh2": {
+     "rows": 49,
+     "tp": 8,
+     "fp": 3,
+     "fn": 13,
+     "tn": 25,
+     "precision": 0.727,
+     "precision_ci95": [
+      0.434,
+      0.903
+     ],
+     "recall": 0.381,
+     "recall_ci95": [
+      0.208,
+      0.591
+     ],
+     "f1": 0.5,
+     "f1_ci95": [
+      0.267,
+      0.683
+     ]
+    },
+    "mosquitto": {
+     "rows": 22,
+     "tp": 6,
+     "fp": 0,
+     "fn": 10,
+     "tn": 6,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.61,
+      1.0
+     ],
+     "recall": 0.375,
+     "recall_ci95": [
+      0.185,
+      0.614
+     ],
+     "f1": 0.545,
+     "f1_ci95": [
+      0.25,
+      0.769
+     ]
+    },
+    "ALL": {
+     "rows": 170,
+     "tp": 33,
+     "fp": 19,
+     "fn": 30,
+     "tn": 88,
+     "precision": 0.635,
+     "precision_ci95": [
+      0.499,
+      0.752
+     ],
+     "recall": 0.524,
+     "recall_ci95": [
+      0.403,
+      0.642
+     ],
+     "f1": 0.574,
+     "f1_ci95": [
+      0.457,
+      0.673
+     ]
+    }
+   },
+   "old": {
+    "paramiko": {
+     "rows": 49,
+     "tp": 0,
+     "fp": 0,
+     "fn": 19,
+     "tn": 30,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.168
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "pyjwt": {
+     "rows": 50,
+     "tp": 1,
+     "fp": 0,
+     "fn": 6,
+     "tn": 43,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 0.143,
+     "recall_ci95": [
+      0.026,
+      0.513
+     ],
+     "f1": 0.25,
+     "f1_ci95": [
+      0.0,
+      0.667
+     ]
+    },
+    "libssh2": {
+     "rows": 49,
+     "tp": 0,
+     "fp": 0,
+     "fn": 21,
+     "tn": 28,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.155
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "mosquitto": {
+     "rows": 22,
+     "tp": 0,
+     "fp": 0,
+     "fn": 16,
+     "tn": 6,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.194
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "ALL": {
+     "rows": 170,
+     "tp": 1,
+     "fp": 0,
+     "fn": 62,
+     "tn": 107,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 0.016,
+     "recall_ci95": [
+      0.003,
+      0.085
+     ],
+     "f1": 0.031,
+     "f1_ci95": [
+      0.0,
+      0.097
+     ]
+    }
+   },
+   "old_basic": {
+    "paramiko": {
+     "rows": 49,
+     "tp": 0,
+     "fp": 0,
+     "fn": 19,
+     "tn": 30,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.168
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "pyjwt": {
+     "rows": 50,
+     "tp": 1,
+     "fp": 0,
+     "fn": 6,
+     "tn": 43,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 0.143,
+     "recall_ci95": [
+      0.026,
+      0.513
+     ],
+     "f1": 0.25,
+     "f1_ci95": [
+      0.0,
+      0.667
+     ]
+    },
+    "libssh2": {
+     "rows": 49,
+     "tp": 0,
+     "fp": 0,
+     "fn": 21,
+     "tn": 28,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.155
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "mosquitto": {
+     "rows": 22,
+     "tp": 0,
+     "fp": 0,
+     "fn": 16,
+     "tn": 6,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.194
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "ALL": {
+     "rows": 170,
+     "tp": 1,
+     "fp": 0,
+     "fn": 62,
+     "tn": 107,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 0.016,
+     "recall_ci95": [
+      0.003,
+      0.085
+     ],
+     "f1": 0.031,
+     "f1_ci95": [
+      0.0,
+      0.097
+     ]
+    }
+   }
+  },
+  "supported": {
+   "regex": {
+    "paramiko": {
+     "rows": 45,
+     "tp": 12,
+     "fp": 0,
+     "fn": 3,
+     "tn": 30,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.757,
+      1.0
+     ],
+     "recall": 0.8,
+     "recall_ci95": [
+      0.548,
+      0.93
+     ],
+     "f1": 0.889,
+     "f1_ci95": [
+      0.72,
+      1.0
+     ]
+    },
+    "pyjwt": {
+     "rows": 50,
+     "tp": 7,
+     "fp": 16,
+     "fn": 0,
+     "tn": 27,
+     "precision": 0.304,
+     "precision_ci95": [
+      0.156,
+      0.509
+     ],
+     "recall": 1.0,
+     "recall_ci95": [
+      0.646,
+      1.0
+     ],
+     "f1": 0.467,
+     "f1_ci95": [
+      0.214,
+      0.667
+     ]
+    },
+    "libssh2": {
+     "rows": 40,
+     "tp": 8,
+     "fp": 3,
+     "fn": 4,
+     "tn": 25,
+     "precision": 0.727,
+     "precision_ci95": [
+      0.434,
+      0.903
+     ],
+     "recall": 0.667,
+     "recall_ci95": [
+      0.391,
+      0.862
+     ],
+     "f1": 0.696,
+     "f1_ci95": [
+      0.421,
+      0.875
+     ]
+    },
+    "mosquitto": {
+     "rows": 14,
+     "tp": 6,
+     "fp": 0,
+     "fn": 2,
+     "tn": 6,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.61,
+      1.0
+     ],
+     "recall": 0.75,
+     "recall_ci95": [
+      0.409,
+      0.929
+     ],
+     "f1": 0.857,
+     "f1_ci95": [
+      0.6,
+      1.0
+     ]
+    },
+    "ALL": {
+     "rows": 149,
+     "tp": 33,
+     "fp": 19,
+     "fn": 9,
+     "tn": 88,
+     "precision": 0.635,
+     "precision_ci95": [
+      0.499,
+      0.752
+     ],
+     "recall": 0.786,
+     "recall_ci95": [
+      0.641,
+      0.883
+     ],
+     "f1": 0.702,
+     "f1_ci95": [
+      0.591,
+      0.8
+     ]
+    }
+   },
+   "old": {
+    "paramiko": {
+     "rows": 45,
+     "tp": 0,
+     "fp": 0,
+     "fn": 15,
+     "tn": 30,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.204
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "pyjwt": {
+     "rows": 50,
+     "tp": 1,
+     "fp": 0,
+     "fn": 6,
+     "tn": 43,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 0.143,
+     "recall_ci95": [
+      0.026,
+      0.513
+     ],
+     "f1": 0.25,
+     "f1_ci95": [
+      0.0,
+      0.667
+     ]
+    },
+    "libssh2": {
+     "rows": 40,
+     "tp": 0,
+     "fp": 0,
+     "fn": 12,
+     "tn": 28,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.243
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "mosquitto": {
+     "rows": 14,
+     "tp": 0,
+     "fp": 0,
+     "fn": 8,
+     "tn": 6,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.324
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "ALL": {
+     "rows": 149,
+     "tp": 1,
+     "fp": 0,
+     "fn": 41,
+     "tn": 107,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 0.024,
+     "recall_ci95": [
+      0.004,
+      0.123
+     ],
+     "f1": 0.047,
+     "f1_ci95": [
+      0.0,
+      0.15
+     ]
+    }
+   },
+   "old_basic": {
+    "paramiko": {
+     "rows": 45,
+     "tp": 0,
+     "fp": 0,
+     "fn": 15,
+     "tn": 30,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.204
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "pyjwt": {
+     "rows": 50,
+     "tp": 1,
+     "fp": 0,
+     "fn": 6,
+     "tn": 43,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 0.143,
+     "recall_ci95": [
+      0.026,
+      0.513
+     ],
+     "f1": 0.25,
+     "f1_ci95": [
+      0.0,
+      0.667
+     ]
+    },
+    "libssh2": {
+     "rows": 40,
+     "tp": 0,
+     "fp": 0,
+     "fn": 12,
+     "tn": 28,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.243
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "mosquitto": {
+     "rows": 14,
+     "tp": 0,
+     "fp": 0,
+     "fn": 8,
+     "tn": 6,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.324
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "ALL": {
+     "rows": 149,
+     "tp": 1,
+     "fp": 0,
+     "fn": 41,
+     "tn": 107,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 0.024,
+     "recall_ci95": [
+      0.004,
+      0.123
+     ],
+     "f1": 0.047,
+     "f1_ci95": [
+      0.0,
+      0.15
+     ]
+    }
+   }
+  },
+  "keygen": {
+   "regex": {
+    "paramiko": {
+     "rows": 49,
+     "tp": 2,
+     "fp": 0,
+     "fn": 2,
+     "tn": 45,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.342,
+      1.0
+     ],
+     "recall": 0.5,
+     "recall_ci95": [
+      0.15,
+      0.85
+     ],
+     "f1": 0.667,
+     "f1_ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "pyjwt": {
+     "rows": 50,
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "tn": 49,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 1.0,
+     "recall_ci95": [
+      0.207,
+      1.0
+     ],
+     "f1": 1.0,
+     "f1_ci95": null
+    },
+    "libssh2": {
+     "rows": 49,
+     "tp": 1,
+     "fp": 0,
+     "fn": 1,
+     "tn": 47,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 0.5,
+     "recall_ci95": [
+      0.095,
+      0.905
+     ],
+     "f1": 0.667,
+     "f1_ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "mosquitto": {
+     "rows": 22,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "tn": 22,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": null,
+     "recall_ci95": null,
+     "f1": null,
+     "f1_ci95": null
+    },
+    "ALL": {
+     "rows": 170,
+     "tp": 4,
+     "fp": 0,
+     "fn": 3,
+     "tn": 163,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.51,
+      1.0
+     ],
+     "recall": 0.571,
+     "recall_ci95": [
+      0.25,
+      0.842
+     ],
+     "f1": 0.727,
+     "f1_ci95": [
+      0.25,
+      1.0
+     ]
+    }
+   },
+   "old": {
+    "paramiko": {
+     "rows": 49,
+     "tp": 0,
+     "fp": 0,
+     "fn": 4,
+     "tn": 45,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.49
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "pyjwt": {
+     "rows": 50,
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "tn": 49,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 1.0,
+     "recall_ci95": [
+      0.207,
+      1.0
+     ],
+     "f1": 1.0,
+     "f1_ci95": null
+    },
+    "libssh2": {
+     "rows": 49,
+     "tp": 0,
+     "fp": 0,
+     "fn": 2,
+     "tn": 47,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.658
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "mosquitto": {
+     "rows": 22,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "tn": 22,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": null,
+     "recall_ci95": null,
+     "f1": null,
+     "f1_ci95": null
+    },
+    "ALL": {
+     "rows": 170,
+     "tp": 1,
+     "fp": 0,
+     "fn": 6,
+     "tn": 163,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 0.143,
+     "recall_ci95": [
+      0.026,
+      0.513
+     ],
+     "f1": 0.25,
+     "f1_ci95": [
+      0.0,
+      0.667
+     ]
+    }
+   },
+   "old_basic": {
+    "paramiko": {
+     "rows": 49,
+     "tp": 0,
+     "fp": 0,
+     "fn": 4,
+     "tn": 45,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.49
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "pyjwt": {
+     "rows": 50,
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "tn": 49,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 1.0,
+     "recall_ci95": [
+      0.207,
+      1.0
+     ],
+     "f1": 1.0,
+     "f1_ci95": null
+    },
+    "libssh2": {
+     "rows": 49,
+     "tp": 0,
+     "fp": 0,
+     "fn": 2,
+     "tn": 47,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.658
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "mosquitto": {
+     "rows": 22,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "tn": 22,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": null,
+     "recall_ci95": null,
+     "f1": null,
+     "f1_ci95": null
+    },
+    "ALL": {
+     "rows": 170,
+     "tp": 1,
+     "fp": 0,
+     "fn": 6,
+     "tn": 163,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 0.143,
+     "recall_ci95": [
+      0.026,
+      0.513
+     ],
+     "f1": 0.25,
+     "f1_ci95": [
+      0.0,
+      0.667
+     ]
+    }
+   }
+  }
+ }
+}

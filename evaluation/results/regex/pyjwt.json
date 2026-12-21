@@ -1,0 +1,678 @@
+{
+ "scanner": "regex",
+ "repo": "pyjwt",
+ "commit": "0d231bfe088fc9af9a102ad04533daa50cbb2ac5",
+ "files": 26,
+ "lines": 9479,
+ "skipped": [],
+ "seconds_median": 0.0319,
+ "runs": 5,
+ "finding_count": 83,
+ "known_parameter_count": 0,
+ "findings": [
+  {
+   "file": "jwt/algorithms.py",
+   "line": 333,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 497,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 544,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 548,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 555,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 683,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 688,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 744,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 746,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 757,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 766,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 782,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 919,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 931,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 976,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 978,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 980,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 999,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 1023,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 1109,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 1110,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 1114,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/algorithms.py",
+   "line": 1116,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/api_jws.py",
+   "line": 211,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "jwt/api_jws.py",
+   "line": 445,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_advisory.py",
+   "line": 9,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_advisory.py",
+   "line": 17,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_advisory.py",
+   "line": 30,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_advisory.py",
+   "line": 85,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_advisory.py",
+   "line": 87,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_advisory.py",
+   "line": 89,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 145,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 146,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 413,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 433,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 434,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 630,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 631,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 875,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 889,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 912,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 917,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 940,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 970,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1001,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1032,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1060,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1067,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1140,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1141,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1164,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1185,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1214,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1215,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1225,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1226,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1237,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1238,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1313,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1314,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1315,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1316,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1332,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1333,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1343,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1344,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1355,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1356,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1431,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1432,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1433,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1434,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1774,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1788,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1807,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_algorithms.py",
+   "line": 1824,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_api_jws.py",
+   "line": 221,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_api_jws.py",
+   "line": 223,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_api_jws.py",
+   "line": 236,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_api_jws.py",
+   "line": 238,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_api_jws.py",
+   "line": 798,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_api_jws.py",
+   "line": 805,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_api_jwt.py",
+   "line": 465,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  }
+ ]
+}

@@ -1,0 +1,270 @@
+{
+ "scanner": "regex",
+ "repo": "paramiko",
+ "commit": "e93073265bd7d3347ccf9f04fc1d37708edf5ea2",
+ "files": 70,
+ "lines": 27711,
+ "skipped": [],
+ "seconds_median": 0.0925,
+ "runs": 5,
+ "finding_count": 32,
+ "known_parameter_count": 0,
+ "findings": [
+  {
+   "file": "paramiko/ecdsakey.py",
+   "line": 227,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/ecdsakey.py",
+   "line": 243,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/ecdsakey.py",
+   "line": 270,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/ecdsakey.py",
+   "line": 287,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/ed25519key.py",
+   "line": 204,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/ed25519key.py",
+   "line": 212,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/kex_curve25519.py",
+   "line": 30,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/kex_curve25519.py",
+   "line": 37,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/kex_curve25519.py",
+   "line": 45,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/kex_curve25519.py",
+   "line": 71,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/kex_curve25519.py",
+   "line": 109,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/kex_ecdh_nist.py",
+   "line": 59,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/kex_ecdh_nist.py",
+   "line": 71,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/kex_ecdh_nist.py",
+   "line": 117,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/kex_mlkem.py",
+   "line": 76,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/kex_mlkem.py",
+   "line": 84,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/kex_mlkem.py",
+   "line": 111,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/kex_mlkem.py",
+   "line": 112,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/kex_mlkem.py",
+   "line": 135,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/pkey.py",
+   "line": 219,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/pkey.py",
+   "line": 224,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/rsakey.py",
+   "line": 142,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/rsakey.py",
+   "line": 163,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/rsakey.py",
+   "line": 171,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/rsakey.py",
+   "line": 189,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "paramiko/rsakey.py",
+   "line": 208,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_kex.py",
+   "line": 142,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_pkey.py",
+   "line": 70,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_pkey.py",
+   "line": 88,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_pkey.py",
+   "line": 96,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_pkey.py",
+   "line": 105,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_pkey.py",
+   "line": 126,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  }
+ ]
+}

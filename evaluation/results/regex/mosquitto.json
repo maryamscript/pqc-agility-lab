@@ -1,0 +1,62 @@
+{
+ "scanner": "regex",
+ "repo": "mosquitto",
+ "commit": "bc585281971cd97e7830655b57c2af93c8de4a03",
+ "files": 1041,
+ "lines": 154462,
+ "skipped": [],
+ "seconds_median": 0.4785,
+ "runs": 5,
+ "finding_count": 6,
+ "known_parameter_count": 0,
+ "findings": [
+  {
+   "file": "lib/net_mosq.c",
+   "line": 862,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "lib/net_mosq.c",
+   "line": 870,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/net.c",
+   "line": 567,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/net.c",
+   "line": 641,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/lib/c/08-ssl-connect-cert-auth-custom-ssl-ctx.c",
+   "line": 67,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/lib/cpp/08-ssl-connect-cert-auth-custom-ssl-ctx.cpp",
+   "line": 73,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  }
+ ]
+}
