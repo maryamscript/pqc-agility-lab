@@ -1,12 +1,16 @@
 {
   "repos": [
-    {"name": "paramiko", "url": "https://github.com/paramiko/paramiko.git", "commit": "e93073265bd7d3347ccf9f04fc1d37708edf5ea2",
+    {"set": "development", "name": "paramiko", "url": "https://github.com/paramiko/paramiko.git", "commit": "e93073265bd7d3347ccf9f04fc1d37708edf5ea2",
      "main_language": "python", "licence": "LGPL-2.1", "reason": "SSH library: RSA, ECDSA, ECDH and DH through the cryptography package"},
-    {"name": "pyjwt", "url": "https://github.com/jpadilla/pyjwt.git", "commit": "0d231bfe088fc9af9a102ad04533daa50cbb2ac5",
+    {"set": "development", "name": "pyjwt", "url": "https://github.com/jpadilla/pyjwt.git", "commit": "0d231bfe088fc9af9a102ad04533daa50cbb2ac5",
      "main_language": "python", "licence": "MIT", "reason": "Token signing library: loads RSA/EC keys, signs and verifies through the cryptography package"},
-    {"name": "libssh2", "url": "https://github.com/libssh2/libssh2.git", "commit": "42e3e67ecf648c2f63ee733171ae4bc743d00af2",
+    {"set": "development", "name": "libssh2", "url": "https://github.com/libssh2/libssh2.git", "commit": "42e3e67ecf648c2f63ee733171ae4bc743d00af2",
      "main_language": "cpp", "licence": "BSD-3-Clause", "reason": "SSH library in C with OpenSSL and several other crypto back ends"},
-    {"name": "mosquitto", "url": "https://github.com/eclipse-mosquitto/mosquitto.git", "commit": "bc585281971cd97e7830655b57c2af93c8de4a03",
-     "main_language": "cpp", "licence": "EPL-2.0 OR BSD-3-Clause", "reason": "MQTT broker: an ordinary application that uses OpenSSL mostly through TLS"}
+    {"set": "development", "name": "mosquitto", "url": "https://github.com/eclipse-mosquitto/mosquitto.git", "commit": "bc585281971cd97e7830655b57c2af93c8de4a03",
+     "main_language": "cpp", "licence": "EPL-2.0 OR BSD-3-Clause", "reason": "MQTT broker: an ordinary application that uses OpenSSL mostly through TLS"},
+    {"set": "holdout", "name": "certbot", "url": "https://github.com/certbot/certbot.git", "commit": "95e7f398fffdfdbe606501255fb605d418e8a19d",
+     "main_language": "python", "licence": "Apache-2.0", "reason": "Certificate client: an ordinary application that creates, loads and signs with keys"},
+    {"set": "holdout", "name": "openvpn", "url": "https://github.com/OpenVPN/openvpn.git", "commit": "730aacbb59552c8e250cae96b8cb503b402f5049",
+     "main_language": "cpp", "licence": "GPL-2.0", "reason": "VPN in C with OpenSSL and mbedTLS back ends"}
   ]
 }
