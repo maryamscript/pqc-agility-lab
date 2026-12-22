@@ -9,7 +9,9 @@
  * small, nothing is written, *len is set to the size needed and
  * PQ_KEM_ERR_BUFFER is returned.  PQ_KEM_get_sizes gives all sizes up front.
  *
- * On any other error every output buffer is wiped.
+ * PQ_KEM_ERR_CRYPTO wipes every output buffer and sets its length to 0.  After
+ * PQ_KEM_ERR_ARGUMENT the buffers may be wiped or untouched, and the lengths
+ * may have changed.  Always check the return code before using either.
  */
 #ifndef PQ_KEM_H
 #define PQ_KEM_H

@@ -3,6 +3,7 @@
 #   docker compose run --rm tests
 #   docker compose run --rm demo
 #   docker compose run --rm bench            (add --quick for a fast check)
+#   docker compose run --rm bench-modes
 # After changing code, run "docker compose build" again.
 
 x-lab: &lab
@@ -24,5 +25,12 @@ services:
     <<: *lab
     entrypoint: ["sh", "shim/scripts/bench.sh"]
     command: []
+    volumes:
+      - ./shim/bench/results:/app/shim/bench/results
+
+  # The three policy modes, timed through the shim.
+  bench-modes:
+    <<: *lab
+    command: ["sh", "shim/scripts/bench_modes.sh"]
     volumes:
       - ./shim/bench/results:/app/shim/bench/results

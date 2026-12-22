@@ -35,6 +35,9 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
   target_link_libraries(pqc_bench PRIVATE OpenSSL::Crypto)
 endif()
 
+add_executable(pqc_modes_bench bench/modes_main.cpp)
+target_link_libraries(pqc_modes_bench PRIVATE pqc_shim)
+
 enable_testing()
 add_executable(pqc_shim_tests tests/main_test.cpp)
 target_link_libraries(pqc_shim_tests PRIVATE pqc_shim)

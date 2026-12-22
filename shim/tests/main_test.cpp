@@ -59,6 +59,37 @@ static void test_bad_policies_throw() {
         parse_policy("crypto_mode: PQC_ONLY\npqc:\n  algorithm: ML-KEM-786\n");  // typo
     }));
     CHECK(throws<PolicyError>([] { load_policy("/definitely/not/here.yaml"); }));
+
+    // The invisible mark that some Windows editors add.
+    CHECK(parse_policy("\xEF\xBB\xBF" + policy_text("PQC_HYBRID")).mode == Mode::PqcHybrid);
+
+    // Two values for one setting, bad alignment, a second document.
+    for (const std::string extra : {"classical:\n  fallback: true\n", "version: 1\nversion: 1\n",
+                                    "---\n", "pqc:\n"}) {
+        CHECK(throws<PolicyError>([&] { parse_policy(policy_text("PQC_HYBRID") + extra); }));
+    }
+    for (const std::string body : {"  fallback: false\n  fallback: true\n",
+                                   "  enabled: true\n    fallback: true\n"}) {
+        CHECK(throws<PolicyError>(
+            [&] { parse_policy("crypto_mode: PQC_HYBRID\nclassical:\n" + body); }));
+    }
+    CHECK(throws<PolicyError>([] { parse_policy("version: 99\ncrypto_mode: PQC_ONLY\n"); }));
+
+    // Settings the parser cannot apply must be refused, never quietly ignored.
+    for (const char* text : {
+             "crypto_mode: PQC_ONLY\npqc: {algorithm: ML-KEM-1024}\n",
+             "crypto_mode: PQC_HYBRID\nclassical: {enabled: false}\n",
+             "crypto_mode: PQC_ONLY\npqc:\n  algoritm: ML-KEM-1024\n",
+             "crypto_mode: PQC_ONLY\nclassical:\n  fallbck: true\n",
+             "crypto_mode: PQC_ONLY\nclasical:\n  enabled: false\n",
+             "crypto_mode: PQC_ONLY\nclassical:\n  fallback true\n",
+             "crypto_mode: PQC_ONLY\n  fallback: true\n",
+         }) {
+        CHECK(throws<PolicyError>([&] { parse_policy(text); }));
+    }
+    // The advice section is free-form, in either YAML style.
+    CHECK(parse_policy("---\ncrypto_mode: PQC_ONLY\npolicy:\n  RSA: {action: x}\n  - note\n").mode ==
+          Mode::PqcOnly);
 }
 
 static void test_policy_selects_the_algorithm() {

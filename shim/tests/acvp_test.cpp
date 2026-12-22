@@ -99,6 +99,34 @@ static void run_decap(const Case& c) {
     require(Bytes(got.begin(), got.end()) == k, "secret differs from NIST");
 }
 
+// The hybrid secret for fixed inputs: NIST's decap case 86 for the ML-KEM half,
+// RFC 5903 section 8.1 for the P-256 half. The expected value was computed
+// separately in Python (the `cryptography` package), so a change to any input
+// of either HKDF step makes this fail.
+static void run_hybrid(const Case& c) {
+    const Case p256 = {
+        {"i", "c88f01f510d9ac3f70a292daa2316de544e9aab8afe84049c62a9c57862d1433"},
+        {"gi", "04dad0b65394221cf9b051e1feca5787d098dfe637fc90b9ef945d0c3772581180"
+               "5271a0461cdb8252d61f1c456fa3e59ab1f45b33accf5f58389e0577b8990bb3"},
+        {"gr", "04d12dfb5289c8d4f81208b70270398c342296970a0bccb74c736fc7554494bf63"
+               "56fbf3ca366cc23e8157854c13c58d6aac23f046ada30f8353e74f33039872ab"},
+        {"expected", "d92bb3ae8b01d08f97c21bbf212c09acdf2abf4b19f7358820104e5c342b70eb"}};
+    const auto add = [](Bytes& out, std::initializer_list<Bytes> pieces) {
+        std::size_t size = 0;
+        for (const Bytes& piece : pieces) size += piece.size();
+        for (int i = 0; i < 4; ++i) out.push_back(static_cast<std::uint8_t>(size >> (8 * i)));
+        for (const Bytes& piece : pieces) out.insert(out.end(), piece.begin(), piece.end());
+    };
+    Bytes sk, ct;
+    add(sk, {unhex(p256, "i"), unhex(p256, "gi")});
+    add(sk, {unhex(c, "dk")});
+    add(ct, {unhex(p256, "gr")});
+    add(ct, {unhex(c, "c")});
+    HybridKem kem(std::make_unique<EcdhP256Kem>(), std::make_unique<MlKem768>());
+    const SecretBytes got = kem.decapsulate(SecretBytes(sk.begin(), sk.end()), ct);
+    require(Bytes(got.begin(), got.end()) == unhex(p256, "expected"), "hybrid secret differs");
+}
+
 int main(int argc, char** argv) {
     if (argc != 2) return 1;
     std::ifstream file(argv[1]);
@@ -107,6 +135,7 @@ int main(int argc, char** argv) {
         return 77;
     }
     int passed = 0, failed = 0;
+    bool hybrid_checked = false;
     std::map<std::string, int> kinds;
     Case current;
     const auto finish = [&] {
@@ -119,6 +148,10 @@ int main(int argc, char** argv) {
             else throw std::runtime_error("unknown case type");
             ++passed;
             ++kinds[kind];
+            if (kind == "decap" && current["tcId"] == "86") {
+                run_hybrid(current);
+                hybrid_checked = true;
+            }
         } catch (const std::exception& e) {
             std::cerr << "FAILED " << kind << " tcId " << current["tcId"] << ": " << e.what() << "\n";
             ++failed;
@@ -140,5 +173,6 @@ int main(int argc, char** argv) {
     // An empty or partial file must not look like a pass.
     const bool complete = kinds["keygen"] && kinds["encap"] && kinds["decap"];
     if (!complete) std::cerr << "FAILED: need at least one passing case of each type\n";
-    return failed == 0 && complete ? 0 : 1;
+    std::cout << "hybrid known answer: " << (hybrid_checked ? "passed" : "FAILED") << "\n";
+    return failed == 0 && complete && hybrid_checked ? 0 : 1;
 }

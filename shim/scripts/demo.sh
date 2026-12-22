@@ -1,6 +1,7 @@
 #!/bin/sh
 # One program, three policies. Only the crypto_mode line differs each time.
 set -eu
+exec 2>&1   # keep error messages in order with the rest
 cd /app
 demo=shim/build/pqc_shim_demo
 work=$(mktemp -d)

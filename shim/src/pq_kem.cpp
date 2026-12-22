@@ -15,8 +15,13 @@ std::mutex g_mutex;
 std::shared_ptr<KemProvider> g_provider;
 thread_local std::string g_last_error;
 
-int error(int code, const std::string& message) {
-    g_last_error = message;
+// Out of memory while saving the message: the code still tells the caller.
+int error(int code, const char* message) {
+    try {
+        g_last_error = message;
+    } catch (...) {
+        g_last_error.clear();
+    }
     return code;
 }
 
@@ -89,7 +94,7 @@ int PQ_KEM_init(const char* config_path) {
     try {
         Selection chosen = select_provider(load_policy(config_path));
         g_provider = std::move(chosen.provider);
-        return chosen.fell_back ? error(PQ_KEM_OK_FALLBACK, chosen.notice) : PQ_KEM_OK;
+        return chosen.fell_back ? error(PQ_KEM_OK_FALLBACK, chosen.notice.c_str()) : PQ_KEM_OK;
     } catch (const PolicyError& e) {
         return error(PQ_KEM_ERR_POLICY, e.what());
     } catch (const std::exception& e) {
@@ -158,10 +163,14 @@ int PQ_KEM_algorithm(char* name, size_t capacity) {
     const auto kem = current();
     if (!kem) return error(PQ_KEM_ERR_NOT_INITIALIZED, "call PQ_KEM_init first");
     if (!name) return error(PQ_KEM_ERR_ARGUMENT, "name is NULL");
-    const std::string text = kem->name();
-    if (capacity <= text.size()) return error(PQ_KEM_ERR_BUFFER, "name buffer is too small");
-    std::memcpy(name, text.c_str(), text.size() + 1);
-    return PQ_KEM_OK;
+    try {
+        const std::string text = kem->name();
+        if (capacity <= text.size()) return error(PQ_KEM_ERR_BUFFER, "name buffer is too small");
+        std::memcpy(name, text.c_str(), text.size() + 1);
+        return PQ_KEM_OK;
+    } catch (...) {
+        return error(PQ_KEM_ERR_CRYPTO, "out of memory");
+    }
 }
 
 const char* PQ_KEM_last_error(void) { return g_last_error.c_str(); }

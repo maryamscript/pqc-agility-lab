@@ -11,6 +11,7 @@ frontend/dist/
 
 # C++ build output
 shim/build/
+shim/bench/results/benchmark.json
 build/
 
 # Editors / OS

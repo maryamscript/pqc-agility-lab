@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <cctype>
 #include <fstream>
+#include <set>
 #include <sstream>
 #include <utility>
 
@@ -222,31 +223,54 @@ std::string to_string(Mode mode) {
 
 Policy parse_policy(const std::string& yaml_text) {
     Policy policy;
-    bool mode_seen = false;
-    std::string section;  // current top-level key with nested values
+    std::set<std::string> seen;  // settings already given
+    std::string section;         // current top-level key with nested values
+    std::size_t section_indent = 0;
 
-    std::istringstream stream(yaml_text);
+    // Some Windows editors put an invisible mark in front of UTF-8 text.
+    const bool marked = yaml_text.compare(0, 3, "\xEF\xBB\xBF") == 0;
+    std::istringstream stream(marked ? yaml_text.substr(3) : yaml_text);
     std::string raw;
     while (std::getline(stream, raw)) {
         if (raw.find('#') != std::string::npos) raw = raw.substr(0, raw.find('#'));
         if (trim(raw).empty()) continue;
 
         const bool indented = std::isspace(static_cast<unsigned char>(raw[0])) != 0;
+        if (indented && section == "policy") continue;  // advice for people, not for the shim
+        if (trim(raw) == "---" && seen.empty()) continue;  // start of a YAML file
+        // Anything else we do not understand is an error: a setting that is
+        // quietly ignored would leave the user with the wrong protection.
         const std::size_t colon = raw.find(':');
-        if (colon == std::string::npos) continue;
+        if (colon == std::string::npos) throw PolicyError("cannot read policy line: " + trim(raw));
 
         const std::string key = trim(raw.substr(0, colon));
         const std::string value = trim(raw.substr(colon + 1));
+        const std::string name = indented && !section.empty() ? section + "." + key : key;
+        // Two values for one setting: we cannot know which one was meant.
+        if (!seen.insert(name).second) throw PolicyError(name + " is given twice");
+
+        if (indented) {
+            const std::size_t indent = raw.find_first_not_of(" \t");
+            if (section_indent == 0) section_indent = indent;
+            if (indent != section_indent) {
+                throw PolicyError(name + " is not lined up with the setting above it");
+            }
+        }
 
         if (!indented) {
             section = value.empty() ? key : "";
+            section_indent = 0;
             if (key == "crypto_mode") {
-                if (mode_seen) throw PolicyError("crypto_mode is given twice");
                 if (value == "PQC_HYBRID") policy.mode = Mode::PqcHybrid;
                 else if (value == "PQC_ONLY") policy.mode = Mode::PqcOnly;
                 else if (value == "CLASSICAL") policy.mode = Mode::Classical;
                 else throw PolicyError("unknown crypto_mode: " + value);
-                mode_seen = true;
+            } else if (key == "pqc" || key == "classical") {
+                if (!value.empty()) throw PolicyError(key + ": put each setting on its own line");
+            } else if (key == "version") {
+                if (value != "1") throw PolicyError("unknown policy version: " + value);
+            } else if (key != "policy") {
+                throw PolicyError("unknown policy setting: " + key);
             }
         } else if (section == "pqc" && key == "algorithm") {
             // A typo must be an error, not a reason to fall back to classical.
@@ -256,10 +280,12 @@ Policy parse_policy(const std::string& yaml_text) {
             policy.classical_enabled = parse_bool(key, value);
         } else if (section == "classical" && key == "fallback") {
             policy.fallback = parse_bool(key, value);
+        } else {
+            throw PolicyError("unknown policy setting: " + name);
         }
     }
 
-    if (!mode_seen) throw PolicyError("policy has no crypto_mode");
+    if (seen.count("crypto_mode") == 0) throw PolicyError("policy has no crypto_mode");
     return policy;
 }
 
