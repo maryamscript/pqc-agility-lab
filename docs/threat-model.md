@@ -74,6 +74,8 @@ These are real gaps. The first three are checked by the benchmark's
 - **Folders that usually hold other people's code or build output**, such as
   `vendor`, `third_party`, `build` and `dist`. The command line lists them.
 - **Certificates and TLS settings**, except private keys given to OpenSSL.
+- **Whether Python code is ever used.** A call under `if False:` or after a
+  `return` is still reported. In C/C++, code under `#if 0` is left out.
 
 Measured on real projects, including what it missed:
 [`evaluation/README.md`](../evaluation/README.md).

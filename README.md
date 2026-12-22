@@ -156,7 +156,10 @@ Start with [docs/architecture.md](docs/architecture.md).
 - **Those accuracy figures are provisional** until a person has checked the
   labels. Two separate AI passes gave the same label for 267 of 274 samples.
 - **The risk weights and data labels are this project's own**, not an Omani
-  regulation or an industry standard. Edit `backend/app/risk/rules.yaml`.
+  regulation or an industry standard. The data and exposure values are in
+  `backend/app/risk/rules.yaml`; the algorithm weights are in `scoring.py`.
+- **Unused Python code is still reported**, for example a call under `if False:`.
+- **Only C and C++ programs can use the shim.** There is no Python version yet.
 - **Key size ranks migration order, not quantum resistance.** RSA-4096 falls to
   a quantum computer too.
 - **The API has no authentication.** Run it locally or on a private network.
