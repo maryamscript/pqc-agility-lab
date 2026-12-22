@@ -103,7 +103,7 @@ def run_simulation(
         migration_years = float(plan["years_needed"])
     else:
         count = vulnerable_components or 0
-        migration_years = float(math.ceil(count / components_per_year)) if count else 0.0
+        migration_years = float(math.ceil(count / components_per_year - 1e-9)) if count else 0.0
         plan = {
             "vulnerable_components": count,
             "components_per_year": components_per_year,

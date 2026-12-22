@@ -29,7 +29,8 @@ from tree_sitter import Language, Parser
 
 from app.scanner.pem import find_private_key
 from app.scanner.python_ast import (
-    ENC, GEN, KEM, KEX, LOAD, SIG, SIGN, UNKNOWN, UNKNOWN_ALGORITHM, CryptoFinding,
+    ENC, GEN, KEM, KEX, LOAD, MAX_KEY_SIZE, SIG, SIGN, UNKNOWN, UNKNOWN_ALGORITHM,
+    CryptoFinding,
 )
 
 
@@ -49,6 +50,7 @@ class Algorithm(NamedTuple):
     primitive: str
     curve: Optional[str]
     purpose: str
+    size: Optional[int] = None
 
 
 RULES: dict[str, Rule] = {
@@ -375,6 +377,10 @@ def _variable(node) -> Optional[str]:
     return "".join(_text(node).split())
 
 
+def _is_null(node) -> bool:
+    return _text(node) in ("NULL", "nullptr", "0")
+
+
 def _declared_name(node) -> Optional[str]:
     """The identifier inside a declarator such as `*const key`."""
     while node is not None and node.type != "identifier":
@@ -596,6 +602,7 @@ class _Analyser:
 
         self.resolved: dict[tuple, object] = {}
         self.key_algorithms: dict[tuple, Optional[Algorithm]] = {}
+        self.context_algorithms: dict[tuple, Optional[Algorithm]] = {}
 
         # Calls grouped by function, and by function and first argument.
         self.by_receiver: dict[tuple, list[_Call]] = {}
@@ -681,9 +688,13 @@ class _Analyser:
                     self.resolved[key] = found.pop() if len(found) == 1 else None
                 return self.resolved[key]
         if name in self.file.macros:
-            found = {self._resolve_macro(text, depth + 1)
-                     for text in self.file.macros[name]}
-            return found.pop() if len(found) == 1 else None
+            # The depth is part of the key because it limits the answer.
+            key = ("macro", name, depth)
+            if key not in self.resolved:
+                found = {self._resolve_macro(text, depth + 1)
+                         for text in self.file.macros[name]}
+                self.resolved[key] = found.pop() if len(found) == 1 else None
+            return self.resolved[key]
         return ("name", name)
 
     def _resolve_macro(self, text: str, depth: int):
@@ -702,7 +713,7 @@ class _Analyser:
         if position is None or position >= len(call.arguments):
             return None
         value = self._resolve(call.arguments[position], call.scope)
-        return value if isinstance(value, int) else None
+        return value if isinstance(value, int) and 0 <= value <= MAX_KEY_SIZE else None
 
     def _curve(self, call: _Call, position: Optional[int]) -> Optional[str]:
         if position is None or position >= len(call.arguments):
@@ -827,9 +838,12 @@ class _Analyser:
             rule = RULES.get(call.name)
             if call.name in ("EVP_RSA_gen", "EVP_EC_gen"):
                 found.add(Algorithm(rule.primitive, self._curve(call, rule.curve_arg),
-                                    UNKNOWN))
+                                    UNKNOWN, self._integer(call, rule.size_arg)))
             elif call.name == "EVP_PKEY_Q_keygen":
-                found.add(self._algorithm(call, 2))
+                made = self._algorithm(call, 2)
+                if made and made.primitive == "RSA":
+                    made = made._replace(size=self._integer(call, 3))
+                found.add(made)
             elif call.name in RAW_KEY_LOADERS:
                 found.add(self._algorithm(call, RAW_KEY_LOADERS[call.name]))
             elif call.name != "EVP_PKEY_new":
@@ -837,24 +851,42 @@ class _Analyser:
         for call in self.by_receiver.get((id(scope), variable), ()):
             if call.name in KEY_WRAPPERS:
                 found.add(KEY_WRAPPERS[call.name])
+        return self._agree(found, scope, variable)
+
+    def _agree(self, found: set, scope: _Scope, variable: str) -> Optional[Algorithm]:
+        """
+        The one algorithm in `found`.  Its size is kept only if the variable
+        never holds anything else: a wrong size could hide a weak key.
+        """
+        calls = {call.node.id for call in self.by_target.get((id(scope), variable), ())}
+        sure = len(found) == 1 and variable.isidentifier() and all(
+            value is not None and (value.id in calls or _is_null(value))
+            for value in map(_unwrap, scope.names.get(variable, ())))
+        if not sure:
+            found = {made and made._replace(size=None) for made in found}
         return found.pop() if len(found) == 1 else None
 
     def _context_operation(self, call: _Call):
         key = (id(call.scope), call.receiver)
+        if key not in self.context_algorithms:
+            self.context_algorithms[key] = self._find_context_algorithm(call.scope, key)
+        self._operation(call, self.context_algorithms[key], CTX_OPERATIONS[call.name])
+
+    def _find_context_algorithm(self, scope: _Scope, key: tuple) -> Optional[Algorithm]:
         found = set()
         for creator in self.by_target.get(key, ()):
             if creator.name in CTX_FROM_KEY:
                 position = CTX_FROM_KEY[creator.name]
                 if position < len(creator.arguments):
                     found.add(self._key_algorithm(
-                        call.scope, _variable(creator.arguments[position])))
+                        scope, _variable(creator.arguments[position])))
             else:
-                return      # created by name (already reported) or unknown
-        algorithm = found.pop() if len(found) == 1 else None
+                return None     # created by name (already reported) or unknown
+        algorithm = self._agree(found, scope, key[1])
         if algorithm is None and any(
                 c.name in RSA_ONLY_SETTINGS for c in self.by_receiver.get(key, ())):
             algorithm = ALGORITHMS["RSA"]
-        self._operation(call, algorithm, CTX_OPERATIONS[call.name])
+        return algorithm
 
     def _key_operation(self, call: _Call):
         position = KEY_OPERATIONS[call.name]
@@ -875,7 +907,7 @@ class _Analyser:
             names = {"ECC": "EC"}
             detail = "EVP_PKEY_" + (algorithm.curve or names.get(
                 algorithm.primitive, algorithm.primitive)).upper()
-        self._add(call.node, algorithm.primitive, "OpenSSL", key_size,
+        self._add(call.node, algorithm.primitive, "OpenSSL", key_size or algorithm.size,
                   curve or algorithm.curve, f"{call.name}({detail})", usage,
                   algorithm.purpose)
 

@@ -1,9 +1,10 @@
 
 import argparse
+import sys
 
 from pathlib import Path
 
-from app.scanner.paths import scan_path
+from app.scanner.paths import scan_path, source_files
 
 from app.risk.cbom import (
     GENERATED_DIR,
@@ -23,6 +24,12 @@ def run_scan(
     policy_file: str | Path = GENERATED_DIR / "config.yaml",
 ) -> dict:
 
+    left_out: list[str] = []
+
+    if Path(input_file).is_dir() and not source_files(Path(input_file), left_out):
+
+        raise ValueError(f"No Python or C/C++ files to scan in {input_file}")
+
     print(f"Scanning: {input_file}")
 
     findings, skipped = scan_path(input_file)
@@ -37,6 +44,17 @@ def run_scan(
 
             print(f"  {item.file}: {item.reason}")
 
+    # Hidden folders and __pycache__ are never source code, so do not list them
+
+    left_out = [
+        folder for folder in left_out
+        if not Path(folder).name.startswith((".", "__"))
+    ]
+
+    if left_out:
+
+        print(f"Folders left out (NOT scanned): {', '.join(left_out)}")
+
     # Generate CBOM and risk assessment
 
     cbom = create_cbom(findings)
@@ -46,6 +64,10 @@ def run_scan(
     if skipped:
 
         cbom["skipped_files"] = [item._asdict() for item in skipped]
+
+    if left_out:
+
+        cbom["left_out_folders"] = left_out
 
     # Save CBOM
 
@@ -123,6 +145,16 @@ def main():
         f"{cbom['summary']['quantum_vulnerable']}"
     )
 
+    if cbom.get("skipped_files") and not cbom["summary"]["quantum_vulnerable"]:
+
+        print(
+            "Some files could not be read, so the policy stays hybrid: "
+            "this is not proof that the code is clean."
+        )
+
 
 if __name__ == "__main__":
+    # A file name the terminal cannot show must not stop the scan
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(errors="backslashreplace")
     main()

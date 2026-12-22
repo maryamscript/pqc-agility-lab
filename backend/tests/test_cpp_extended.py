@@ -98,7 +98,7 @@ def test_crafted_input_does_not_cause_slow_regex_backtracking():
 
 
 def test_basic_analyzer_is_not_slow_on_crafted_input():
-    # /scan uses the basic analyzer, so it needs the same bounded rule.
+    # The evaluation still runs the old analyzer, so it needs the same bound.
     import time
     for source in ("RSA_generate_key_ex(" + " " * 90000,
                    " RSA_generate_key_ex(a" * 4000):

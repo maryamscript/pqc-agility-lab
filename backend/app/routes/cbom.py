@@ -22,10 +22,8 @@ class CbomRequest(ScanRequest):
 @router.post("/cbom")
 def build_cbom(request: CbomRequest):
     """
-    Scan source and return the CBOM and policy, like /scan, but:
-      * C/C++ uses the extended rule set (more OpenSSL calls, multi-line
-        calls), and
-      * the risk model inputs (data_value, exposure_weight) can be set.
+    Scan source and return the CBOM and policy, like /scan, but the risk
+    model inputs (data_value, exposure_weight) can be set.
     """
 
     try:

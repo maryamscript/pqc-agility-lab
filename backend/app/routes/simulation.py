@@ -3,6 +3,7 @@ from typing import Literal, Optional
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, model_validator
 
+from app.models import NO_NUL
 from app.risk.cbom import create_cbom
 from app.risk.simulation import run_simulation
 from app.scanner.dispatch import SourceTooComplex, scan_text
@@ -14,7 +15,7 @@ class SimulationRequest(BaseModel):
     """Inputs for the harvest-now-decrypt-later (Mosca) simulation."""
 
     source_code: Optional[str] = Field(default=None, max_length=100000)
-    filename: str = Field(default="submitted.py", max_length=255)
+    filename: str = Field(default="submitted.py", max_length=255, pattern=NO_NUL)
     language: Literal["python", "cpp"] = "python"
 
     # Used only when no source code is submitted.
@@ -22,7 +23,8 @@ class SimulationRequest(BaseModel):
 
     shelf_life_years: float = Field(default=10.0, ge=0, le=100)
     years_to_crqc: float = Field(default=15.0, ge=0, le=100)
-    components_per_year: float = Field(default=2.0, gt=0, le=100000)
+    # At least one key in ten years: a slower rate only makes a huge reply.
+    components_per_year: float = Field(default=2.0, ge=0.1, le=100000)
 
     @model_validator(mode="after")
     def need_a_source_of_components(self):

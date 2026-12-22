@@ -8,7 +8,7 @@ Three measurements:
                  "extended" and "basic", so the improvement is visible)
 2. throughput - scan time against input size (median of several runs)
 3. crypto     - key-generation time for classical algorithms (needs the
-                'cryptography' package) and ML-KEM-768 (needs 'oqs');
+                'cryptography' package). ML-KEM is timed in Docker instead;
                 anything unavailable is reported as skipped, never faked.
 
 Run from the backend/ folder:
@@ -373,7 +373,7 @@ def benchmark_throughput(
 # ----------------------------------------------------------------------
 
 def benchmark_crypto(repeats: int = 5) -> dict[str, Any]:
-    """Key-generation timings for classical and (if installed) PQC."""
+    """Key-generation timings for the classical algorithms."""
 
     results: dict[str, Any] = {}
 
@@ -399,24 +399,9 @@ def benchmark_crypto(repeats: int = 5) -> dict[str, Any]:
             "skipped": "install 'cryptography' to measure RSA/ECC"
         }
 
-    try:
-        import oqs  # type: ignore
-
-        def mlkem_roundtrip():
-            with oqs.KeyEncapsulation("ML-KEM-768") as receiver:
-                public_key = receiver.generate_keypair()
-                with oqs.KeyEncapsulation("ML-KEM-768") as sender:
-                    ciphertext, _ = sender.encap_secret(public_key)
-                receiver.decap_secret(ciphertext)
-
-        results["ML-KEM-768 keygen+encaps+decaps"] = {
-            "median_ms": round(_median_ms(mlkem_roundtrip, repeats * 4), 3),
-            "runs": repeats * 4,
-        }
-    except Exception:  # ImportError or missing liboqs shared library
-        results["ML-KEM-768"] = {
-            "skipped": "install liboqs-python to measure ML-KEM"
-        }
+    results["ML-KEM-768"] = {
+        "skipped": "run docker compose run --rm bench to time it"
+    }
 
     return results
 
@@ -449,7 +434,7 @@ def main():
     parser.add_argument("--output", default=None, help="write JSON report here")
     parser.add_argument("--repeats", type=int, default=5)
     parser.add_argument("--no-crypto", action="store_true",
-                        help="skip RSA/ECC/ML-KEM timings")
+                        help="skip RSA/ECC timings")
     args = parser.parse_args()
 
     report = run_benchmarks(include_crypto=not args.no_crypto, repeats=args.repeats)

@@ -1,6 +1,7 @@
 """Scanning folders from disk and from the command line."""
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -79,3 +80,49 @@ def test_sample_project_keys_are_all_found():
     # nine planted keys plus the three former blind spots
     assert len(findings) == 12
     assert not any(f.file == "crypto/symmetric.py" for f in findings)
+
+
+def run_cli(folder, out, **environment):
+    return subprocess.run(
+        [sys.executable, "-m", "app.scanner.run_scan", str(folder),
+         "--output", str(out / "cbom.json"), "--policy", str(out / "config.yaml")],
+        cwd=REPO / "backend", capture_output=True,
+        env={**os.environ, **environment})
+
+
+def test_left_out_folders_are_reported(project, tmp_path_factory):
+    out = tmp_path_factory.mktemp("out")
+    printed = run_cli(project, out).stdout.decode()
+    listed = json.loads((out / "cbom.json").read_text())["left_out_folders"]
+    assert listed == ["Third_Party", "build", "my_env", "node_modules", "vendor"]
+    assert "Folders left out (NOT scanned): Third_Party, build" in printed
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="junctions exist only on Windows")
+def test_windows_junctions_are_not_followed(project, tmp_path_factory):
+    outside = tmp_path_factory.mktemp("outside")
+    (outside / "keys.py").write_text(RSA)
+    for name, target in (("linked", outside), ("loop", project)):
+        subprocess.run(["cmd", "/c", "mklink", "/J", str(project / name), str(target)],
+                       check=True, capture_output=True)
+    findings, _ = scan_path(project)
+    assert len(findings) == 4
+
+
+def test_names_the_terminal_cannot_show(tmp_path, tmp_path_factory):
+    folder = tmp_path / "\u0645\u0634\u0631\u0648\u0639"        # an Arabic name
+    folder.mkdir()
+    (folder / "keys.py").write_text(RSA)
+    result = run_cli(folder, tmp_path_factory.mktemp("out"), PYTHONIOENCODING="cp1252")
+    assert result.returncode == 0, result.stderr
+
+
+def test_unreadable_files_do_not_count_as_clean(tmp_path, tmp_path_factory):
+    out = tmp_path_factory.mktemp("out")
+    empty = run_cli(tmp_path, out)
+    assert empty.returncode == 1 and b"No Python or C/C++ files" in empty.stderr
+    assert not (out / "config.yaml").exists()
+
+    (tmp_path / "keys.py").write_text(RSA, encoding="utf-16")
+    assert b"stays hybrid" in run_cli(tmp_path, out).stdout
+    assert "crypto_mode: PQC_HYBRID" in (out / "config.yaml").read_text()

@@ -1,5 +1,7 @@
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
 from app.routes.benchmark import router as benchmark_router
 from app.routes.cbom import router as cbom_router
@@ -12,6 +14,16 @@ app = FastAPI(
     description="Post-Quantum Crypto-Agility Framework",
     version="1.0.0"
 )
+
+
+@app.exception_handler(RequestValidationError)
+def invalid_request(request: Request, error: RequestValidationError):
+    """Say what is wrong without repeating the input, which may be NaN or
+    broken text that cannot be written as JSON."""
+    return JSONResponse(status_code=422, content={"detail": [
+        {"type": item["type"], "loc": item["loc"], "msg": item["msg"]}
+        for item in error.errors()
+    ]})
 
 
 @app.get("/health")

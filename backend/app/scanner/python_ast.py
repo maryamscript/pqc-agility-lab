@@ -162,17 +162,24 @@ METHOD_USAGE = {
     "sign": SIGN, "verify": SIGN, "encrypt": ENC, "decrypt": ENC, "exchange": KEX,
 }
 
+CURVE_PURPOSE = {
+    "x25519": KEM, "curve25519": KEM, "x448": KEM, "curve448": KEM,
+    "ed25519": SIG, "ed448": SIG,
+}
+
 SCHEMES = {
     "ec.ECDSA", "ec.ECDH", "padding.PSS", "padding.PKCS1v15", "padding.OAEP",
 }
 
 MAX_DEPTH = 8       # how far a name is followed through assignments
+MAX_KEY_SIZE = 1_000_000    # a larger number is not a real key size
 
 
 class KeyType(NamedTuple):
     primitive: str
     curve: Optional[str]
     library: str
+    size: Optional[int] = None
 
 
 # ----------------------------------------------------------------------
@@ -187,9 +194,10 @@ class _Scope:
         self.kind = kind                                  # module/class/function
         self.names: dict[str, list] = {}                  # None = unknown value
         self.annotations: dict[str, list[ast.expr]] = {}
-        self.instance_checks: dict[str, list[ast.expr]] = {}
+        self.instance_checks: dict[str, list[tuple]] = {}   # (class, scope)
         self.uses: dict[str, set[tuple[str, str]]] = {}   # (primitive, usage)
         self.global_names: set[str] = set()
+        self.rebound: set[str] = set()      # changed by a function inside this one
         self.returns: Optional[ast.expr] = None
         self.subclasses: list["_Scope"] = []
 
@@ -236,6 +244,7 @@ class _Collector(ast.NodeVisitor):
         self.scope = _Scope(None, "module")
         self.imports: dict[str, str] = {}
         self.calls: list[tuple[ast.Call, _Scope]] = []
+        self.written_in: dict[int, _Scope] = {}           # id(value) -> scope
         self.strings: list[tuple[ast.Constant, str]] = []
         self.assigned_to: dict[int, ast.expr] = {}        # id(value) -> target
         self.returned: set[int] = set()
@@ -315,6 +324,10 @@ class _Collector(ast.NodeVisitor):
     # ---- assignments
 
     def _bind_target(self, target, value):
+        # self.key = key: the class holds self.key, but `key` belongs to the
+        # method where this is written.
+        if value is not None:
+            self.written_in[id(value)] = self.scope
         if isinstance(target, ast.Name):
             self.scope.bind(target.id, value)
         elif _is_self_attribute(target):
@@ -376,6 +389,12 @@ class _Collector(ast.NodeVisitor):
     def visit_Global(self, node):
         self.scope.global_names.update(node.names)
 
+    def visit_Nonlocal(self, node):
+        scope: Optional[_Scope] = self.scope
+        while scope:
+            scope.rebound.update(node.names)
+            scope = scope.parent
+
     def visit_Return(self, node):
         if node.value is not None:
             self.returned.add(id(node.value))
@@ -391,7 +410,8 @@ class _Collector(ast.NodeVisitor):
             if owner:
                 classes = node.args[1]
                 owner.instance_checks.setdefault(name, []).extend(
-                    classes.elts if isinstance(classes, ast.Tuple) else [classes])
+                    (item, self.scope) for item in (
+                        classes.elts if isinstance(classes, ast.Tuple) else [classes]))
         self.generic_visit(node)
 
     def visit_Constant(self, node):
@@ -482,13 +502,13 @@ class CryptoScanner:
         name, owner = _variable(node, scope)
         if owner is None or depth > MAX_DEPTH:
             return None
-        # The first entry also stops names that refer to each other
-        # (a = b; b = a) from looping.
-        key = (resolve.__name__, id(owner), name)
+        # The depth is part of the key because it limits the answer.  It also
+        # stops names that refer to each other (a = b; b = a) from looping.
+        key = (resolve.__name__, id(owner), name, depth)
         if key not in self._known:
-            self._known[key] = None
             found = {
-                None if value is None else resolve(value, holder, depth + 1)
+                None if value is None else resolve(
+                    value, self.file.written_in.get(id(value), holder), depth + 1)
                 for value, holder in owner.values(name)
             }
             self._known[key] = found.pop() if len(found) == 1 else None
@@ -496,7 +516,11 @@ class CryptoScanner:
 
     def _integer(self, node, scope: _Scope, depth: int = 0) -> Optional[int]:
         if isinstance(node, ast.Constant):
-            return node.value if type(node.value) is int else None
+            size = node.value
+            return size if type(size) is int and 0 <= size <= MAX_KEY_SIZE else None
+        name, owner = _variable(node, scope)
+        if owner and name in owner.rebound:
+            return None
         return self._follow(node, scope, depth, self._integer)
 
     def _curve(self, node, scope: _Scope, depth: int = 0) -> Optional[str]:
@@ -552,12 +576,16 @@ class CryptoScanner:
         known = MODULE_KEYS.get(path.rpartition(".")[0])
         return KeyType(*known, _library(path)) if known else None
 
-    def _stated_types(self, name: str, owner: _Scope, scope: _Scope) -> set[KeyType]:
+    def _stated_types(self, name: str, owner: _Scope) -> frozenset[KeyType]:
         """Types the file states for a variable, rather than ones we infer."""
-        stated = {self._class_type(a, owner) for a in owner.annotations.get(name, ())}
-        stated |= {self._class_type(c, scope)
-                   for c in owner.instance_checks.get(name, ())}
-        return stated - {None}
+        key = ("stated", id(owner), name)
+        if key not in self._known:
+            stated = {self._class_type(a, owner)
+                      for a in owner.annotations.get(name, ())}
+            stated |= {self._class_type(c, where)
+                       for c, where in owner.instance_checks.get(name, ())}
+            self._known[key] = frozenset(stated - {None})
+        return self._known[key]
 
     def _key_type(self, node, scope: _Scope, depth: int = 0) -> Optional[KeyType]:
         if depth > MAX_DEPTH:
@@ -568,7 +596,8 @@ class CryptoScanner:
             rule = RULES.get(path) if path else None
             if rule and rule.usage in (GEN, LOAD):
                 return KeyType(rule.primitive, self._rule_curve(node, scope, rule),
-                               _library(path))
+                               _library(path),
+                               self._integer(self._argument(node, rule.size), scope))
             if (isinstance(node.func, ast.Attribute)
                     and node.func.attr in SAME_KEY_METHODS):
                 return self._key_type(node.func.value, scope, depth + 1)
@@ -578,23 +607,26 @@ class CryptoScanner:
         if owner is None:
             return None
 
-        key = ("type", id(owner), name)
+        key = ("type", id(owner), name, depth)
         if key not in self._known:
-            self._known[key] = None
-            self._known[key] = self._variable_type(name, owner, scope, depth)
+            self._known[key] = self._variable_type(name, owner, depth)
         return self._known[key]
 
-    def _variable_type(self, name, owner, scope, depth) -> Optional[KeyType]:
-        types = self._stated_types(name, owner, scope)
+    def _variable_type(self, name, owner, depth) -> Optional[KeyType]:
+        types = set(self._stated_types(name, owner))
         if not types:
             for value, holder in owner.values(name):
                 if isinstance(value, ast.Constant) and value.value is None:
                     continue                                # key = None, set later
-                found = value and self._key_type(value, holder, depth + 1)
+                found = value and self._key_type(
+                    value, self.file.written_in.get(id(value), holder), depth + 1)
                 if not found:
                     return None                             # could be anything
                 types.add(found)
-        return _agree(types)
+        agreed = _agree(types)
+        if agreed and name in owner.rebound:
+            return agreed._replace(size=None)
+        return agreed
 
     # ---- key.sign(...), key.exchange(...) and similar
 
@@ -616,7 +648,7 @@ class CryptoScanner:
                     continue
                 key, evidence = found
                 self._note_use(node.func.value, scope, key.primitive, usage)
-                self._report(node, key.primitive, key.library, None, key.curve,
+                self._report(node, key.primitive, key.library, key.size, key.curve,
                              evidence, usage, PURPOSE_OF_USAGE[usage])
             pending = unidentified
 
@@ -631,7 +663,9 @@ class CryptoScanner:
                 curve = key.curve if key and key.primitive == "ECC" else None
                 return KeyType("ECC", curve, PYCA), f".{method}({scheme}(...))"
             if scheme.startswith("padding.") and usage != KEX:
-                return KeyType("RSA", None, PYCA), f".{method}({scheme}(...))"
+                key = self._key_type(node.func.value, scope)
+                size = key.size if key and key.primitive == "RSA" else None
+                return KeyType("RSA", None, PYCA, size), f".{method}({scheme}(...))"
         return None
 
     def _operation_from_key(self, node, scope, usage):
@@ -679,13 +713,21 @@ class CryptoScanner:
         for node, scope, path in named:
             if path in RULES and id(node) not in inner:
                 rule = RULES[path]
+                size = self._integer(self._argument(node, rule.size), scope)
+                curve = self._rule_curve(node, scope, rule)
+                if rule.usage in (SIGN, ENC):       # pss.new(key)
+                    given = (self._argument(node, (0, "rsa_key"))
+                             or self._argument(node, (None, "key")))
+                    key = self._key_type(given, scope)
+                    if key and key.primitive == rule.primitive:
+                        size, curve = key.size, key.curve
                 purpose = rule.purpose
+                if purpose == UNKNOWN:
+                    purpose = CURVE_PURPOSE.get((curve or "").lower(), UNKNOWN)
                 if purpose == UNKNOWN:
                     purpose = self._purpose_from_uses(node, scope)
                 self._report(
-                    node, rule.primitive, _library(path),
-                    self._integer(self._argument(node, rule.size), scope),
-                    self._rule_curve(node, scope, rule),
+                    node, rule.primitive, _library(path), size, curve,
                     ".".join(path.split(".")[-2:]) + "(...)", rule.usage, purpose)
 
             elif path in GENERIC_LOADERS:
@@ -700,7 +742,7 @@ class CryptoScanner:
             elif path == "Crypto.Signature.DSS.new" and node.args:
                 key = self._key_type(node.args[0], scope)     # DSA or ECDSA
                 if key:
-                    self._report(node, key.primitive, PYCRYPTO, None, key.curve,
+                    self._report(node, key.primitive, PYCRYPTO, key.size, key.curve,
                                  "DSS.new(...)", SIGN, SIG)
 
     def _rule_curve(self, node, scope, rule: Rule) -> Optional[str]:
@@ -710,7 +752,7 @@ class CryptoScanner:
         """The algorithm of load_pem_private_key(...) if the file shows it."""
         name, owner = _variable(self.file.assigned_to.get(id(node)), scope)
         if owner:
-            types = self._stated_types(name, owner, scope)
+            types = self._stated_types(name, owner)
             used = {primitive for primitive, _ in owner.uses.get(name, ())}
             if len({t.primitive for t in types} | used) != 1:
                 return None
@@ -739,8 +781,10 @@ def _agree(types: set[KeyType]) -> Optional[KeyType]:
     if len({t.primitive for t in types}) != 1:
         return None
     curves = {t.curve for t in types}
-    first = next(iter(types))
-    return first._replace(curve=curves.pop() if len(curves) == 1 else None)
+    sizes = {t.size for t in types}
+    first = min(types, key=lambda t: t.library != PYCA)     # never at random
+    return first._replace(curve=curves.pop() if len(curves) == 1 else None,
+                          size=sizes.pop() if len(sizes) == 1 else None)
 
 
 # ----------------------------------------------------------------------

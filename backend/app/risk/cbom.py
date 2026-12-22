@@ -213,7 +213,8 @@ def create_policy(
 
     vulnerable_count = cbom["summary"]["quantum_vulnerable"]
 
-    if vulnerable_count > 0:
+    # A file nobody could read may hold a key, so it does not count as clean
+    if vulnerable_count > 0 or cbom.get("skipped_files"):
         crypto_mode = "PQC_HYBRID"
     else:
         crypto_mode = "CLASSICAL"

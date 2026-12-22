@@ -9,7 +9,7 @@ router = APIRouter(tags=["Benchmark"])
 def benchmark(
     include_crypto: bool = Query(
         default=False,
-        description="Also time RSA/ECC (and ML-KEM if installed). Slower.",
+        description="Also time RSA/ECC key generation. Slower.",
     ),
     repeats: int = Query(default=3, ge=1, le=20),
 ):

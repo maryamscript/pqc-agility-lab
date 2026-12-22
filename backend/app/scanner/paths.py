@@ -44,20 +44,39 @@ def detect_language(filename: str) -> str:
     raise ValueError(f"Unsupported file extension: {extension}")
 
 
-def source_files(folder: Path) -> list[Path]:
-    """Every Python and C/C++ file in a folder, in a fixed order."""
+def _is_link(path: str) -> bool:
+    """A symbolic link, or a Windows junction, which works like one."""
+    return os.path.islink(path) or os.path.isjunction(path)
+
+
+def _left_out(current: str, name: str) -> bool:
+    path = os.path.join(current, name)
+    return (
+        name.startswith(".")
+        or name.lower() in EXCLUDED_FOLDERS
+        or name.lower().startswith("cmake-build")
+        or _is_link(path)
+        or os.path.exists(os.path.join(path, "pyvenv.cfg"))
+    )
+
+
+def source_files(folder: Path, left_out: list[str] | None = None) -> list[Path]:
+    """
+    Every Python and C/C++ file in a folder, in a fixed order.
+
+    The folders that were not entered are added to `left_out`.
+    """
 
     found = []
 
-    # os.walk does not follow links, so a link cannot lead outside the folder.
     for current, folders, files in os.walk(folder):
-        folders[:] = sorted(
-            name for name in folders
-            if not name.startswith(".")
-            and name.lower() not in EXCLUDED_FOLDERS
-            and not name.lower().startswith("cmake-build")
-            and not os.path.exists(os.path.join(current, name, "pyvenv.cfg"))
-        )
+        if left_out is not None:
+            left_out += sorted(
+                Path(current, name).relative_to(folder).as_posix()
+                for name in folders if _left_out(current, name)
+            )
+        # Links are left out, so a link cannot lead outside the folder.
+        folders[:] = sorted(n for n in folders if not _left_out(current, n))
         for name in sorted(files):
             path = Path(current, name)
             if (path.suffix.lower() in PYTHON_EXTENSIONS | CPP_EXTENSIONS
