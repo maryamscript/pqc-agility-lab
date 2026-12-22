@@ -485,6 +485,19 @@ static void test_c_api_errors() {
     PQ_KEM_cleanup();
     CHECK(PQ_KEM_generate_keypair(small, &a, small, &b) == PQ_KEM_ERR_NOT_INITIALIZED);
     CHECK(PQ_KEM_init(nullptr) == PQ_KEM_ERR_ARGUMENT);
+
+    // Without ML-KEM: refuse when fallback is false, warn when it is true.
+    char active[128];
+    CHECK(init_simulating_no_pqc(write_policy(policy_text("PQC_HYBRID")).c_str()) ==
+          PQ_KEM_ERR_POLICY);
+    CHECK(std::string(PQ_KEM_last_error()).find("refusing to start") != std::string::npos);
+    CHECK(PQ_KEM_algorithm(active, sizeof(active)) == PQ_KEM_ERR_NOT_INITIALIZED);
+    CHECK(init_simulating_no_pqc(
+              write_policy(policy_text("PQC_HYBRID", "true", "true")).c_str()) ==
+          PQ_KEM_OK_FALLBACK);
+    CHECK(PQ_KEM_last_error()[0] != '\0');
+    CHECK(PQ_KEM_algorithm(active, sizeof(active)) == PQ_KEM_OK);
+    CHECK(std::string(active) == "ECDH-P256");
     CHECK(PQ_KEM_init("/definitely/not/here.yaml") == PQ_KEM_ERR_POLICY);
     CHECK(std::string(PQ_KEM_last_error()).find("cannot read") != std::string::npos);
 

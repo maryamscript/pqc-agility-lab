@@ -82,17 +82,14 @@ void copy_out(const Buffer& from, std::uint8_t* to) {
     std::memcpy(to, from.data(), from.size());
 }
 
-}  // namespace
-
-extern "C" {
-
-int PQ_KEM_init(const char* config_path) {
+// The one place that loads a policy and picks the provider.
+int start(const char* config_path, const PqcFactory& factory) {
     g_last_error.clear();
     std::lock_guard<std::mutex> lock(g_mutex);
     g_provider.reset();  // a failed reload must not leave the old policy active
     if (!config_path) return error(PQ_KEM_ERR_ARGUMENT, "config_path is NULL");
     try {
-        Selection chosen = select_provider(load_policy(config_path));
+        Selection chosen = select_provider(load_policy(config_path), factory);
         g_provider = std::move(chosen.provider);
         return chosen.fell_back ? error(PQ_KEM_OK_FALLBACK, chosen.notice.c_str()) : PQ_KEM_OK;
     } catch (const PolicyError& e) {
@@ -103,6 +100,16 @@ int PQ_KEM_init(const char* config_path) {
         return error(PQ_KEM_ERR_CRYPTO, "unknown error");
     }
 }
+
+}  // namespace
+
+int pqc_shim::init_simulating_no_pqc(const char* config_path) {
+    return start(config_path, [](const std::string&) { return std::unique_ptr<KemProvider>(); });
+}
+
+extern "C" {
+
+int PQ_KEM_init(const char* config_path) { return start(config_path, default_pqc_factory); }
 
 int PQ_KEM_generate_keypair(uint8_t* pk, size_t* pk_len, uint8_t* sk, size_t* sk_len) {
     g_last_error.clear();

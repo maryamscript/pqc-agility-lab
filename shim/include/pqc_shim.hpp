@@ -209,4 +209,8 @@ std::unique_ptr<KemProvider> default_pqc_factory(const std::string& algorithm);
 // contradicts itself, or when PQC is unavailable and fallback is false.
 Selection select_provider(const Policy& policy, const PqcFactory& pqc = default_pqc_factory);
 
+// For the demo and tests: PQ_KEM_init as it behaves on a machine without
+// ML-KEM.  It can only remove ML-KEM, never add another algorithm.
+int init_simulating_no_pqc(const char* config_path);
+
 }  // namespace pqc_shim

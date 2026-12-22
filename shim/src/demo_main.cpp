@@ -1,5 +1,6 @@
 // Demo: Alice sends Bob an encrypted message.  The policy file decides which
-// key exchange protects it; the sending and receiving code names no algorithm.
+// key exchange protects it. The code below calls the four PQ_KEM_* functions and
+// names no algorithm.
 //
 // Usage: pqc_shim_demo [--simulate-no-pqc] <policy.yaml> [message]
 //
@@ -11,7 +12,9 @@
 #include <iomanip>
 #include <iostream>
 #include <sstream>
+#include <stdexcept>
 
+#include "pq_kem.h"
 #include "pqc_shim.hpp"
 
 using namespace pqc_shim;
@@ -83,29 +86,53 @@ std::string hex_start(const Bytes& data) {
     return out.str();
 }
 
-int run(const Policy& policy, const PqcFactory& factory, const std::string& message) {
-    const Selection chosen = select_provider(policy, factory);
-    KemProvider& kem = *chosen.provider;
-    std::cout << "Policy mode : " << to_string(policy.mode) << "\n"
-              << "Provider    : " << kem.name() << "\n";
-    if (chosen.fell_back) std::cout << "WARNING     : FALLBACK - " << chosen.notice << "\n";
+// PQ_KEM_* functions report problems as negative codes.
+void need(int code) {
+    if (code < 0) throw std::runtime_error(PQ_KEM_last_error());
+}
 
-    // Bob makes a key pair and gives Alice the public half.
-    const KeyPair bob = kem.generate_keypair();
-    // Alice makes a shared secret for Bob and encrypts her message with it.
-    const Encapsulation alice = kem.encapsulate(bob.public_key);
-    const Sealed sealed = encrypt(alice.shared_secret, message);
-    // Bob recovers the same secret and decrypts.
-    const SecretBytes bob_secret = kem.decapsulate(bob.secret_key, alice.ciphertext);
+int run(const std::string& policy_path, bool simulate_no_pqc, const std::string& message) {
+    // 1. Read the policy. This is the only step that depends on it.
+    const int started = simulate_no_pqc ? init_simulating_no_pqc(policy_path.c_str())
+                                        : PQ_KEM_init(policy_path.c_str());
+    need(started);
+    const std::string notice = PQ_KEM_last_error();  // read it before the next call clears it
+
+    char name[128];
+    PQ_KEM_sizes size;
+    need(PQ_KEM_algorithm(name, sizeof(name)));
+    need(PQ_KEM_get_sizes(&size));
+    std::cout << "Policy mode : " << to_string(load_policy(policy_path).mode) << "\n"
+              << "Provider    : " << name << "\n";
+    if (started == PQ_KEM_OK_FALLBACK) std::cout << "WARNING     : FALLBACK - " << notice << "\n";
+
+    // 2. Bob makes a key pair and gives Alice the public half.
+    Bytes public_key(size.public_key);
+    SecretBytes secret_key(size.secret_key);
+    need(PQ_KEM_generate_keypair(public_key.data(), &size.public_key, secret_key.data(),
+                                 &size.secret_key));
+
+    // 3. Alice makes a shared secret for Bob and encrypts her message with it.
+    SecretBytes alice_secret(size.shared_secret), bob_secret(size.shared_secret);
+    std::size_t alice_length = alice_secret.size(), bob_length = bob_secret.size();
+    Bytes ciphertext(size.ciphertext);
+    need(PQ_KEM_encapsulate(public_key.data(), public_key.size(), alice_secret.data(),
+                            &alice_length, ciphertext.data(), &size.ciphertext));
+    const Sealed sealed = encrypt(alice_secret, message);
+
+    // 4. Bob recovers the same secret and decrypts.
+    need(PQ_KEM_decapsulate(secret_key.data(), secret_key.size(), ciphertext.data(),
+                            ciphertext.size(), bob_secret.data(), &bob_length));
     std::string received;
     const bool opened = decrypt(bob_secret, sealed, received);
-    const bool match = alice.shared_secret == bob_secret;
+    const bool match = alice_secret == bob_secret;
 
-    std::cout << "Public key  : " << bob.public_key.size() << " bytes\n"
-              << "Ciphertext  : " << alice.ciphertext.size() << " bytes\n"
+    std::cout << "Public key  : " << public_key.size() << " bytes\n"
+              << "Ciphertext  : " << ciphertext.size() << " bytes\n"
               << "Shared secrets match: " << (match ? "yes" : "NO") << "\n"
               << "On the wire : " << hex_start(sealed.text) << "\n"
               << "Bob reads   : " << (opened ? received : "DECRYPTION FAILED") << "\n";
+    PQ_KEM_cleanup();
     return match && opened && received == message ? 0 : 2;
 }
 
@@ -113,9 +140,8 @@ int run(const Policy& policy, const PqcFactory& factory, const std::string& mess
 
 int main(int argc, char** argv) {
     std::vector<std::string> args(argv + (argc > 0 ? 1 : 0), argv + argc);
-    PqcFactory factory = default_pqc_factory;
-    if (!args.empty() && args[0] == "--simulate-no-pqc") {
-        factory = [](const std::string&) { return std::unique_ptr<KemProvider>(); };
+    const bool simulate_no_pqc = !args.empty() && args[0] == "--simulate-no-pqc";
+    if (simulate_no_pqc) {
         args.erase(args.begin());
         std::cout << "(simulating a machine without ML-KEM)\n";
     }
@@ -124,7 +150,7 @@ int main(int argc, char** argv) {
         return 1;
     }
     try {
-        return run(load_policy(args[0]), factory,
+        return run(args[0], simulate_no_pqc,
                    args.size() == 2 ? args[1] : "Meet at the port at 9");
     } catch (const std::exception& error) {
         std::cerr << "Error: " << error.what() << "\n";
