@@ -118,14 +118,19 @@ Seven runs, from [`shim/bench/results/modes.md`](../shim/bench/results/modes.md)
 
 | Policy mode | Agree on a secret | Sent in total |
 |---|---|---|
-| `CLASSICAL` (ECDH-P256) | 0.128 ms (0.121 to 0.137) | 130 bytes |
-| `PQC_ONLY` (ML-KEM-768) | 0.125 ms (0.121 to 0.139) | 2,272 bytes |
-| `PQC_HYBRID` (both) | 0.267 ms (0.252 to 0.315) | 2,418 bytes |
+| `CLASSICAL` (ECDH-P256) | 0.120 ms (0.117 to 0.121) | 130 bytes |
+| `PQC_ONLY` (ML-KEM-768) | 0.120 ms (0.116 to 0.122) | 2,272 bytes |
+| `PQC_HYBRID` (ECDH-P256 and ML-KEM-768) | 0.249 ms (0.245 to 0.255) | 2,418 bytes |
+| `CLASSICAL` with RSA-3072 | 1.744 ms (1.683 to 1.766) | 768 bytes |
+| `PQC_HYBRID` with RSA-3072 | 1.875 ms (1.832 to 1.901) | 3,056 bytes |
 
 **Quote this table for the project's own speed.** The shim loads the key on
 every call, which costs ML-KEM more, so here it is about as fast as ECDH, not
-twice as fast. Hybrid does both and takes about twice as long: roughly 0.14 ms
+twice as fast. Hybrid does both and takes about twice as long: roughly 0.13 ms
 extra for each exchange.
+
+RSA-3072 takes about 14 times as long as ECDH-P256, and making one of its keys
+takes about 0.1 seconds. That is why ECDH-P256 is the default.
 
 ## 4. Interpreting for the report
 

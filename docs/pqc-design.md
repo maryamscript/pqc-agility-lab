@@ -38,6 +38,7 @@ of combining them has not been proven or reviewed (section 7).
 `shim/src/pqc_shim.cpp` implements this with OpenSSL 3.5:
 
 - **Classical part:** ECDH on P-256 with a fresh key each time, used as a KEM.
+  This is the default. RSA-3072 can be chosen instead (see below).
 - **Post-quantum part:** ML-KEM-768 (FIPS 203).
 - **Combining:** HKDF-SHA256 over both secrets, bound to both ciphertexts.
 
@@ -48,6 +49,41 @@ The three modes are `CLASSICAL`, `PQC_HYBRID` and `PQC_ONLY`. If ML-KEM is not
 available, `fallback: false` makes the program refuse to start; `true` uses the
 classical algorithm and prints a warning. Fallback is never used because an
 operation failed.
+
+### The RSA option
+
+RSA is one of the algorithms the scanner looks for, so the shim can also run
+with RSA-3072 as its classical algorithm. One policy line switches it:
+
+```yaml
+classical:
+  algorithm: RSA-3072            # leave this line out for ECDH-P256
+```
+
+It applies to `CLASSICAL`, to the classical half of `PQC_HYBRID` and to the
+fallback. `PQC_ONLY` has no classical part and ignores it. Keys made with one
+algorithm do not work with the other.
+
+**RSA-3072 is not quantum-safe**, and neither is ECDH. On its own it only shows
+that the program can change algorithm without a code change. The protection
+against a quantum computer comes from ML-KEM.
+
+How it works:
+
+1. **RSASVE** (NIST SP 800-56B, done by OpenSSL): pick a random number as large
+   as the key and encrypt it with RSA, without padding. PKCS#1 v1.5 padding,
+   which has a long history of attacks, is not used anywhere.
+2. **HKDF-SHA256** turns that number into a 32-byte secret, bound to the
+   ciphertext and the public key. This step is the project's own. It has not
+   been reviewed and cannot talk to other RSA software.
+
+The public key is the 384-byte modulus alone; the exponent is always 65537. The
+shim refuses a modulus that is even or not exactly 3072 bits, and a ciphertext
+`c` outside `1 < c < n-1`. It does not check that the modulus is a well-made RSA
+key, so the public key must come from someone you trust, as in every mode here.
+After decrypting it encrypts the result again and compares, so a damaged secret
+key gives an error, never a wrong secret. If only a spare number in the key is
+damaged, the correct secret can still come out.
 
 ## 4. The risk model
 
@@ -103,14 +139,17 @@ pqc:
 classical:
   enabled: true
   fallback: false              # no silent downgrade to classical-only
+  # algorithm: RSA-3072        # optional, added by hand; default ECDH-P256
 policy:
   RSA: {action: review_and_migrate, key_establishment: ML-KEM-768, signature: ML-DSA}
   ECC: {action: review_and_migrate, key_establishment: ML-KEM-768, signature: ML-DSA}
 ```
 
-The shim reads `crypto_mode`, `pqc.algorithm`, `classical.enabled` and
-`classical.fallback`. The per-primitive `policy:` section is documentation for
-humans and tools; the shim ignores it.
+The shim reads `crypto_mode`, `pqc.algorithm`, `classical.enabled`,
+`classical.fallback` and `classical.algorithm`. The last one is optional
+(`ECDH-P256` or `RSA-3072`) and the CLI and API do not write it. The
+per-primitive `policy:` section is documentation for humans and tools; the shim
+ignores it.
 
 `CLASSICAL` means only that the scan found nothing and could read every Python
 and C/C++ file it opened. Left-out folders and other file types were not looked
@@ -124,8 +163,9 @@ stop the program instead of quietly weakening the encryption.
 ## 7. Limitations (read before relying on the results)
 
 1. **The shim is not production cryptography.** Its algorithms come from
-   OpenSSL, but the hybrid construction, the policy parser and the key handling
-   have not been independently reviewed. The policy file is not signed.
+   OpenSSL, but the hybrid construction, the RSA secret derivation, the policy
+   parser and the key handling have not been independently reviewed. The policy
+   file is not signed.
 2. **Key size is not quantum resistance.** Shor's algorithm breaks RSA-4096 as
    surely as RSA-2048. The `W_alg` weights by key size only rank *migration
    priority* (smaller keys also fall to classical attacks sooner). They do not
@@ -137,6 +177,7 @@ stop the program instead of quietly weakening the encryption.
    against real incidents.
 5. **ML-DSA is named but not exercised.** Signature migration appears in the
    policy; the shim only does key encapsulation.
-6. **The classical side is ECDH P-256 only.** The scanner finds RSA, but the
-   shim has no RSA provider. It also does not handle the other side lacking
-   ML-KEM: both sides must use the same policy.
+6. **The classical side is ECDH P-256 or RSA-3072 only.** No other RSA key size
+   works, and existing RSA keys or certificates cannot be loaded from a file.
+   The shim also does not handle the other side lacking ML-KEM: both sides must
+   use the same policy.

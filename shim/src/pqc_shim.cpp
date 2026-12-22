@@ -7,6 +7,7 @@
 #include <openssl/kdf.h>
 #include <openssl/param_build.h>
 #include <openssl/params.h>
+#include <openssl/rsa.h>
 
 #include <algorithm>
 #include <cctype>
@@ -29,6 +30,7 @@ using PkeyCtxPtr = std::unique_ptr<EVP_PKEY_CTX, Deleter<EVP_PKEY_CTX, EVP_PKEY_
 using KemPtr = std::unique_ptr<EVP_KEM, Deleter<EVP_KEM, EVP_KEM_free>>;
 using KdfPtr = std::unique_ptr<EVP_KDF, Deleter<EVP_KDF, EVP_KDF_free>>;
 using KdfCtxPtr = std::unique_ptr<EVP_KDF_CTX, Deleter<EVP_KDF_CTX, EVP_KDF_CTX_free>>;
+using BnPtr = std::unique_ptr<BIGNUM, Deleter<BIGNUM, BN_free>>;
 using SecretBnPtr = std::unique_ptr<BIGNUM, Deleter<BIGNUM, BN_clear_free>>;
 using ParamBldPtr = std::unique_ptr<OSSL_PARAM_BLD, Deleter<OSSL_PARAM_BLD, OSSL_PARAM_BLD_free>>;
 using ParamsPtr = std::unique_ptr<OSSL_PARAM, Deleter<OSSL_PARAM, OSSL_PARAM_free>>;
@@ -192,6 +194,109 @@ SecretBytes p256_secret(const SecretBytes& ecdh, const Bytes& ephemeral, const B
     return hkdf_sha256(ecdh, info);
 }
 
+// ----------------------------------------------------------- RSA helpers
+constexpr std::size_t kRsaBits = 3072;
+constexpr std::size_t kRsaModulus = kRsaBits / 8;
+constexpr std::size_t kRsaPrime = kRsaModulus / 2;
+
+// The secret key is the modulus followed by these numbers, in this order.
+struct RsaNumber {
+    const char* name;
+    std::size_t size;
+};
+constexpr RsaNumber kRsaSecretNumbers[] = {
+    {OSSL_PKEY_PARAM_RSA_D, kRsaModulus},           // d
+    {OSSL_PKEY_PARAM_RSA_FACTOR1, kRsaPrime},       // p
+    {OSSL_PKEY_PARAM_RSA_FACTOR2, kRsaPrime},       // q
+    {OSSL_PKEY_PARAM_RSA_EXPONENT1, kRsaPrime},     // d mod p-1
+    {OSSL_PKEY_PARAM_RSA_EXPONENT2, kRsaPrime},     // d mod q-1
+    {OSSL_PKEY_PARAM_RSA_COEFFICIENT1, kRsaPrime},  // 1/q mod p
+};
+
+BnPtr public_number(const Bytes& bytes) {
+    return BnPtr(check_ptr(BN_bin2bn(bytes.data(), static_cast<int>(bytes.size()), nullptr),
+                           "BN_bin2bn"));
+}
+
+// Pass secret_key as well to import the whole key pair.
+//
+// EVP_PKEY_public_check is not called: it takes far longer than the
+// encapsulation itself, and someone able to swap the public key could simply
+// put in a good one of their own.
+PkeyPtr rsa_import(const Bytes& modulus, const SecretBytes* secret_key) {
+    const BnPtr n = public_number(modulus);
+    if (BN_num_bits(n.get()) != static_cast<int>(kRsaBits) || !BN_is_odd(n.get())) {
+        throw CryptoError("the RSA modulus is not an odd 3072-bit number");
+    }
+    const BnPtr e(check_ptr(BN_new(), "BN_new"));
+    check(BN_set_word(e.get(), RSA_F4), "BN_set_word");  // 65537
+
+    ParamBldPtr builder(check_ptr(OSSL_PARAM_BLD_new(), "OSSL_PARAM_BLD_new"));
+    check(OSSL_PARAM_BLD_push_BN(builder.get(), OSSL_PKEY_PARAM_RSA_N, n.get()),
+          "setting the modulus");
+    check(OSSL_PARAM_BLD_push_BN(builder.get(), OSSL_PKEY_PARAM_RSA_E, e.get()),
+          "setting the exponent");
+    std::vector<SecretBnPtr> numbers;  // must outlive OSSL_PARAM_BLD_to_param
+    if (secret_key) {
+        const std::uint8_t* at = secret_key->data() + kRsaModulus;
+        for (const RsaNumber& part : kRsaSecretNumbers) {
+            numbers.emplace_back(check_ptr(BN_secure_new(), "BN_secure_new"));
+            BIGNUM* number = numbers.back().get();
+            if (!BN_bin2bn(at, static_cast<int>(part.size), number)) {
+                fail("reading the private key");
+            }
+            check(OSSL_PARAM_BLD_push_BN(builder.get(), part.name, number),
+                  "setting the private key");
+            at += part.size;
+        }
+    }
+    ParamsPtr params(check_ptr(OSSL_PARAM_BLD_to_param(builder.get()), "OSSL_PARAM_BLD_to_param"));
+
+    PkeyCtxPtr ctx(check_ptr(EVP_PKEY_CTX_new_from_name(nullptr, "RSA", nullptr),
+                             "EVP_PKEY_CTX_new_from_name(RSA)"));
+    check(EVP_PKEY_fromdata_init(ctx.get()), "EVP_PKEY_fromdata_init");
+    EVP_PKEY* raw = nullptr;
+    check(EVP_PKEY_fromdata(ctx.get(), &raw, secret_key ? EVP_PKEY_KEYPAIR : EVP_PKEY_PUBLIC_KEY,
+                            params.get()),
+          "importing the RSA key");
+    return PkeyPtr(raw);
+}
+
+// SP 800-56B: the ciphertext c must satisfy 1 < c < n-1.  The numbers left
+// out (0, 1 and n-1) decrypt to themselves, so they would hide nothing.
+void rsa_check_ciphertext(const Bytes& modulus, const Bytes& ciphertext) {
+    const BnPtr c = public_number(ciphertext);
+    const BnPtr limit = public_number(modulus);
+    check(BN_sub_word(limit.get(), 1), "BN_sub_word");
+    if (BN_cmp(c.get(), BN_value_one()) <= 0 || BN_cmp(c.get(), limit.get()) >= 0) {
+        throw CryptoError("the RSA ciphertext is out of range");
+    }
+}
+
+// Encrypts the recovered number again and compares.  This always matches for
+// a good key.  OpenSSL notices when p, q and the numbers made from them are
+// wrong and uses d instead, but it does not check the answer d gives.
+void rsa_check_recovered(EVP_PKEY* key, const SecretBytes& number, const Bytes& ciphertext) {
+    PkeyCtxPtr ctx(check_ptr(EVP_PKEY_CTX_new_from_pkey(nullptr, key, nullptr),
+                             "EVP_PKEY_CTX_new_from_pkey"));
+    check(EVP_PKEY_encrypt_init(ctx.get()), "EVP_PKEY_encrypt_init");
+    check(EVP_PKEY_CTX_set_rsa_padding(ctx.get(), RSA_NO_PADDING), "turning padding off");
+    std::size_t size = kRsaModulus;
+    Bytes again(size);
+    check(EVP_PKEY_encrypt(ctx.get(), again.data(), &size, number.data(), number.size()),
+          "checking the RSA result");
+    if (size != again.size() || again != ciphertext) {
+        throw CryptoError("the RSA secret key is damaged");
+    }
+}
+
+SecretBytes rsa_secret(const SecretBytes& number, const Bytes& ciphertext, const Bytes& recipient) {
+    Bytes info = label("PQC-Agility-Lab v1 RSA-3072 KEM");
+    append_part(info, ciphertext);
+    append_part(info, recipient);
+    return hkdf_sha256(number, info);
+}
+
 // --------------------------------------------------------------- parsing
 std::string trim(const std::string& s) {
     std::size_t begin = 0, end = s.size();
@@ -207,6 +312,13 @@ bool parse_bool(const std::string& key, const std::string& value) {
     if (lower == "true" || lower == "yes" || lower == "1") return true;
     if (lower == "false" || lower == "no" || lower == "0") return false;
     throw PolicyError("classical." + key + " must be true or false, got: " + value);
+}
+
+// The only place that turns the name of a classical algorithm into code.
+std::unique_ptr<KemProvider> make_classical(const std::string& algorithm) {
+    if (algorithm == "ECDH-P256") return std::make_unique<EcdhP256Kem>();
+    if (algorithm == "RSA-3072") return std::make_unique<Rsa3072Kem>();
+    throw PolicyError("unknown classical.algorithm: " + algorithm);
 }
 
 }  // namespace
@@ -280,6 +392,9 @@ Policy parse_policy(const std::string& yaml_text) {
             policy.classical_enabled = parse_bool(key, value);
         } else if (section == "classical" && key == "fallback") {
             policy.fallback = parse_bool(key, value);
+        } else if (section == "classical" && key == "algorithm") {
+            make_classical(value);  // refuses a name it does not know
+            policy.classical_algorithm = value;
         } else {
             throw PolicyError("unknown policy setting: " + name);
         }
@@ -338,6 +453,77 @@ SecretBytes EcdhP256Kem::decapsulate(const SecretBytes& secret_key, const Bytes&
     PkeyPtr own = p256_import(public_key, &scalar);
     PkeyPtr ephemeral = p256_import(ciphertext, nullptr);
     return p256_secret(p256_ecdh(own.get(), ephemeral.get()), ciphertext, public_key);
+}
+
+// ---------------------------------------------------------------- RSA-3072
+KeyPair Rsa3072Kem::generate_keypair() {
+    // OpenSSL uses the public exponent 65537 unless told otherwise.
+    PkeyPtr key(check_ptr(EVP_PKEY_Q_keygen(nullptr, nullptr, "RSA", kRsaBits),
+                          "RSA-3072 key generation"));
+    const auto read = [&key](const RsaNumber& part, std::uint8_t* to) {
+        BIGNUM* raw = nullptr;
+        check(EVP_PKEY_get_bn_param(key.get(), part.name, &raw), "reading the RSA key");
+        const SecretBnPtr number(raw);
+        const int size = static_cast<int>(part.size);
+        if (BN_bn2binpad(number.get(), to, size) != size) fail("BN_bn2binpad");
+    };
+
+    KeyPair pair;
+    pair.public_key.resize(sizes().public_key);
+    read({OSSL_PKEY_PARAM_RSA_N, kRsaModulus}, pair.public_key.data());
+
+    pair.secret_key.resize(sizes().secret_key);
+    std::copy(pair.public_key.begin(), pair.public_key.end(), pair.secret_key.begin());
+    std::uint8_t* at = pair.secret_key.data() + kRsaModulus;
+    for (const RsaNumber& part : kRsaSecretNumbers) {
+        read(part, at);
+        at += part.size;
+    }
+    return pair;
+}
+
+Encapsulation Rsa3072Kem::encapsulate(const Bytes& public_key) {
+    require_size(public_key, sizes().public_key, "RSA-3072 public key");
+    PkeyPtr key = rsa_import(public_key, nullptr);
+    PkeyCtxPtr ctx(check_ptr(EVP_PKEY_CTX_new_from_pkey(nullptr, key.get(), nullptr),
+                             "EVP_PKEY_CTX_new_from_pkey"));
+    check(EVP_PKEY_encapsulate_init(ctx.get(), nullptr), "EVP_PKEY_encapsulate_init");
+    check(EVP_PKEY_CTX_set_kem_op(ctx.get(), "RSASVE"), "choosing RSASVE");
+
+    Encapsulation result;
+    std::size_t ct_size = sizes().ciphertext, number_size = kRsaModulus;
+    result.ciphertext.resize(ct_size);
+    SecretBytes number(number_size);  // the random number that was encrypted
+    check(EVP_PKEY_encapsulate(ctx.get(), result.ciphertext.data(), &ct_size, number.data(),
+                               &number_size),
+          "RSA-3072 encapsulation");
+    if (ct_size != result.ciphertext.size() || number_size != number.size()) {
+        fail("RSA-3072 output size");
+    }
+    result.shared_secret = rsa_secret(number, result.ciphertext, public_key);
+    return result;
+}
+
+SecretBytes Rsa3072Kem::decapsulate(const SecretBytes& secret_key, const Bytes& ciphertext) {
+    require_size(secret_key, sizes().secret_key, "RSA-3072 secret key");
+    require_size(ciphertext, sizes().ciphertext, "RSA-3072 ciphertext");
+    const Bytes public_key(secret_key.begin(),
+                           secret_key.begin() + static_cast<std::ptrdiff_t>(kRsaModulus));
+    PkeyPtr key = rsa_import(public_key, &secret_key);
+    rsa_check_ciphertext(public_key, ciphertext);
+
+    PkeyCtxPtr ctx(check_ptr(EVP_PKEY_CTX_new_from_pkey(nullptr, key.get(), nullptr),
+                             "EVP_PKEY_CTX_new_from_pkey"));
+    check(EVP_PKEY_decapsulate_init(ctx.get(), nullptr), "EVP_PKEY_decapsulate_init");
+    check(EVP_PKEY_CTX_set_kem_op(ctx.get(), "RSASVE"), "choosing RSASVE");
+    std::size_t size = kRsaModulus;
+    SecretBytes number(size);
+    check(EVP_PKEY_decapsulate(ctx.get(), number.data(), &size, ciphertext.data(),
+                               ciphertext.size()),
+          "RSA-3072 decapsulation");
+    if (size != number.size()) fail("RSA-3072 output size");
+    rsa_check_recovered(key.get(), number, ciphertext);
+    return rsa_secret(number, ciphertext, public_key);
 }
 
 // -------------------------------------------------------------- ML-KEM-768
@@ -467,7 +653,7 @@ Selection select_provider(const Policy& policy, const PqcFactory& pqc) {
 
     Selection chosen;
     if (policy.mode == Mode::Classical) {
-        chosen.provider = std::make_unique<EcdhP256Kem>();
+        chosen.provider = make_classical(policy.classical_algorithm);
         return chosen;
     }
 
@@ -480,16 +666,17 @@ Selection select_provider(const Policy& policy, const PqcFactory& pqc) {
         if (!policy.classical_enabled) {
             throw PolicyError(reason + " and classical.enabled is false; nothing to fall back to");
         }
-        chosen.provider = std::make_unique<EcdhP256Kem>();
+        chosen.provider = make_classical(policy.classical_algorithm);
         chosen.fell_back = true;
-        chosen.notice = reason + "; using classical ECDH-P256, which is NOT quantum-safe";
+        chosen.notice = reason + "; using classical " + chosen.provider->name() +
+                        ", which is NOT quantum-safe";
         return chosen;
     }
 
     if (policy.mode == Mode::PqcOnly) {
         chosen.provider = std::move(post_quantum);
     } else {
-        chosen.provider = std::make_unique<HybridKem>(std::make_unique<EcdhP256Kem>(),
+        chosen.provider = std::make_unique<HybridKem>(make_classical(policy.classical_algorithm),
                                                       std::move(post_quantum));
     }
     return chosen;

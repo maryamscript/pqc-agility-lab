@@ -85,7 +85,7 @@ If PowerShell says `npm.ps1 cannot be loaded`, type `npm.cmd` instead of `npm`.
 ```bash
 docker compose build                 # once; needs the internet
 docker compose run --rm tests        # every test, including NIST test vectors
-docker compose run --rm demo         # one program, three policies
+docker compose run --rm demo         # one program, three policies, then RSA
 docker compose run --rm bench        # timings of the algorithms alone
 docker compose run --rm bench-modes  # timings of the three policy modes
 ```
@@ -143,7 +143,7 @@ Start with [docs/architecture.md](docs/architecture.md).
 
 ## Limitations
 
-- **The shim is a student prototype.** ML-KEM, ECDH and HKDF come from OpenSSL,
+- **The shim is a student prototype.** ML-KEM, ECDH, RSA and HKDF come from OpenSSL,
   but the way this project combines them has not been independently reviewed.
 - **The scanner misses things.** It knows OpenSSL, `cryptography` and
   PyCryptodome. On two unseen projects it found 9 of 15 sampled uses of those

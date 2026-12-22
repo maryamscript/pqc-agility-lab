@@ -8,6 +8,7 @@
 //     classical:
 //       enabled: true
 //       fallback: false
+//       algorithm: ECDH-P256       # optional; or RSA-3072
 //
 // This library reads that policy and hands the application a KEM provider,
 // so the application never names an algorithm itself.  Changing the policy
@@ -58,6 +59,9 @@ enum class Mode { Classical, PqcHybrid, PqcOnly };
 struct Policy {
     Mode mode = Mode::Classical;
     std::string pqc_algorithm = "ML-KEM-768";
+    // The classical algorithm: "ECDH-P256" or "RSA-3072".  Used by CLASSICAL,
+    // PQC_HYBRID and the fallback.  Neither one is quantum-safe.
+    std::string classical_algorithm = "ECDH-P256";
     bool classical_enabled = true;
     // What to do when the post-quantum algorithm is NOT AVAILABLE on this
     // machine: true = use the classical one and say so, false = refuse to
@@ -126,6 +130,30 @@ class EcdhP256Kem : public KemProvider {
 public:
     std::string name() const override { return "ECDH-P256"; }
     KemSizes sizes() const override { return {65, 32 + 65, 65, 32}; }
+    KeyPair generate_keypair() override;
+    Encapsulation encapsulate(const Bytes& public_key) override;
+    SecretBytes decapsulate(const SecretBytes& secret_key, const Bytes& ciphertext) override;
+};
+
+// RSA with a 3072-bit key used as a KEM.  NOT quantum-safe.
+//
+// OpenSSL's RSASVE (NIST SP 800-56B) encrypts a random number as large as the
+// key, with no padding.  The secret is HKDF-SHA256 over that number, bound to
+// the ciphertext and the public key.  The HKDF step is this project's own, so
+// this cannot talk to other RSA-KEM software.
+//
+// Every number is stored big-endian at a fixed width:
+//   public key  n (384 bytes).  The exponent is always 65537, so it is not stored.
+//   secret key  n (384), d (384), then p, q, d mod p-1, d mod q-1 and
+//               1/q mod p (192 each)
+//
+// A modulus that is even or not exactly 3072 bits, or a ciphertext c outside
+// 1 < c < n-1, throws CryptoError.  So does a damaged secret key, unless the
+// spare numbers in it were enough to find the correct secret anyway.
+class Rsa3072Kem : public KemProvider {
+public:
+    std::string name() const override { return "RSA-3072"; }
+    KemSizes sizes() const override { return {384, 2 * 384 + 5 * 192, 384, 32}; }
     KeyPair generate_keypair() override;
     Encapsulation encapsulate(const Bytes& public_key) override;
     SecretBytes decapsulate(const SecretBytes& secret_key, const Bytes& ciphertext) override;
