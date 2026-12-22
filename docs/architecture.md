@@ -32,7 +32,7 @@ tested or replaced alone.
 | C/C++ scanner | `backend/app/scanner/cpp_ast.py` | Reads the syntax tree built by tree-sitter. Knows OpenSSL calls and follows sizes, curves and key contexts through variables and constants. |
 | Hardcoded keys | `backend/app/scanner/pem.py` | Recognises private keys pasted into strings. Never outputs the key. |
 | Dispatcher | `backend/app/scanner/dispatch.py` | One `scan_text(source, filename, language)` entry point for the API, CLI and benchmark. |
-| Folder scan | `backend/app/scanner/paths.py` | Scans a file or a whole folder and lists files it had to skip. |
+| Folder scan | `backend/app/scanner/paths.py` | Scans a file or a whole folder and lists the Python and C/C++ files it could not read and the folders it left out. |
 | Old C/C++ RegEx | `cpp_analyzer.py`, `patterns.py` | The first two versions, kept only so the benchmark can compare. |
 | Risk rules | `backend/app/risk/rules.yaml`, `rules.py` | Decide how sensitive and exposed a file is from its path. |
 | Risk model | `backend/app/risk/scoring.py` | Computes `Risk = (S_crypto x W_alg) + (V_data x W_exp)` and classifies it. |
@@ -77,7 +77,8 @@ runs.
 
 A CBOM component is a finding plus `asset_id`, `risk: {score, level}`,
 `oman_data_classification`, `exposure` and `recommended_pqc_replacement`. The
-CBOM also has a `summary` with counts and, for folder scans, `skipped_files`.
+CBOM also has a `summary` with counts and, for folder scans, `skipped_files`
+and `left_out_folders`.
 Real examples are in [`sample-output/`](sample-output/).
 
 ## 5. Key design decisions

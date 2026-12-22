@@ -1,8 +1,8 @@
-"""Legacy helpers. The scanner is NOT expected to find everything in here.
+"""Legacy helpers: three cases that are hard for a scanner.
 
-These cases are the scanner's documented blind spots (docs/threat-model.md,
-section 5). The simulation reports what happens to them but does not count
-them as failures.
+The original scanner missed the first and found the other two without their
+size. The current one finds all three and knows the size of the first two; the
+third is only known when the program runs. Reported, but not scored.
 """
 from Crypto.PublicKey import RSA
 from Crypto.PublicKey.RSA import generate

@@ -19,10 +19,14 @@ Libraries the scanner supports, provisional labels:
 | | New scanner, improved | 36 | 6 | 0 |
 
 - The new scanner finds far more than the original and gave no false alarm in
-  any sample.
+  any sample. Most of the gain is because the original looked only for keys
+  being *created*. Counting only those, the unseen projects have 3: the original
+  found 2 and the new one 3.
 - **On unseen projects plain RegEx still found more.** The sample is too small
   to say which is better overall. The new scanner trades some misses for
   results that need no sorting through.
+- Counting uses of *any* library, the unseen projects have 19: the new scanner
+  found 9 and plain RegEx 15.
 - Quote the *unseen* rows. The scanner was improved after its misses on the
   other four were read, so those rows flatter it.
 
@@ -61,18 +65,22 @@ they agree.
 ## Method
 
 - **Sample.** `sample.py` finds every statement that mentions a name on a broad
-  list of crypto APIs, wider than any scanner's rules and including libraries
-  none of them support. It draws up to 50 per repo at random with a fixed seed.
+  list of crypto APIs, meant to be wider than the scanners' rules and including
+  libraries none of them support. It draws up to 50 per repo at random with a fixed seed.
   Mosquitto has only 24, so all are used.
 - **Matching.** A finding is a hit if it is anywhere inside the sampled
   statement, so calls spread over several lines are treated fairly.
 - **Order of work.** The RegEx patterns, sampler and labelling rules were
-  committed before any row was labelled, and the labels before any scanner ran.
+  committed before the labels, and the labels before any scanner result. The
+  narrowed sampler described below was committed together with the first labels,
+  so for that change the git history alone cannot show the order.
 - **Held-out projects.** After the first run, the misses were read and one kind
   was fixed: loading a key whose algorithm the code does not show. Certbot and
   OpenVPN were sampled before that change and labelled without seeing any
-  scanner output. The scanner has not been changed since they were scored; any
-  later change based on them needs new unseen projects.
+  scanner output. No detection rule has been changed since they were scored; any
+  later change based on them needs new unseen projects. A later audit fixed slow
+  inputs and unknown key sizes; a rerun on all six projects gave the same 172
+  findings.
 - **One correction.** The first draw was full of IBM `Qc3_*` constants and
   `"rsa.key"` file names. Those two patterns were narrowed and the sample was
   redrawn once, before labelling and before any scanner ran.
@@ -82,7 +90,9 @@ they agree.
 - Samples are small. Quote the counts and the intervals, not just the
   percentages; per-repo and key-generation figures are especially weak.
 - Recall means "of the uses our broad list can see". A use that mentions no
-  listed name is missed by everyone and does not appear.
+  listed name is missed by everyone and does not appear. Examples in OpenVPN:
+  `PEM_read_bio_Parameters`, `SSL_CTX_set0_tmp_dh_pkey`, `PKCS12_parse` and
+  `SSL_CTX_use_cert_and_key`. The true share of misses is therefore higher.
 - Precision covers only findings that fall in the sample. Findings elsewhere,
   such as an odd false alarm the list does not match, are not judged.
 - Calls to a project's own wrapper (`algo.sign(...)`) count as not a use.

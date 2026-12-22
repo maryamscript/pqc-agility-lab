@@ -30,17 +30,37 @@ Source code -> Scanner -> Findings -> Risk score -> CBOM -> Policy -> C++ shim
 Requires Python 3.12+ and Node 18+. The shim needs Docker Desktop, or a C++17
 compiler, CMake and OpenSSL 3.5 or later.
 
-### Backend
+The website needs **two terminals open at the same time**: one for the backend
+and one for the website. Leave both running.
+
+### Backend (terminal 1)
+
+Windows (PowerShell):
+
+```powershell
+cd backend
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m uvicorn app.main:app
+```
+
+Mac or Linux:
 
 ```bash
 cd backend
-python -m venv .venv
-source .venv/bin/activate            # Windows: .venv\Scripts\activate
-pip install -r requirements-dev.txt
-uvicorn app.main:app --reload        # http://127.0.0.1:8000/docs
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m uvicorn app.main:app
 ```
 
+It is ready when it prints `Uvicorn running on http://127.0.0.1:8000`. The API
+can be tried in a browser at http://127.0.0.1:8000/docs. Creating
+`.venv` and installing (lines 2 and 3) are needed only once.
+
 ### Scan from the command line
+
+In the commands below, `python` means the one inside `backend/.venv`: use
+`.\.venv\Scripts\python.exe` on Windows and `.venv/bin/python` elsewhere.
 
 ```bash
 cd backend
@@ -50,7 +70,7 @@ python -m app.scanner.run_scan path/to/a/project     # a whole folder
 # writes generated/cbom.json and generated/config.yaml
 ```
 
-### Web UI
+### Website (terminal 2)
 
 ```bash
 cd frontend
@@ -58,13 +78,16 @@ npm install
 npm run dev                          # http://localhost:5173 (backend must be running)
 ```
 
+If PowerShell says `npm.ps1 cannot be loaded`, type `npm.cmd` instead of `npm`.
+
 ### C++ shim (Docker)
 
 ```bash
 docker compose build                 # once; needs the internet
 docker compose run --rm tests        # every test, including NIST test vectors
 docker compose run --rm demo         # one program, three policies
-docker compose run --rm bench        # timings
+docker compose run --rm bench        # timings of the algorithms alone
+docker compose run --rm bench-modes  # timings of the three policy modes
 ```
 
 After the build, these run with no network connection.
@@ -93,6 +116,13 @@ curl -X POST http://127.0.0.1:8000/scan \
   -d '{"language":"cpp","source_code":"RSA_generate_key_ex(rsa, 2048, e, nullptr);"}'
 ```
 
+The same in PowerShell:
+
+```powershell
+$body = @{language="cpp"; source_code="RSA_generate_key_ex(rsa, 2048, e, nullptr);"} | ConvertTo-Json
+Invoke-RestMethod http://127.0.0.1:8000/scan -Method Post -ContentType application/json -Body $body
+```
+
 ## Repository layout
 
 ```
@@ -112,9 +142,13 @@ Start with [docs/architecture.md](docs/architecture.md).
 - **The shim is a student prototype.** ML-KEM, ECDH and HKDF come from OpenSSL,
   but the way this project combines them has not been independently reviewed.
 - **The scanner misses things.** It knows OpenSSL, `cryptography` and
-  PyCryptodome. On two unseen projects it found 9 of 15 sampled uses with no
-  false alarms, while a plain text search found 13 with 3 false alarms. A clean
-  scan does not prove code is quantum-safe.
+  PyCryptodome. On two unseen projects it found 9 of 15 sampled uses of those
+  libraries (60%, but with so few the true figure could be 36% to 80%) with no
+  false alarms, while a plain text search found 13 with 3 false alarms. Counting
+  every library, it found 9 of 19 and the text search 15. A clean scan does not
+  prove code is quantum-safe.
+- **It often cannot tell the key size.** On the six real projects the size or
+  curve was known for 44 of 172 findings; the rest get a cautious default score.
 - **Those accuracy figures are provisional** until a person has checked the
   labels.
 - **The risk weights and data labels are this project's own**, not an Omani

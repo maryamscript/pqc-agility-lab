@@ -30,9 +30,10 @@ these in the final report; recommendations are still evolving.
 ## 3. Hybrid mode
 
 In `PQC_HYBRID` mode a key exchange runs **both** a classical KEM and ML-KEM
-and combines the two shared secrets. The result stays secure as long as
-**either** algorithm is unbroken. This protects against a flaw in the newer
-PQC algorithm and against quantum attacks on the classical one.
+and combines the two shared secrets. The aim is that the result stays secure as
+long as **either** algorithm is unbroken: against a flaw in the newer PQC
+algorithm, and against quantum attacks on the classical one. This project's way
+of combining them has not been proven or reviewed (section 7).
 
 `shim/src/pqc_shim.cpp` implements this with OpenSSL 3.5:
 
@@ -96,7 +97,7 @@ the CLI's output):
 
 ```yaml
 version: 1
-crypto_mode: PQC_HYBRID        # or CLASSICAL when nothing vulnerable is found
+crypto_mode: PQC_HYBRID        # or CLASSICAL when nothing was found (see below)
 pqc:
   algorithm: ML-KEM-768
 classical:
@@ -110,6 +111,15 @@ policy:
 The shim reads `crypto_mode`, `pqc.algorithm`, `classical.enabled` and
 `classical.fallback`. The per-primitive `policy:` section is documentation for
 humans and tools; the shim ignores it.
+
+`CLASSICAL` means only that the scan found nothing and could read every Python
+and C/C++ file it opened. Left-out folders and other file types were not looked
+at, so check that list before relying on it.
+
+The shim reads this simple layout only, not all of YAML. It refuses a setting it
+does not know, one given twice, a line it cannot read or that is not lined up,
+and `pqc: {...}` written on one line. That way a typing mistake is likely to
+stop the program instead of quietly weakening the encryption.
 
 ## 7. Limitations (read before relying on the results)
 
@@ -127,3 +137,6 @@ humans and tools; the shim ignores it.
    against real incidents.
 5. **ML-DSA is named but not exercised.** Signature migration appears in the
    policy; the shim only does key encapsulation.
+6. **The classical side is ECDH P-256 only.** The scanner finds RSA, but the
+   shim has no RSA provider. It also does not handle the other side lacking
+   ML-KEM: both sides must use the same policy.

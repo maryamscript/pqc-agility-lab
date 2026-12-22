@@ -38,9 +38,9 @@ deployer).
 | # | Threat | Category | Mitigation in this repo | Residual risk |
 |---|---|---|---|---|
 | T1 | Submitted code is executed on the server | Elevation of privilege | Python is parsed with `ast.parse` and walked, never run or imported; C/C++ is parsed by tree-sitter, never compiled or run. | None known. |
-| T2 | Oversized input exhausts memory or CPU | Denial of service | `source_code` is capped at 100,000 characters and `filename` at 255 on every endpoint. A Python input near the cap scans in about 60 ms (see `benchmarking.md`). | No rate limiting; a flood of requests is not blocked. |
+| T2 | Oversized input exhausts memory or CPU | Denial of service | `source_code` is capped at 100,000 characters and `filename` at 255 on every endpoint, and the migration rate has a minimum, so a plan cannot run to millions of years. | No rate limiting; a flood of requests is not blocked. |
 | T3 | Deeply nested Python makes the scanner hit Python's recursion limit | Denial of service | Every Python endpoint catches `RecursionError` around `ast.parse` and the AST walk and returns HTTP 400 (tests in `test_api.py` and `test_routes_cbom_simulation.py`). Deeply nested parentheses are rejected by Python's parser as a syntax error. | None known; the server stays up when the limit is hit. |
-| T4 | Crafted C/C++ text makes the scanner very slow | Denial of service | The scanner walks the syntax tree without recursion, remembers each answer, and limits how far values are followed. Tests cover long runs of spaces, deep nesting and thousands of calls. | Inputs near the 100,000-character cap still use some CPU. |
+| T4 | Crafted source text makes a scanner very slow | Denial of service | Both scanners remember each answer and limit how far values are followed; the C/C++ one walks the tree without recursion. An audit in December 2026 found four inputs that took about 4 to 38 seconds; they are fixed and kept as tests (`test_audit_fixes.py`). | Other slow patterns may exist. Inputs near the 100,000-character cap still use some CPU. |
 | T5 | Malicious web page calls the local API | Spoofing / CSRF | The API has no authentication; it is meant for localhost. The UI is served through the Vite proxy, so the browser makes same-origin requests. | Any local process, and any page that can reach the API's address, can call it. Add CORS restrictions and authentication before exposing it. |
 | T6 | Data leaks through the API | Information disclosure | Endpoints are stateless: nothing is written to disk by `/scan`, `/cbom`, `/simulation` or `/benchmark`. | Request bodies may appear in server or proxy logs if the deployer enables them. |
 | T7 | Attacker alters `config.yaml` to force classical-only | Tampering | The generated policy sets `fallback: false`; hybrid mode in the shim refuses to start if `classical.enabled` is false. | The shim does not verify file integrity: protect the file with OS permissions or signing. |
@@ -63,7 +63,16 @@ These are real gaps. The first three are checked by the benchmark's
 - **A project's own wrappers**, such as `algorithm.sign(...)`.
 - **Other libraries** (mbedTLS, wolfSSL, WinCrypt, libgcrypt, PyNaCl and more)
   and other languages.
-- **Files that are not UTF-8** are skipped, and listed as skipped.
+- **Some less common ways to make or load a key:** `from ... import *`,
+  `functools.partial`, PKCS#12 files, `PEM_read_bio_Parameters`,
+  `DH_new_by_nid` and OpenSSL's `OSSL_DECODER` functions.
+- **Encrypted private keys pasted into the code** as an `ENCRYPTED PRIVATE KEY`
+  block: the text does not show the algorithm.
+- **Files that are not UTF-8**, or not named `.py`, `.c`, `.h`, `.cpp` or a
+  similar common ending. Unreadable files are listed as skipped, and the policy
+  then stays hybrid, because an unread file is not proof of clean code.
+- **Folders that usually hold other people's code or build output**, such as
+  `vendor`, `third_party`, `build` and `dist`. The command line lists them.
 - **Certificates and TLS settings**, except private keys given to OpenSSL.
 
 Measured on real projects, including what it missed:

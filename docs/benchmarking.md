@@ -6,15 +6,17 @@ There are three separate measurements:
    Use these numbers for claims about the scanner.
 2. **The built-in benchmark** below: small snippets and speed. A regression
    check.
-3. **The cryptography benchmark**, `docker compose run --rm bench`, which times
-   the C++ shim and writes `shim/bench/results/benchmark.json`.
+3. **The cryptography benchmarks** in Docker. `docker compose run --rm bench`
+   times OpenSSL's algorithms directly, with the keys already loaded.
+   `docker compose run --rm bench-modes` times the three policy modes through
+   the C++ shim, which is what an application would see.
 
 The built-in benchmark lives in `backend/app/benchmark/runner.py`.
 
 ```bash
 cd backend
 python -m app.benchmark.runner --output ../generated/benchmark.json   # everything
-python -m app.benchmark.runner --no-crypto                            # skip RSA/ECC/ML-KEM timing
+python -m app.benchmark.runner --no-crypto                            # skip RSA/ECC timing
 curl "http://127.0.0.1:8000/benchmark?repeats=3"                      # via the API
 ```
 
@@ -28,7 +30,7 @@ The report is JSON. A real run is saved at
 | **Accuracy** | Does each scanner find the real keys and nothing else? | 21 labelled snippets (see `CORPUS`). Each expected key is a `(primitive, key_size, curve)` triple. Extras are false positives; misses are false negatives. The two old RegEx versions are scored for comparison. |
 | **Known limitations** | Which cases does the scanner get wrong? | 3 cases in `KNOWN_LIMITS`, reported separately and not counted as errors. A test fails if one starts passing, so the list cannot go stale. |
 | **Throughput** | How does scan time grow with input size? | Generates files with N key-generation calls mixed with filler code; reports the median of several runs for each scanner. |
-| **Crypto primitives** | How long do the algorithms take? | RSA-2048/3072, ECDH P-256 and X25519 key generation via `cryptography`; ML-KEM-768 via `liboqs-python` **only if installed**. Missing libraries are reported as `skipped`, never estimated. |
+| **Crypto primitives** | How long do the algorithms take? | RSA-2048/3072, ECDH P-256 and X25519 key generation via `cryptography`. ML-KEM-768 is not timed here (it is reported as `skipped`, never estimated); the Docker benchmarks time it. |
 
 ## 2. Results from the reference run
 
@@ -86,7 +88,9 @@ RSA key generation searches for random primes, so three runs are too few for a
 precise figure. ML-KEM is measured by the cryptography benchmark in Docker, not
 here. Never copy ML-KEM numbers from papers into these tables.
 
-## 3. Results of the cryptography benchmark
+## 3. Results of the cryptography benchmarks
+
+### The algorithms alone, inside OpenSSL
 
 Seven runs in Docker on an i7-13620H laptop; full table in
 [`shim/bench/results/summary.md`](../shim/bench/results/summary.md), raw runs
@@ -98,13 +102,30 @@ beside it. Middle run, fastest and slowest in brackets:
 | ECDH-P256 | 0.126 ms (0.104 to 0.135) | 130 bytes | 6.6 KB |
 | RSA-3072 | 1.44 ms (1.27 to 1.64) | 782 bytes | 28.6 KB |
 
-- ML-KEM took about half the time of ECDH-P256 here, in every run. Its cost is
-  size: about 17 times more data.
+- ML-KEM took about half the time of ECDH-P256 here, in every run. This leaves
+  out making the receiver's key and loading keys; with key generation added
+  (0.096 against 0.140 ms) it is about two thirds. Its cost is size: about 17
+  times more data.
 - Single runs differed by up to 50%, so always quote the middle of several.
 - These are one laptop, one library and one ECDH construction (each exchange
   makes a new key). X25519 was not measured and may be faster than P-256.
 - CPU cycles could not be measured inside Docker on Windows. The table in
   `summary.md` gives timestamp ticks, which are elapsed time, not cycles.
+
+### The policy modes, through the shim
+
+Seven runs, from [`shim/bench/results/modes.md`](../shim/bench/results/modes.md):
+
+| Policy mode | Agree on a secret | Sent in total |
+|---|---|---|
+| `CLASSICAL` (ECDH-P256) | 0.128 ms (0.121 to 0.137) | 130 bytes |
+| `PQC_ONLY` (ML-KEM-768) | 0.125 ms (0.121 to 0.139) | 2,272 bytes |
+| `PQC_HYBRID` (both) | 0.267 ms (0.252 to 0.315) | 2,418 bytes |
+
+**Quote this table for the project's own speed.** The shim loads the key on
+every call, which costs ML-KEM more, so here it is about as fast as ECDH, not
+twice as fast. Hybrid does both and takes about twice as long: roughly 0.14 ms
+extra for each exchange.
 
 ## 4. Interpreting for the report
 

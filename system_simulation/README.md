@@ -76,7 +76,7 @@ Put a marker comment on the line **above** the statement:
 ```
 ```cpp
 // @plant-ext ECC X25519     // the original C++ scanner missed this one
-// @blind direct-import      // hard case: reported, not scored
+// @blind direct-import      // hard case for a scanner: reported, not scored
 ```
 
 Add the call on the next line, and the simulation picks it up automatically.
