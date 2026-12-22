@@ -28,8 +28,8 @@ export default function PlanTab() {
           {found !== null ? (
             <>
               <p>
-                <strong>Using your latest scan:</strong> {found.length} quantum-vulnerable key{found.length === 1 ? "" : "s"} in{" "}
-                {scan!.filename}.
+                <strong>Using your latest scan:</strong> {found.length} quantum-vulnerable finding{found.length === 1 ? "" : "s"} in{" "}
+                {scan!.filename}. A key that is created in one place and used in another counts as two.
               </p>
               <label className="check-row">
                 <input type="checkbox" checked={!useScan} onChange={(e) => setUseScan(!e.target.checked)} />

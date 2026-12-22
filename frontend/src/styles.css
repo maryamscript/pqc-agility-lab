@@ -11,7 +11,7 @@
   --danger-wash: #fbebe8;
   --warn: #94620a;
   --warn-wash: #faf0d8;
-  --safe: #1d7f5f;
+  --safe: #1a7658;
   --safe-wash: #e2f2ec;
 
   --radius: 6px;
@@ -93,6 +93,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
 textarea, select, .number-field input { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 textarea { width: 100%; min-height: 330px; resize: vertical; padding: 14px 16px; font: 400 13.5px/1.7 var(--mono); tab-size: 4; }
 .select { display: inline-flex; align-items: center; gap: 8px; font-size: 0.92rem; color: var(--muted); }
+.select, .select select { max-width: 100%; }
 .select select { padding: 7px 10px; color: var(--ink); }
 .number-field { display: inline-flex; align-items: center; gap: 12px; font-size: 0.95rem; }
 .number-field input { width: 90px; padding: 7px 10px; font-variant-numeric: tabular-nums; }

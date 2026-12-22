@@ -2,6 +2,7 @@
 // page can use it) and the latest benchmark (so it is not re-run on every visit).
 
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { SCANNER_EXAMPLES } from "./demoProject";
 import type { BenchmarkResponse, Language, ScanResponse } from "./types";
 
 export interface ScanRecord {
@@ -16,7 +17,15 @@ export interface BenchmarkRecord {
   ms: number;
 }
 
+/** What is in the Scan tab's editor, kept while the user visits other tabs. */
+export interface Draft {
+  source: string;
+  language: Language;
+}
+
 interface Shared {
+  draft: Draft;
+  setDraft: (draft: Draft) => void;
   scan: ScanRecord | null;
   setScan: (record: ScanRecord | null) => void;
   benchmark: BenchmarkRecord | null;
@@ -28,7 +37,12 @@ const SharedContext = createContext<Shared | null>(null);
 export function SharedProvider({ children }: { children: ReactNode }) {
   const [scan, setScan] = useState<ScanRecord | null>(null);
   const [benchmark, setBenchmark] = useState<BenchmarkRecord | null>(null);
-  const value = useMemo(() => ({ scan, setScan, benchmark, setBenchmark }), [scan, benchmark]);
+  const [draft, setDraft] = useState<Draft>({
+    source: SCANNER_EXAMPLES[0].text, language: SCANNER_EXAMPLES[0].language,
+  });
+  const value = useMemo(
+    () => ({ scan, setScan, benchmark, setBenchmark, draft, setDraft }), [scan, benchmark, draft],
+  );
   return <SharedContext.Provider value={value}>{children}</SharedContext.Provider>;
 }
 

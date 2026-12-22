@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { scan } from "../../api";
 import { SCANNER_EXAMPLES } from "../../demoProject";
-import { download, keyLabel, usageText } from "../../lib";
+import { download, guessLanguage, keyLabel, usageText } from "../../lib";
 import { hrefFor } from "../../routes";
 import { useShared } from "../../state";
 import type { Language } from "../../types";
@@ -13,9 +13,9 @@ import { Slider } from "../../components/Slider";
 type View = "findings" | "cbom";
 
 export default function ScanTab() {
-  const { scan: record, setScan } = useShared();
-  const [language, setLanguage] = useState<Language>(record?.language ?? SCANNER_EXAMPLES[0].language);
-  const [source, setSource] = useState(SCANNER_EXAMPLES[0].text);
+  const { scan: record, setScan, draft, setDraft } = useShared();
+  const { source, language } = draft;
+  const setLanguage = (next: Language) => setDraft({ source, language: next });
   // undefined = let the backend's risk rules decide
   const [dataValue, setDataValue] = useState<number | undefined>();
   const [exposure, setExposure] = useState<number | undefined>();
@@ -25,8 +25,7 @@ export default function ScanTab() {
 
   function loadExample(index: number) {
     const example = SCANNER_EXAMPLES[index];
-    setLanguage(example.language);
-    setSource(example.text);
+    setDraft({ source: example.text, language: example.language });
     setError(null);
   }
 
@@ -48,6 +47,8 @@ export default function ScanTab() {
 
   const response = record?.response;
   const components = response?.cbom.components ?? [];
+  const guess = guessLanguage(source);
+  const wrongLanguage = guess !== null && guess !== language;
   const cbomJson = response ? JSON.stringify(response.cbom, null, 2) : "";
 
   return (
@@ -68,7 +69,7 @@ export default function ScanTab() {
         </div>
 
         <label htmlFor="source" className="hidden">Source code</label>
-        <textarea id="source" spellCheck={false} value={source} onChange={(e) => setSource(e.target.value)} />
+        <textarea id="source" spellCheck={false} value={source} onChange={(e) => setDraft({ source: e.target.value, language })} />
 
         <div className="settings">
           <Slider label="Data sensitivity" value={dataValue ?? 50} min={0} max={100} step={10}
@@ -79,6 +80,14 @@ export default function ScanTab() {
             <button className="link" onClick={() => { setDataValue(undefined); setExposure(undefined); }}>Back to automatic</button>
           )}
         </div>
+
+        {wrongLanguage && (
+          <p className="error" role="alert">
+            This looks like {guess === "python" ? "Python" : "C or C++"}, but {language === "python" ? "Python" : "C / C++"} is
+            selected, so keys could be missed.{" "}
+            <button className="link" onClick={() => setLanguage(guess)}>Switch language</button>
+          </p>
+        )}
 
         <button className="primary" onClick={run} disabled={busy || !source.trim()}>
           {busy ? "Scanning" : "Scan code"}

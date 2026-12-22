@@ -1,6 +1,6 @@
 // Pure logic (no React, no network) so it can be unit-tested.
 
-import type { Assessment, Component, FileScan, Level, ProjectScan } from "./types";
+import type { Assessment, Component, FileScan, Language, Level, ProjectScan } from "./types";
 
 export const LEVELS: Level[] = ["CRITICAL", "HIGH", "MEDIUM", "LOW"];
 
@@ -10,6 +10,25 @@ export function levelText(level: Level): string {
 
 export function languageOf(path: string): "python" | "cpp" {
   return /\.(c|cc|cpp|cxx|h|hh|hpp|hxx)$/i.test(path) ? "cpp" : "python";
+}
+
+const PYTHON_SIGNS = [
+  /^[ \t]*(from\s+[\w.]+\s+import|import\s+[\w.]+)\b/m,
+  /^[ \t]*(async\s+)?def\s+\w+\s*\(/m,
+  /^[ \t]*(class|if|elif|for|while|with|try|except)\b[^;{}\n]*:[ \t]*(#.*)?$/m,
+  /^[ \t]*[\w.]+[ \t]*=[ \t]*\w+(\.\w+)+\(.*\)[ \t]*(#.*)?$/m,      // key = RSA.generate(2048)
+];
+const CPP_SIGNS = [
+  /^[ \t]*#[ \t]*(include[ \t]*[<"]|(ifdef|ifndef|define)[ \t]+\w+)/m,
+  /^[ \t]*[A-Z][A-Z0-9]*_\w+\(.*\)[ \t]*;/m,                          // RSA_generate_key_ex(...);
+  /^[ \t]*(\w+[ \t]+)*\w+[ \t*&]*[ \t*&]\w+[ \t]*(=[^=].*;|\([^;\n]*\)[ \t]*\{)[ \t]*(\/\/.*)?$/m,  // int x = 1;  void f() {
+];
+
+/** The language pasted code is surely in, or null when it is not obvious. */
+export function guessLanguage(source: string): Language | null {
+  const python = PYTHON_SIGNS.some((sign) => sign.test(source));
+  const cpp = CPP_SIGNS.some((sign) => sign.test(source));
+  return python === cpp ? null : python ? "python" : "cpp";
 }
 
 /** Short description of a key: "RSA 2048-bit", "ECC SECP256R1", "RSA, size unknown". */

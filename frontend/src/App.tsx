@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { health, START_BACKEND_HINT } from "./api";
+import { BACKEND_LOST, health, START_BACKEND_HINT } from "./api";
 import { NAV, hrefFor, parseHash, titleFor, type Route } from "./routes";
 import { SharedProvider } from "./state";
 import HomeView from "./views/HomeView";
@@ -19,11 +19,14 @@ export default function App() {
   useEffect(() => {
     const onHash = () => setRoute(parseHash(window.location.hash));
     window.addEventListener("hashchange", onHash);
+    const onLost = () => setOnline(false);
     window.addEventListener("focus", check);
+    window.addEventListener(BACKEND_LOST, onLost);
     check();
     return () => {
       window.removeEventListener("hashchange", onHash);
       window.removeEventListener("focus", check);
+      window.removeEventListener(BACKEND_LOST, onLost);
     };
   }, [check]);
 

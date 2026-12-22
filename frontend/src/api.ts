@@ -13,8 +13,16 @@ export class ApiError extends Error {
   }
 }
 
+export const BACKEND_LOST = "backend-lost";
+
 export const START_BACKEND_HINT =
-  "Can't reach the backend. Open a terminal in the backend folder and run: uvicorn app.main:app --reload";
+  "Can't reach the backend. Open a terminal in the backend folder and run: .\\.venv\\Scripts\\python.exe -m uvicorn app.main:app (on Mac or Linux: .venv/bin/python -m uvicorn app.main:app)";
+
+/** Also tells the page header, so its status light changes at once. */
+function unreachable(status?: number): ApiError {
+  window.dispatchEvent(new Event(BACKEND_LOST));
+  return new ApiError(START_BACKEND_HINT, status);
+}
 
 async function request<T>(method: string, path: string, body?: unknown): Promise<{ data: T; ms: number }> {
   const started = performance.now();
@@ -26,7 +34,7 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
-    throw new ApiError(START_BACKEND_HINT);
+    throw unreachable();
   }
 
   const text = await response.text();
@@ -40,7 +48,7 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   if (!response.ok) {
     // The dev proxy answers with an empty error when nothing is listening on port 8000.
     if (response.status >= 500 && text.trim() === "") {
-      throw new ApiError(START_BACKEND_HINT, response.status);
+      throw unreachable(response.status);
     }
     if (response.status >= 500 && payload === null) {
       throw new ApiError("The backend hit an internal error. Check the backend terminal for details.", response.status);

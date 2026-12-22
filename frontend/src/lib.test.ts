@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
-  aggregate, buildSchedule, keyLabel, languageOf, migratedCount, migratedKeys, mosca,
+  aggregate, buildSchedule, guessLanguage, keyLabel, languageOf, migratedCount, migratedKeys, mosca,
   plural, rankComponents, verdict, vulnerableOf, yearsNeeded, usageText
 } from "./lib";
+import { SCANNER_EXAMPLES } from "./demoProject";
 import type { Component, FileScan, Level } from "./types";
 
 function comp(file: string, line: number, score: number, level: Level = "CRITICAL"): Component {
@@ -168,5 +169,36 @@ describe("finding labels", () => {
 
   it("writes the usage in plain words", () => {
     expect(usageText({ usage: "key_loading" })).toBe("key loading");
+  });
+});
+
+describe("guessing the language of pasted code", () => {
+  it("recognises every built-in example", () => {
+    for (const example of SCANNER_EXAMPLES) expect(guessLanguage(example.text)).toBe(example.language);
+  });
+  it("recognises short snippets", () => {
+    expect(guessLanguage("RSA_generate_key_ex(rsa, 2048, e, 0);\n")).toBe("cpp");
+    expect(guessLanguage("import rsa\n")).toBe("python");
+    expect(guessLanguage("import os;\n")).toBe("python");
+    expect(guessLanguage("def f(x):\n    return x\n")).toBe("python");
+  });
+  it("does not mistake ordinary Python for C++", () => {
+    const key = "key = RSA.generate(2048)\n";
+    for (const text of [
+      key + 'config = {\n    "bits": 2048,\n}\n', "# include the public key in the reply\n" + key,
+      key + "# pragma: no cover\n", 'import os, sys\nx = {\n  "a": 1,\n}\n', "k = RSA.generate(2048);\n",
+      'def f(\n    a,\n    b,\n):\n    return {\n        "a": a,\n    }\n', "import rsa  # {\nx = {\n}\n",
+    ]) expect(guessLanguage(text)).not.toBe("cpp");
+  });
+  it("answers quickly on a long file", () => {
+    const start = performance.now();
+    for (const line of ["return foo(x)\n", "a b c d e f g h\n", "x " .repeat(50) + "\n", "a", " ", "if x "])
+      guessLanguage(line.repeat(100_000 / line.length));
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
+  it("stays quiet when it is not sure", () => {
+    expect(guessLanguage("")).toBeNull();
+    expect(guessLanguage("x = 1\n")).toBeNull();
+
   });
 });

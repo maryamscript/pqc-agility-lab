@@ -15,8 +15,7 @@ The backend and the website must both be running, in two terminals.
 ```bash
 # terminal 1: the backend (from the repository root)
 cd backend
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-uvicorn app.main:app --reload
+.venv/bin/python -m uvicorn app.main:app    # Windows: .\.venv\Scripts\python.exe -m uvicorn app.main:app
 
 # terminal 2: the website
 cd frontend
