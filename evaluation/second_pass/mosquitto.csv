@@ -1,0 +1,25 @@
+id,label,library,confidence,reason
+mosquitto-01,key_exchange,openssl,low,"Turns on automatic DH parameters for DHE ciphers in the TLS context; this is a client context, where OpenSSL normally takes the parameters from the server."
+mosquitto-02,not_use,none,high,"Loads only the client certificate chain into the TLS context, not a private key."
+mosquitto-03,key_loading,openssl,high,ENGINE_load_private_key gets the client private key from an OpenSSL engine as an EVP_PKEY.
+mosquitto-04,key_loading,openssl,high,SSL_CTX_use_PrivateKey gives the engine-loaded private key to the client TLS context.
+mosquitto-05,key_loading,openssl,high,SSL_CTX_use_PrivateKey_file reads the client PEM private key file into the TLS context.
+mosquitto-06,key_exchange,openssl,medium,Turns on automatic DH parameters for ephemeral DH key exchange in the server listener TLS context.
+mosquitto-07,not_use,none,high,"Loads only the server certificate chain into the listener TLS context, not a private key."
+mosquitto-08,key_loading,openssl,high,SSL_CTX_use_PrivateKey_file reads the server PEM private key file into the listener TLS context.
+mosquitto-09,key_loading,openssl,high,ENGINE_load_private_key gets the server private key from an OpenSSL engine as an EVP_PKEY.
+mosquitto-10,key_loading,openssl,high,SSL_CTX_use_PrivateKey gives the engine-loaded private key to the listener TLS context.
+mosquitto-11,key_loading,other,high,Python ssl load_cert_chain reads the client certificate and its private key file client.key into the TLS context.
+mosquitto-12,key_loading,other,high,Python ssl load_cert_chain reads the client certificate and its private key file client-expired.key into the TLS context.
+mosquitto-13,key_loading,other,high,Python ssl load_cert_chain reads the client certificate and its private key file client-expired.key into the TLS context.
+mosquitto-14,key_loading,other,high,Python ssl load_cert_chain reads the client certificate and its private key file client-revoked.key into the TLS context.
+mosquitto-15,key_loading,other,high,Python ssl load_cert_chain reads the client certificate and its private key file client.key into the TLS context.
+mosquitto-16,key_loading,other,high,Python ssl load_cert_chain reads the client certificate and its private key file client.key into the TLS context.
+mosquitto-17,key_loading,other,high,Python ssl load_cert_chain reads the client certificate and its private key file client.key into the TLS context.
+mosquitto-18,not_use,none,high,Writes a bridge_ciphers text line into a broker config file; the cipher name is only a string.
+mosquitto-19,not_use,none,high,Writes a ciphers text line into a broker config file; the cipher name is only a string.
+mosquitto-20,not_use,none,high,"Loads only the client certificate chain into the custom TLS context, not a private key."
+mosquitto-21,key_loading,openssl,high,SSL_CTX_use_PrivateKey_file reads client.key into the custom TLS context of the C test.
+mosquitto-22,not_use,none,high,"Loads only the client certificate chain into the custom TLS context, not a private key."
+mosquitto-23,key_loading,openssl,high,SSL_CTX_use_PrivateKey_file reads client.key into the custom TLS context of the C++ test.
+mosquitto-24,key_loading,other,high,Python ssl load_cert_chain reads the caller-supplied certificate and private key into the test server TLS context.

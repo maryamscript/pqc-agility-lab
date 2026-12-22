@@ -154,7 +154,7 @@ Start with [docs/architecture.md](docs/architecture.md).
 - **It often cannot tell the key size.** On the six real projects the size or
   curve was known for 44 of 172 findings; the rest get a cautious default score.
 - **Those accuracy figures are provisional** until a person has checked the
-  labels.
+  labels. Two separate AI passes gave the same label for 267 of 274 samples.
 - **The risk weights and data labels are this project's own**, not an Omani
   regulation or an industry standard. Edit `backend/app/risk/rules.yaml`.
 - **Key size ranks migration order, not quantum resistance.** RSA-4096 falls to

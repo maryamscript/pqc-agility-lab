@@ -1,0 +1,51 @@
+id,label,library,confidence,reason
+libssh2-01,not_use,none,high,Macro defining the PEM header marker text; no key material.
+libssh2-02,signing,other,high,libgcrypt gcry_pk_sign signs the hash with the RSA key.
+libssh2-03,signing,other,high,libgcrypt gcry_pk_verify checks a DSA signature.
+libssh2-04,not_use,none,high,Frees the temporary mbedTLS key container after the RSA key was copied out.
+libssh2-05,signing,other,high,mbedtls_rsa_pkcs1_verify checks an RSA PKCS#1 signature.
+libssh2-06,not_use,none,high,Reads the type of an existing key to choose a branch.
+libssh2-07,key_loading,other,medium,"Decodes the server's public key bytes into an EC point object, just before the ECDH computation."
+libssh2-08,not_use,none,high,Declares a local variable.
+libssh2-09,not_use,none,low,"Creates an RSA-type context that the following EVP_PKEY_fromdata call uses; the statement itself loads, generates and signs nothing."
+libssh2-10,not_use,none,high,Declares a context pointer set to NULL.
+libssh2-11,not_use,none,high,Declares a DSA_SIG pointer.
+libssh2-12,key_loading,openssl,high,"Runs EVP_PKEY_fromdata_init and then EVP_PKEY_fromdata, building an EC public key from curve name and point bytes."
+libssh2-13,not_use,none,medium,Allocates an empty EC point; the key bytes are decoded into it by the next statement.
+libssh2-14,key_loading,openssl,medium,Decodes the encoded public key bytes into an EC point that is then set as the EC_KEY's public key.
+libssh2-15,not_use,none,high,Frees the EC key on the failure path.
+libssh2-16,signing,openssl,high,ECDSA_do_verify checks an ECDSA signature over a SHA-512 hash (P-521 branch).
+libssh2-17,not_use,none,medium,Allocates an empty EVP_PKEY container that the next line fills with the existing RSA key.
+libssh2-18,not_use,none,high,Frees the temporary EVP_PKEY wrapper.
+libssh2-19,not_use,none,high,Reads the q parameter from an existing DSA key.
+libssh2-20,not_use,none,high,Reads the public value from an existing DSA key.
+libssh2-21,not_use,none,medium,Allocates an empty EVP_PKEY container that the next line fills with the existing DSA key.
+libssh2-22,not_use,none,high,Cleanup label that frees the X25519 key generation context.
+libssh2-23,not_use,none,high,Frees the generated X25519 key object.
+libssh2-24,not_use,none,high,Exports the raw public key bytes of an existing Ed25519 key.
+libssh2-25,key_loading,openssl,high,"PEM_read_bio_PrivateKey parses a private key (Ed25519 expected, any type accepted) from a file or memory."
+libssh2-26,not_use,none,medium,"Decapsulates an ML-KEM ciphertext; a shared secret, but not RSA, EC, DH or DSA work."
+libssh2-27,signing,openssl,high,"The condition calls EVP_PKEY_sign_init on the RSA key and sets padding and digest, starting the signature."
+libssh2-28,signing,openssl,high,EVP_PKEY_sign produces the RSA signature over the hash.
+libssh2-29,signing,openssl,high,RSA_sign signs the SHA-512 hash with the RSA key.
+libssh2-30,not_use,none,high,Declares a DSA_SIG pointer set to NULL.
+libssh2-31,not_use,none,high,Reads the maximum signature size from an existing DSA key to size a buffer.
+libssh2-32,signing,openssl,high,ECDSA_do_sign signs the hash with the EC private key.
+libssh2-33,not_use,none,high,Asks for the encoded length of an existing public point as part of exporting it.
+libssh2-34,not_use,none,high,Cleanup label that frees the EC key reference.
+libssh2-35,not_use,none,medium,Puts a reference to an already built EC key into an EVP_PKEY container; no bytes are parsed.
+libssh2-36,key_loading,openssl,high,PEM_read_bio_ECPrivateKey parses an EC private key from a file or memory.
+libssh2-37,not_use,none,high,Exports the encoded public key bytes of the key generated earlier.
+libssh2-38,key_generation,openssl,high,EC_KEY_generate_key creates the ephemeral EC key pair for ECDH.
+libssh2-39,key_exchange,openssl,medium,"EVP_PKEY_derive on the X25519 context with a NULL buffer, asking for the shared secret's length before the real derive."
+libssh2-40,not_use,none,high,Frees the X25519 private key object.
+libssh2-41,not_use,none,high,Case branch that calls the project's own ossl_dsa_evp_to_pubkey to export a public key.
+libssh2-42,key_exchange,openssl,medium,Computes the Diffie-Hellman shared secret f^x mod p with BN_mod_exp.
+libssh2-43,key_exchange,other,high,IBM i Qc3CalculateDHSecretKey computes the Diffie-Hellman shared secret.
+libssh2-44,not_use,none,high,Macro defining the OpenSSH PEM header marker text; no key material.
+libssh2-45,key_loading,other,high,BCryptImportKeyPair turns a decoded RSA private key blob into a Windows CNG key handle.
+libssh2-46,signing,other,medium,"BCryptSignHash on the RSA key with a NULL output buffer, the size-query step of the signature."
+libssh2-47,not_use,none,high,"BCryptDecrypt inside ssh2_cipher_crypt decrypts a packet block with a symmetric cipher key, not RSA."
+libssh2-48,key_generation,other,high,BCryptFinalizeKeyPair completes generation of the Diffie-Hellman key pair.
+libssh2-49,key_exchange,other,high,BCryptDeriveKey with the raw-secret KDF writes out the Diffie-Hellman shared secret.
+libssh2-50,not_use,none,high,Calls the project's own ssh2_pem_parse with header strings and a dummy encrypted block; no real key material in the statement.

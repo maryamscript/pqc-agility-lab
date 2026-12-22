@@ -2,6 +2,7 @@ import csv
 
 import pytest
 
+import agreement
 import regex_baseline
 import score
 from common import HERE, load_repos, source_files, statement_spans
@@ -120,3 +121,14 @@ def test_committed_label_files_are_valid():
         with (HERE / "labels" / f"{repo['name']}.csv").open(encoding="utf-8", newline="") as handle:
             rows = list(csv.DictReader(handle))
         assert rows and all(score.final_label(r) in score.LABELS and r["reason"] for r in rows)
+
+
+def test_agreement_between_two_labelling_passes():
+    assert agreement.agreement(["a", "b", "a", "b"], ["a", "b", "a", "b"]) == (1, 1)
+    assert agreement.agreement(["a", "a", "b", "b"], ["a", "b", "a", "b"]) == (0.5, 0)  # no better than luck
+    first = [row(1, 1, "signing"), row(2, 2, "not_use")]
+    second = [{"id": "r2", "label": "not_use"}, {"id": "r1", "label": "unsure"}]
+    assert [b["label"] for _, b in agreement.pair_up(first, second)] == ["unsure", "not_use"]
+    for bad in (second[:1], second + second[:1], [second[0], {"id": "r1", "label": "sign"}]):
+        with pytest.raises(ValueError):
+            agreement.pair_up(first, bad)

@@ -1,0 +1,51 @@
+id,label,library,confidence,reason
+paramiko-01,not_use,none,high,Method declaration of SSHClient.load_system_host_keys; the def line itself does no crypto.
+paramiko-02,not_use,none,high,Method declaration of SSHClient.load_host_keys; the def line itself does no crypto.
+paramiko-03,not_use,none,high,Text inside the _ECDSACurveSet class docstring.
+paramiko-04,not_use,none,high,Declaration of the private_key property with an EC type name as return annotation.
+paramiko-05,not_use,none,high,Import of the PyNaCl signing module.
+paramiko-06,not_use,none,high,Text inside the Ed25519Key class docstring.
+paramiko-07,not_use,none,high,Except clause naming PyNaCl's BadSignatureError; the verify call is on the line before.
+paramiko-08,key_generation,cryptography,high,Generates an X25519 private key as an availability probe and discards it; the library call really runs.
+paramiko-09,key_exchange,cryptography,high,Calls exchange() on a cryptography X25519PrivateKey to compute the shared secret.
+paramiko-10,key_generation,cryptography,high,Generates the ephemeral X25519 key pair for the key exchange.
+paramiko-11,not_use,none,high,Exports the raw public bytes of the existing X25519 key into an SSH message.
+paramiko-12,key_loading,cryptography,high,Turns the peer's raw bytes into an X25519PublicKey object.
+paramiko-13,not_use,none,high,Text inside the module docstring.
+paramiko-14,key_generation,cryptography,medium,"Class attribute selecting curve P-256, which _generate_key_pair later passes to ec.generate_private_key."
+paramiko-15,not_use,none,medium,Gets the public half of the EC key already generated in self.P; no key is generated or loaded from data.
+paramiko-16,key_loading,cryptography,high,Turns the server's encoded point bytes into an EllipticCurvePublicKey object.
+paramiko-17,key_exchange,other,low,"Computes the client's DH public value e = g^x mod p with Python's built-in pow, not a crypto library."
+paramiko-18,key_exchange,other,low,"Computes the server's DH public value f = g^x mod p with Python's built-in pow, not a crypto library."
+paramiko-19,key_exchange,other,low,"Computes the DH shared secret K = f^x mod p with Python's built-in pow, not a crypto library."
+paramiko-20,key_exchange,other,low,"Computes the DH shared secret K = e^x mod p with Python's built-in pow, not a crypto library."
+paramiko-21,not_use,none,high,Exports and concatenates the raw public bytes of the existing ML-KEM and X25519 keys to send as C_INIT.
+paramiko-22,key_loading,cryptography,high,Turns the peer's raw bytes into an X25519PublicKey object.
+paramiko-23,key_exchange,cryptography,high,Calls exchange() on a cryptography X25519PrivateKey to compute the classical shared secret.
+paramiko-24,not_use,none,high,Re-exports the raw public bytes of the existing ML-KEM and X25519 keys to rebuild C_INIT for the hash.
+paramiko-25,not_use,none,high,Sets a packet-count rekey limit to 2**29; plain arithmetic.
+paramiko-26,not_use,none,high,Sets a byte-count rekey limit to 2**29; plain arithmetic.
+paramiko-27,not_use,none,high,Import of the Ed25519PrivateKey class.
+paramiko-28,not_use,none,high,Import of the RSAPrivateKey class.
+paramiko-29,key_loading,cryptography,high,Parses key file bytes into a private key object with cryptography's load_ssh_private_key.
+paramiko-30,not_use,none,high,isinstance type check on an already loaded key.
+paramiko-31,not_use,none,high,"Calls paramiko's own PKey.load_certificate, which only parses a public certificate blob."
+paramiko-32,not_use,none,high,Code comment about trimming the algorithm name.
+paramiko-33,not_use,none,high,Declaration of the private_key property with an RSA type name as return annotation.
+paramiko-34,not_use,none,high,Returns the existing key object after an isinstance check; no key work.
+paramiko-35,not_use,none,high,isinstance type check on the existing key.
+paramiko-36,signing,cryptography,high,Calls sign() on a cryptography RSA private key with PKCS#1 v1.5 padding.
+paramiko-37,key_loading,cryptography,high,Parses DER bytes into a private key object with cryptography's load_der_private_key.
+paramiko-38,key_loading,cryptography,high,Builds an RSA private key object from its numbers with RSAPrivateNumbers(...).private_key().
+paramiko-39,not_use,none,high,Test calls paramiko's own load_certificate on a public certificate file.
+paramiko-40,not_use,none,high,Assertion comparing an exception's key_type with the Ed448PrivateKey class name.
+paramiko-41,not_use,none,high,Test calls paramiko's own load_certificate on a public certificate file.
+paramiko-42,not_use,none,high,pytest parametrize arguments listing file names and expected key classes.
+paramiko-43,not_use,none,high,"Loop header over lists of key-type name strings, with ECDSA only named in strings and comments."
+paramiko-44,key_loading,cryptography,high,Builds an EC private key object from numbers with EllipticCurvePrivateNumbers(...).private_key().
+paramiko-45,hardcoded_key,none,high,String constant holding a complete unencrypted P-256 private key in PEM form.
+paramiko-46,hardcoded_key,none,high,String constant holding a complete unencrypted P-384 private key in PEM form.
+paramiko-47,hardcoded_key,none,high,String constant holding a complete unencrypted P-521 private key in PEM form.
+paramiko-48,not_use,none,high,Code comment about ECDSA signatures varying.
+paramiko-49,not_use,none,high,Code comment about ECDSA signatures varying.
+paramiko-50,not_use,none,high,Calls paramiko's own util.load_host_keys wrapper around HostKeys.

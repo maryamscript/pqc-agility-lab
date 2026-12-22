@@ -42,15 +42,29 @@ python run_scanners.py old_basic      # same tag, the two-rule C++ scanner /scan
 python run_scanners.py new_first --python ../backend/.venv/Scripts/python.exe  # before improvement
 python run_scanners.py new --backend ../backend --python ../backend/.venv/Scripts/python.exe
 python score.py                       # rewrites results/scores.md and scores.json
+python agreement.py                   # compares the two labelling passes
 python -m pytest tests                # needs pytest
 ```
 
 Do not run `sample.py --force`: it redraws the sample and erases the labels.
 
-## Checking the labels by hand
+## Are the labels right?
 
-The labels were **proposed by an AI assistant**. Until a person checks them,
-every score is provisional.
+The labels were **proposed by an AI assistant**. A second pass then labelled all
+274 rows again without seeing the first answers or any scanner result
+([`second_pass/`](second_pass)). The two gave the same label for 267 of 274 rows
+(97%). With the second set of labels the new scanner still finds 9 uses in the
+unseen projects and misses 7 instead of 6
+([`results/agreement.md`](results/agreement.md)).
+
+The second pass was an AI assistant too, so this shows that the rules are clear,
+not that a person agrees. Until a person checks the labels, every score is
+provisional.
+
+### Checking them by hand
+
+Start with the seven rows where the passes differ, listed at the end of
+`results/agreement.md`.
 
 1. Read [`LABELLING.md`](LABELLING.md).
 2. For each row in `labels/*.csv` (274 in total), open the file at that line and

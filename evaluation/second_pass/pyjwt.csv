@@ -1,0 +1,51 @@
+id,label,library,confidence,reason
+pyjwt-01,not_use,none,high,Import list of elliptic-curve names from cryptography.
+pyjwt-02,not_use,none,high,Import list of Ed448 key classes from cryptography.
+pyjwt-03,not_use,none,high,Import list of RSA classes and helper functions from cryptography.
+pyjwt-04,key_loading,cryptography,high,Loads the bytes as a DER public key to test whether an HMAC secret is really a key; the result is discarded but the load runs.
+pyjwt-05,key_loading,cryptography,high,Parses ssh-rsa bytes into a public key object with cryptography's load_ssh_public_key.
+pyjwt-06,not_use,none,high,Declaration of RSAAlgorithm.sign; the library key.sign call is on the next line.
+pyjwt-07,key_loading,cryptography,high,Parses PEM bytes into a private key object in ECAlgorithm.prepare_key.
+pyjwt-08,not_use,none,medium,"Picks the public half of an existing EC key, or the key itself; the library verify call is the next statement."
+pyjwt-09,not_use,none,high,Parameter description inside the OKPAlgorithm.sign docstring.
+pyjwt-10,not_use,none,medium,"Picks the public half of an existing Ed25519/Ed448 key, or the key itself; the library verify call is the next statement."
+pyjwt-11,key_loading,cryptography,high,Turns the decoded JWK d value into an Ed25519PrivateKey object.
+pyjwt-12,not_use,none,high,"Calls verify on PyJWT's own Algorithm object, which is a project wrapper."
+pyjwt-13,not_use,none,high,Declaration of a test helper that reads an HMAC key.
+pyjwt-14,not_use,none,high,Declaration of a test helper; the library key building happens later in its body.
+pyjwt-15,not_use,none,high,"Declaration of the no-cryptography stub, which only raises RuntimeError."
+pyjwt-16,not_use,none,high,"Declaration of the no-cryptography stub, which only raises RuntimeError."
+pyjwt-17,hardcoded_key,none,high,Bytes constant holding a complete unencrypted Ed25519 private key in PKCS#8 PEM form.
+pyjwt-18,not_use,none,high,Code comment quoting an old load_pem_public_key line.
+pyjwt-19,not_use,none,high,Import list of Ed25519 key classes from cryptography.
+pyjwt-20,not_use,none,high,Exports an existing RSA public key to DER bytes.
+pyjwt-21,not_use,none,high,"Loads an X.509 certificate, which the rules exclude; no private key is involved."
+pyjwt-22,not_use,none,high,Calls PyJWT's own ECAlgorithm.sign wrapper.
+pyjwt-23,not_use,none,high,Calls PyJWT's own RSAAlgorithm.from_jwk wrapper inside a typing cast.
+pyjwt-24,not_use,none,high,Calls PyJWT's own RSAAlgorithm.verify wrapper.
+pyjwt-25,not_use,none,high,Calls PyJWT's own RSAAlgorithm.prepare_key wrapper inside a typing cast.
+pyjwt-26,not_use,none,high,Calls PyJWT's own from_jwk wrapper and then reads the numbers of the resulting key.
+pyjwt-27,not_use,none,high,Calls PyJWT's own ECAlgorithm.verify wrapper.
+pyjwt-28,not_use,none,high,Calls PyJWT's own RSAPSSAlgorithm.sign wrapper.
+pyjwt-29,not_use,none,high,Calls PyJWT's own RSAPSSAlgorithm.prepare_key wrapper inside a typing cast.
+pyjwt-30,not_use,none,high,Calls PyJWT's own HMACAlgorithm.prepare_key with an HMAC secret.
+pyjwt-31,not_use,none,high,Calls PyJWT's own prepare_key wrapper and the test suite's own load_rsa_pub_key helper.
+pyjwt-32,not_use,none,high,Calls PyJWT's own ECAlgorithm.verify wrapper with a public key.
+pyjwt-33,not_use,none,high,Calls PyJWT's own ECAlgorithm.verify wrapper with a private key object.
+pyjwt-34,not_use,none,high,Calls PyJWT's own OKPAlgorithm.verify wrapper.
+pyjwt-35,not_use,none,high,Calls PyJWT's own OKPAlgorithm.sign wrapper.
+pyjwt-36,not_use,none,high,Calls PyJWT's own OKPAlgorithm.verify wrapper.
+pyjwt-37,not_use,none,high,Calls PyJWT's own OKPAlgorithm.from_jwk wrapper inside a typing cast.
+pyjwt-38,not_use,none,high,Calls PyJWT's own OKPAlgorithm.sign wrapper.
+pyjwt-39,not_use,none,high,Calls PyJWT's own OKPAlgorithm.verify wrapper; key.public_key() only reads the public half of an existing key.
+pyjwt-40,not_use,none,high,Calls PyJWT's own OKPAlgorithm.from_jwk wrapper inside a typing cast.
+pyjwt-41,not_use,none,high,Calls PyJWT's own OKPAlgorithm.sign wrapper.
+pyjwt-42,not_use,none,high,Calls PyJWT's own OKPAlgorithm.from_jwk wrapper inside a typing cast.
+pyjwt-43,not_use,none,high,Calls PyJWT's own OKPAlgorithm.sign wrapper.
+pyjwt-44,not_use,none,high,Docstring of the TestECCurveValidation class.
+pyjwt-45,not_use,none,high,isinstance assertion on an already loaded EC key.
+pyjwt-46,key_generation,cryptography,high,Generates a 1024-bit RSA key with cryptography's rsa.generate_private_key.
+pyjwt-47,not_use,none,high,Import list of elliptic-curve key classes from cryptography.
+pyjwt-48,key_loading,cryptography,high,Parses an EC private key PEM file with cryptography's load_pem_private_key.
+pyjwt-49,not_use,none,high,isinstance assertion on an already loaded EC public key.
+pyjwt-50,not_use,none,high,Calls PyJWT's own ECAlgorithm.sign and prepare_key wrappers.

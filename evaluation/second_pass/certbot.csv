@@ -1,0 +1,51 @@
+id,label,library,confidence,reason
+certbot-01,not_use,none,high,Exports the already generated RSA key to PEM bytes with private_bytes; serialising an existing key.
+certbot-02,not_use,none,high,"Calls acme's own KeyAuthorizationChallengeResponse.verify, which only compares a token and a key thumbprint hash."
+certbot-03,not_use,none,high,"Calls acme's own HTTP01Response.simple_verify, which fetches a URL and compares text and thumbprint, no signature check."
+certbot-04,signing,other,medium,"Calls josepy's JWS.sign with RS256 and an RSA key, producing real RSA signatures."
+certbot-05,signing,other,medium,Calls josepy's JWS.sign with RS256 and an RSA key to sign a payload with a wrong token.
+certbot-06,not_use,none,high,Calls acme's own DNS.check_validation wrapper; the JWS verify call is inside that method.
+certbot-07,not_use,none,high,Calls acme's own DNS.gen_validation and check_validation wrappers; the JWS sign/verify calls are inside them.
+certbot-08,not_use,none,high,Parses a PEM certificate to read its expiry date; no private key involved.
+certbot-09,not_use,none,high,Parses a test certificate from PEM so its renewal path component can be computed.
+certbot-10,key_generation,cryptography,high,Generates a 2048-bit RSA private key in the test setUp.
+certbot-11,not_use,none,medium,Takes the public half of an already loaded RSA key and wraps that object in a josepy JWKRSA; no bytes or numbers are parsed.
+certbot-12,not_use,none,high,"Calls acme's own HTTP01Response.simple_verify, which does an HTTP fetch and string comparison."
+certbot-13,not_use,none,high,"Calls the project's own verify method, which compares token and thumbprint strings only."
+certbot-14,not_use,none,high,Parses a PEM certificate to read its validity dates.
+certbot-15,not_use,none,high,Checks the type of an already loaded key with isinstance.
+certbot-16,not_use,none,high,Checks the curve type of a certificate's public key with isinstance.
+certbot-17,not_use,none,high,Docstring of a test function.
+certbot-18,key_generation,cryptography,high,Generates a 2048-bit RSA private key for the CSR.
+certbot-19,not_use,none,high,Exports the existing private key to PEM and writes it to a file.
+certbot-20,signing,cryptography,high,Builds a CSR and signs it with the RSA or EC private key via CertificateSigningRequestBuilder.sign.
+certbot-21,not_use,none,high,Writes the finished CSR to a file as DER bytes.
+certbot-22,key_loading,cryptography,high,"The cast statement contains load_pem_private_key, which parses the issuer RSA/EC private key fetched from Pebble."
+certbot-23,not_use,none,high,Calls certbot's own test helper load_rsa_private_key_pem; the library load is inside the helper.
+certbot-24,not_use,none,high,Exports the account public key to PEM and feeds it to an MD5 hasher to make an account id.
+certbot-25,not_use,none,high,Import statement.
+certbot-26,key_generation,cryptography,high,Generates the RSA account key for a new ACME registration.
+certbot-27,not_use,none,high,Converts a parsed CSR object to PEM bytes.
+certbot-28,not_use,none,high,Serialises an OCSP request to DER bytes.
+certbot-29,not_use,none,high,Comment about the default key type.
+certbot-30,key_loading,cryptography,high,Parses the lineage's privkey PEM file into an RSA/EC private key object.
+certbot-31,not_use,none,high,"Returns the already loaded key through typing.cast, which does nothing at run time."
+certbot-32,not_use,none,high,"Returns the string ""ECDSA""."
+certbot-33,not_use,none,high,Checks the type of an already loaded key with isinstance.
+certbot-34,key_loading,cryptography,high,Parses the PEM returned by certbot's own make_key into an EC private key object.
+certbot-35,not_use,none,high,Comment describing PEM header text.
+certbot-36,not_use,none,high,Parses the OCSP issuer certificate from PEM.
+certbot-37,not_use,none,high,Computes a hash identifier of the issuer certificate's public key; no key load or signature.
+certbot-38,not_use,none,high,Reads public numbers from existing keys and compares them in an assert.
+certbot-39,not_use,none,high,Parses the OCSP issuer certificate from PEM.
+certbot-40,not_use,none,high,Reads public numbers from existing keys and compares them in an assert.
+certbot-41,not_use,none,high,Todo text inside the module docstring.
+certbot-42,not_use,none,high,Import statement.
+certbot-43,not_use,none,high,Import statement.
+certbot-44,key_loading,cryptography,high,Parses the PEM private key so its public half can be compared with the CSR's key.
+certbot-45,not_use,none,high,Parses the certificate PEM; the signature check happens in a later call.
+certbot-46,not_use,none,high,Checks whether the public key object is RSA with isinstance; the verify call is the next statement.
+certbot-47,not_use,none,high,Parses a DER certificate to read its subject alternative names.
+certbot-48,not_use,none,high,Import statement.
+certbot-49,not_use,none,high,Function definition line of a project test helper.
+certbot-50,not_use,none,medium,Calls the project's own key loader and wraps the returned key object in josepy's ComparableRSAKey.

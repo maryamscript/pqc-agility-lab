@@ -1,0 +1,51 @@
+id,label,library,confidence,reason
+openvpn-01,not_use,none,high,"Checks a TOTP one-time code with pyotp, which is HMAC with a shared secret and not public-key crypto."
+openvpn-02,not_use,none,high,Imports a symmetric AES or ChaCha20 data-channel key into PSA; every entry in the cipher table is a symmetric key type.
+openvpn-03,not_use,none,high,Only logs a fatal error message whose text happens to name psa_import_key.
+openvpn-04,not_use,none,high,"Adds the seed to a TLS1 PRF context (EVP_PKEY_TLS1_PRF), a hash-based key derivation with no RSA, EC, DH or DSA key."
+openvpn-05,not_use,none,high,Function prototype in a header; nothing runs here.
+openvpn-06,not_use,none,high,"Assigns the management-protocol prompt string ""RSA_SIGN"" to a variable; no crypto library is called."
+openvpn-07,not_use,none,high,Closing line of a struct typedef that holds a curve name and a TLS group id.
+openvpn-08,not_use,none,high,Computes the number of entries in a static curve-name table with sizeof.
+openvpn-09,not_use,none,high,Allocates and zeroes an empty mbedtls_pk_context; the key is parsed in later statements.
+openvpn-10,key_loading,other,high,mbedtls_pk_parse_key parses the inline PEM/DER private key into ctx->priv_key.
+openvpn-11,key_loading,other,high,mbedtls_pk_parse_keyfile reads the password-protected private key file into ctx->priv_key.
+openvpn-12,key_exchange,openssl,low,Pre-3.0 branch: reads the DH group parameters from PEM into a DH object that the next call installs for ephemeral DH in TLS; it holds no private or public key value.
+openvpn-13,not_use,none,high,Declares a store context pointer and sets it to NULL.
+openvpn-14,not_use,none,high,Loop-exit test: checks whether an object was returned or the store is at end of file.
+openvpn-15,key_loading,openssl,medium,"Takes the private key object (EVP_PKEY) out of the item just loaded from the key URI, so load_pkey_from_uri can return it."
+openvpn-16,not_use,none,high,Frees the store info object after the key was taken out.
+openvpn-17,not_use,none,high,Declares a NULL store context pointer in the certificate-loading function.
+openvpn-18,not_use,none,high,Frees a store info object during clean-up of certificate loading.
+openvpn-19,key_loading,openssl,high,PEM_read_bio_PrivateKey parses the inline PEM private key into an EVP_PKEY that is then given to TLS.
+openvpn-20,not_use,none,high,Switch case that maps the RSA_PKCS1_PADDING constant to its name string.
+openvpn-21,not_use,none,high,Compares the padding number with two RSA constants to reject unsupported padding.
+openvpn-22,not_use,none,high,Declares an RSA_METHOD pointer.
+openvpn-23,not_use,none,high,Reads pointers to n and e from an existing public RSA key.
+openvpn-24,not_use,none,high,Sets the external-key flag bit on an existing RSA object; no key data is loaded and no RSA operation runs.
+openvpn-25,not_use,none,high,Drops a reference to the RSA object.
+openvpn-26,not_use,none,high,Asks for the maximum ECDSA signature size of a key to size a buffer; the signature itself comes from the management client.
+openvpn-27,not_use,none,high,First line of a block comment describing the sign_sig callback.
+openvpn-28,not_use,none,high,Declares an ECDSA_SIG pointer set to NULL.
+openvpn-29,not_use,none,high,Allocates an EC_KEY_METHOD callback table copied from the OpenSSL default; no key is involved yet.
+openvpn-30,not_use,none,high,Duplicates the EC public key already held in pkey; copying an existing key.
+openvpn-31,not_use,none,high,Frees the EC_KEY_METHOD table on an error path.
+openvpn-32,not_use,none,high,Compares a key type id with EVP_PKEY_EC in order to print key details.
+openvpn-33,not_use,none,high,Compares a key type id with EVP_PKEY_RSA to choose a display name.
+openvpn-34,not_use,none,high,Frees the certificate public key after printing its details.
+openvpn-35,not_use,none,high,Frees the peer temporary key after printing its details.
+openvpn-36,key_loading,openssl,high,EVP_PKEY_fromdata builds a key-pair EVP_PKEY object from the parameter array (public key plus external handle) in the xkey provider.
+openvpn-37,not_use,none,high,Formats an algorithm-name string with hash and salt length for the management client.
+openvpn-38,not_use,none,high,"Switch case that returns the text ""RSA"" for a key type id."
+openvpn-39,not_use,none,high,"Switch case that returns the text ""ED448"" for a key type id."
+openvpn-40,not_use,none,high,Compares the domain parameters of two existing public keys.
+openvpn-41,not_use,none,high,Checks that a key type id is one of the supported types before going on.
+openvpn-42,not_use,none,high,Debug log line that prints the type name of an existing key.
+openvpn-43,signing,openssl,high,"EVP_PKEY_sign signs the digest with the native private key, which can be RSA or EC."
+openvpn-44,not_use,none,high,"Sets a string variable to ""pss"" for a later padding parameter."
+openvpn-45,not_use,none,high,Declares an EVP_PKEY_CTX pointer set to NULL.
+openvpn-46,signing,openssl,high,EVP_DigestVerifyInit_ex starts a signature verification with an RSA or EC public key.
+openvpn-47,not_use,none,high,Prints an error message; the verify call itself is in the if condition above.
+openvpn-48,signing,openssl,medium,"First EVP_DigestSign call of the sign operation, made with sig still NULL so it only returns the needed signature length."
+openvpn-49,signing,openssl,high,"EVP_DigestSign produces the signature over test_msg into the allocated buffer with an RSA, EC or Ed25519 key."
+openvpn-50,not_use,none,high,Frees the test private key object.
