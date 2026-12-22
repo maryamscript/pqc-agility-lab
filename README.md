@@ -100,6 +100,10 @@ python -m pytest
 python -m app.benchmark.runner --output ../generated/benchmark.json
 ```
 
+GitHub runs every test after each upload: the scanner on Linux and Windows, the
+website, and the C++ shim in Docker. See the **Actions** tab; the setup is in
+`.github/workflows/tests.yml`.
+
 ## API
 
 | Method and path | Purpose |
