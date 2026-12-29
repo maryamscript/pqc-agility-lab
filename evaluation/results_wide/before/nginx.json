@@ -1,0 +1,93 @@
+{
+ "version": "before",
+ "repo": "nginx",
+ "commit": "975050798c058715a41f3693eeaf8feb7dbfafa9",
+ "files": 411,
+ "files_by_language": {
+  "python": 0,
+  "cpp": 411
+ },
+ "lines": 258749,
+ "lines_by_language": {
+  "python": 0,
+  "cpp": 258749
+ },
+ "skipped": [],
+ "times": [
+  1.4423677000013413
+ ],
+ "findings": [
+  {
+   "file": "src/event/ngx_event_openssl.c",
+   "line": 567,
+   "column": 8,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/event/ngx_event_openssl.c",
+   "line": 665,
+   "column": 8,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_use_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/event/ngx_event_openssl.c",
+   "line": 1567,
+   "column": 9,
+   "primitive": "DH",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "PEM_read_bio_DHparams(...)",
+   "usage": "key_loading",
+   "purpose": "key_establishment"
+  },
+  {
+   "file": "src/event/ngx_event_openssl.c",
+   "line": 1784,
+   "column": 11,
+   "primitive": "ECC",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "EC_KEY_new_by_curve_name(...)",
+   "usage": "key_generation",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/event/ngx_event_openssl_cache.c",
+   "line": 725,
+   "column": 15,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "ENGINE_load_private_key(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/event/ngx_event_openssl_cache.c",
+   "line": 832,
+   "column": 15,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "PEM_read_bio_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  }
+ ]
+}

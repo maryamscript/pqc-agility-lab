@@ -1,0 +1,509 @@
+{
+ "version": "regex",
+ "repo": "softhsm",
+ "commit": "ad79831aee06c4c6bde13c3f14d9cc6c4913281f",
+ "files": 559,
+ "lines": 134992,
+ "skipped": [],
+ "times": [
+  2.204199100000551
+ ],
+ "findings": [
+  {
+   "file": "cmake/modules/tests/test_openssl_ecc.c",
+   "line": 7,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "NID_X9_62_prime256v1"
+  },
+  {
+   "file": "cmake/modules/tests/test_openssl_ecc.c",
+   "line": 8,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "NID_secp384r1"
+  },
+  {
+   "file": "cmake/modules/tests/test_openssl_ecc.c",
+   "line": 9,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "NID_secp521r1"
+  },
+  {
+   "file": "cmake/modules/tests/test_openssl_slhdsa.c",
+   "line": 21,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "cmake/modules/tests/test_openssl_slhdsa.c",
+   "line": 27,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "cmake/modules/tests/test_openssl_slhdsa.c",
+   "line": 31,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLDH.cpp",
+   "line": 184,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLDH.cpp",
+   "line": 262,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLDH.cpp",
+   "line": 335,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLDH.cpp",
+   "line": 386,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLDH.cpp",
+   "line": 396,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLDSA.cpp",
+   "line": 86,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLDSA.cpp",
+   "line": 237,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLDSA.cpp",
+   "line": 285,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLDSA.cpp",
+   "line": 448,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLDSA.cpp",
+   "line": 518,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLECDH.cpp",
+   "line": 148,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLECDH.cpp",
+   "line": 220,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLECDSA.cpp",
+   "line": 172,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLECDSA.cpp",
+   "line": 346,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLECDSA.cpp",
+   "line": 492,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLECDSA.cpp",
+   "line": 686,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLECDSA.cpp",
+   "line": 750,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLEDDSA.cpp",
+   "line": 176,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLEDDSA.cpp",
+   "line": 178,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLEDDSA.cpp",
+   "line": 187,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLEDDSA.cpp",
+   "line": 294,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLEDDSA.cpp",
+   "line": 296,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLEDDSA.cpp",
+   "line": 307,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLEDDSA.cpp",
+   "line": 400,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLEDDSA.cpp",
+   "line": 469,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLEDDSA.cpp",
+   "line": 478,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLEDPrivateKey.cpp",
+   "line": 288,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLEDPublicKey.cpp",
+   "line": 256,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLGOST.cpp",
+   "line": 109,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLGOST.cpp",
+   "line": 295,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLGOST.cpp",
+   "line": 500,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLGOSTPrivateKey.cpp",
+   "line": 113,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLGOSTPublicKey.cpp",
+   "line": 129,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLMLDSA.cpp",
+   "line": 143,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLMLDSA.cpp",
+   "line": 150,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLMLDSA.cpp",
+   "line": 354,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLMLDSA.cpp",
+   "line": 524,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLMLKEM.cpp",
+   "line": 168,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLRSA.cpp",
+   "line": 120,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLRSA.cpp",
+   "line": 278,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLRSA.cpp",
+   "line": 323,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLRSA.cpp",
+   "line": 721,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLRSA.cpp",
+   "line": 770,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLRSA.cpp",
+   "line": 910,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLRSA.cpp",
+   "line": 952,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLRSA.cpp",
+   "line": 1345,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLRSA.cpp",
+   "line": 1551,
+   "usage": "encryption",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLRSA.cpp",
+   "line": 1730,
+   "usage": "encryption",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLRSA.cpp",
+   "line": 1809,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLSLHDSA.cpp",
+   "line": 152,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLSLHDSA.cpp",
+   "line": 161,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLSLHDSA.cpp",
+   "line": 191,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLSLHDSA.cpp",
+   "line": 400,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/OSSLSLHDSA.cpp",
+   "line": 571,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/test/SLHDSATests.cpp",
+   "line": 657,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/lib/crypto/test/SLHDSATests.cpp",
+   "line": 670,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  }
+ ]
+}

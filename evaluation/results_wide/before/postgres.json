@@ -1,0 +1,105 @@
+{
+ "version": "before",
+ "repo": "postgres",
+ "commit": "33d630d50b41ba2ce75422682aba3a047891307f",
+ "files": 2575,
+ "files_by_language": {
+  "python": 6,
+  "cpp": 2569
+ },
+ "lines": 1820936,
+ "lines_by_language": {
+  "python": 1459,
+  "cpp": 1819477
+ },
+ "skipped": [],
+ "times": [
+  7.445877899997868
+ ],
+ "findings": [
+  {
+   "file": "contrib/pgcrypto/scripts/pgp_session_data.py",
+   "line": 54,
+   "column": 10,
+   "primitive": "RSA",
+   "library": "PyCryptodome",
+   "key_size": null,
+   "curve": null,
+   "evidence": "RSA.generate(...)",
+   "usage": "key_generation",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/backend/libpq/be-secure-openssl.c",
+   "line": 763,
+   "column": 5,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_PrivateKey_file(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/backend/libpq/be-secure-openssl.c",
+   "line": 1546,
+   "column": 6,
+   "primitive": "DH",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "PEM_read_DHparams(...)",
+   "usage": "key_loading",
+   "purpose": "key_establishment"
+  },
+  {
+   "file": "src/interfaces/libpq/fe-secure-openssl.c",
+   "line": 1240,
+   "column": 10,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "ENGINE_load_private_key(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/interfaces/libpq/fe-secure-openssl.c",
+   "line": 1255,
+   "column": 7,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_use_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/interfaces/libpq/fe-secure-openssl.c",
+   "line": 1346,
+   "column": 6,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_use_PrivateKey_file(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/interfaces/libpq/fe-secure-openssl.c",
+   "line": 1362,
+   "column": 7,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_use_PrivateKey_file(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  }
+ ]
+}

@@ -22,7 +22,8 @@ Source code -> Scanner -> Findings -> Risk score -> CBOM -> Policy -> C++ shim
 - **Builds** a CBOM (JSON) and a crypto-agility policy (YAML).
 - **Simulates** migration time and "harvest now, decrypt later" exposure
   (Mosca's inequality).
-- **Measures** itself on six real open-source projects; see [evaluation/](evaluation/README.md).
+- **Measures** itself on 50 real open-source projects, 14 million lines of code;
+  see [evaluation/](evaluation/README.md) and the [list of projects](evaluation/REPOS.md).
 - **Serves** all of it through a REST API and a small web UI.
 
 ## Quick start
@@ -145,16 +146,16 @@ Start with [docs/architecture.md](docs/architecture.md).
 
 - **The shim is a student prototype.** ML-KEM, ECDH, RSA and HKDF come from OpenSSL,
   but the way this project combines them has not been independently reviewed.
-- **The scanner misses things.** It knows OpenSSL, `cryptography` and
-  PyCryptodome. On two unseen projects it found 9 of 15 sampled uses of those
-  libraries (60%, but with so few the true figure could be 36% to 80%) with no
-  false alarms, while a plain text search found 13 with 3 false alarms. Counting
-  every library, it found 9 of 19 and the text search 15. A clean scan does not
-  prove code is quantum-safe.
-- **It often cannot tell the key size.** On the six real projects the size or
-  curve was known for 44 of 172 findings; the rest get a cautious default score.
+- **The scanner misses things.** On 18 projects it had never seen it found 55 of
+  73 sampled uses (75%; the true figure could be 64% to 84%) with 5 false alarms.
+  A plain text search found 42 with 45 false alarms. It only knows the libraries
+  [listed here](docs/architecture.md#libraries-the-scanner-knows). A clean scan does not prove code is
+  quantum-safe.
+- **It often cannot tell the key size.** On the 50 projects the size or curve was
+  known for 521 of 2,660 findings; the rest get a cautious default score. For 948
+  of them even the algorithm is unknown, and a person has to look.
 - **Those accuracy figures are provisional** until a person has checked the
-  labels. Two separate AI passes gave the same label for 267 of 274 samples.
+  labels. Two AI assistants labelled the 338 samples separately and agreed on 332.
 - **The risk weights and data labels are this project's own**, not an Omani
   regulation or an industry standard. The data and exposure values are in
   `backend/app/risk/rules.yaml`; the algorithm weights are in `scoring.py`.

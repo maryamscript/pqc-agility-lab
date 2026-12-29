@@ -83,7 +83,7 @@ export default function HomeView() {
       <section className="home-section scope">
         <h2>Scope and limits</h2>
         <p>
-          A student prototype. It knows three crypto libraries and can miss keys, so a clean scan does not prove code is
+          A student prototype. It knows the common crypto libraries but can miss keys, so a clean scan does not prove code is
           safe. The C++ layer uses ML-KEM-768 from OpenSSL, but it has not been security reviewed.
         </p>
       </section>

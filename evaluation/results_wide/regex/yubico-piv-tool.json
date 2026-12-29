@@ -1,0 +1,413 @@
+{
+ "version": "regex",
+ "repo": "yubico-piv-tool",
+ "commit": "c987afb892a565d210d5d674fa2e3300e19e14da",
+ "files": 51,
+ "lines": 32036,
+ "skipped": [],
+ "times": [
+  0.5232025000004796
+ ],
+ "findings": [
+  {
+   "file": "lib/ecdh.c",
+   "line": 250,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "lib/ecdh.c",
+   "line": 251,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "lib/ecdh.c",
+   "line": 274,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "lib/ecdh.c",
+   "line": 275,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "lib/ecdh.c",
+   "line": 290,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "lib/tests/api.c",
+   "line": 232,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "lib/tests/api.c",
+   "line": 339,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "lib/tests/api.c",
+   "line": 411,
+   "usage": "encryption",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "lib/tests/api.c",
+   "line": 471,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "lib/tests/api.c",
+   "line": 569,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tool/yubico-piv-tool.c",
+   "line": 541,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tool/yubico-piv-tool.c",
+   "line": 1051,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tool/yubico-piv-tool.c",
+   "line": 1144,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tool/yubico-piv-tool.c",
+   "line": 1307,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tool/yubico-piv-tool.c",
+   "line": 1504,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tool/yubico-piv-tool.c",
+   "line": 2212,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tool/yubico-piv-tool.c",
+   "line": 2227,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tool/yubico-piv-tool.c",
+   "line": 2243,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tool/yubico-piv-tool.c",
+   "line": 2248,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tool/yubico-piv-tool.c",
+   "line": 2337,
+   "usage": "encryption",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tool/yubico-piv-tool.c",
+   "line": 2382,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tool/yubico-piv-tool.c",
+   "line": 2383,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tool/yubico-piv-tool.c",
+   "line": 2387,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/mechanisms.c",
+   "line": 433,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/mechanisms.c",
+   "line": 494,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/mechanisms.c",
+   "line": 520,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/mechanisms.c",
+   "line": 526,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/openssl_utils.c",
+   "line": 97,
+   "usage": "encryption",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/openssl_utils.c",
+   "line": 153,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/tests/ykcs11_tests_util.c",
+   "line": 330,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/tests/ykcs11_tests_util.c",
+   "line": 401,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/tests/ykcs11_tests_util.c",
+   "line": 411,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/tests/ykcs11_tests_util.c",
+   "line": 479,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/tests/ykcs11_tests_util.c",
+   "line": 484,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/tests/ykcs11_tests_util.c",
+   "line": 578,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/tests/ykcs11_tests_util.c",
+   "line": 648,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/tests/ykcs11_tests_util.c",
+   "line": 977,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/tests/ykcs11_tests_util.c",
+   "line": 1019,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/tests/ykcs11_tests_util.c",
+   "line": 1024,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/tests/ykcs11_tests_util.c",
+   "line": 1061,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/tests/ykcs11_tests_util.c",
+   "line": 1063,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/tests/ykcs11_tests_util.c",
+   "line": 1116,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/tests/ykcs11_tests_util.c",
+   "line": 1150,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/tests/ykcs11_tests_util.c",
+   "line": 1193,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/tests/ykcs11_tests_util.c",
+   "line": 1256,
+   "usage": "encryption",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/tests/ykcs11_tests_util.c",
+   "line": 1293,
+   "usage": "encryption",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/tests/ykcs11_tests_util.c",
+   "line": 1348,
+   "usage": "encryption",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/tests/ykcs11_tests_util.c",
+   "line": 1411,
+   "usage": "encryption",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/tests/ykcs11_tests_util.c",
+   "line": 1467,
+   "usage": "encryption",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ykcs11/tests/ykcs11_tests_util.c",
+   "line": 1487,
+   "usage": "encryption",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  }
+ ]
+}

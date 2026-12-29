@@ -17,7 +17,7 @@ class PemKey(NamedTuple):
     purpose: str
 
 
-BEGIN = re.compile(r"-----BEGIN ((?:[A-Z]{2,8} )?PRIVATE KEY)-----")
+BEGIN = re.compile(r"-----BEGIN ((?:[A-Z0-9]{2,9} )?PRIVATE KEY)-----")
 
 # A header on its own (for example `if "BEGIN RSA PRIVATE KEY" in text`) is
 # not a key.  The shortest real key, Ed25519, has 64 base64 characters.
@@ -27,6 +27,9 @@ BY_LABEL = {
     "RSA PRIVATE KEY": PemKey("RSA", None, "unknown"),
     "EC PRIVATE KEY": PemKey("ECC", None, "unknown"),
     "DSA PRIVATE KEY": PemKey("DSA", None, "signature"),
+    "ED25519 PRIVATE KEY": PemKey("ECC", "Ed25519", "signature"),
+    # Locked with a password: a key, but its algorithm is hidden.
+    "ENCRYPTED PRIVATE KEY": PemKey("UNKNOWN", None, "unknown"),
 }
 
 # "PRIVATE KEY" (PKCS#8) names its algorithm with a DER object identifier.
@@ -90,4 +93,4 @@ def find_private_key(text: str) -> Optional[PemKey]:
             if name in head:
                 return key
 
-    return None     # for example an encrypted key: algorithm not visible
+    return None     # an algorithm this project does not look for

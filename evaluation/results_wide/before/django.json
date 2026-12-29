@@ -1,0 +1,25 @@
+{
+ "version": "before",
+ "repo": "django",
+ "commit": "bb4be85f88aa6535bcebf2cf2f7ea5661d8b45b5",
+ "files": 2942,
+ "files_by_language": {
+  "python": 2942,
+  "cpp": 0
+ },
+ "lines": 533905,
+ "lines_by_language": {
+  "python": 533905,
+  "cpp": 0
+ },
+ "skipped": [
+  {
+   "file": "tests/test_runner_apps/tagged/tests_syntax_error.py",
+   "reason": "invalid Python at line 11"
+  }
+ ],
+ "times": [
+  20.7295102999924
+ ],
+ "findings": []
+}

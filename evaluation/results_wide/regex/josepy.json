@@ -1,0 +1,397 @@
+{
+ "version": "regex",
+ "repo": "josepy",
+ "commit": "02e6ea87495d71059bdb43ea2901ed31b00d7d23",
+ "files": 23,
+ "lines": 4691,
+ "skipped": [],
+ "times": [
+  0.07491870000376366
+ ],
+ "findings": [
+  {
+   "file": "src/josepy/jwa.py",
+   "line": 93,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/josepy/jwa.py",
+   "line": 109,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/josepy/jwa.py",
+   "line": 120,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/josepy/jwa.py",
+   "line": 160,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/josepy/jwa.py",
+   "line": 182,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/josepy/jws.py",
+   "line": 231,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/josepy/jws.py",
+   "line": 274,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/josepy/jws.py",
+   "line": 318,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/josepy/jws.py",
+   "line": 323,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/josepy/jws.py",
+   "line": 424,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/josepy/jws.py",
+   "line": 454,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 68,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 69,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 70,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 78,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 84,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 86,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 97,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 98,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 99,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 104,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 105,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 106,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 112,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 119,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 128,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 134,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 135,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 141,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 142,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 148,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 149,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 158,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 159,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP256R1"
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 160,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 170,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 181,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 209,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jwk_test.py",
+   "line": 467,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jws_test.py",
+   "line": 140,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jws_test.py",
+   "line": 141,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jws_test.py",
+   "line": 144,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jws_test.py",
+   "line": 154,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jws_test.py",
+   "line": 157,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jws_test.py",
+   "line": 160,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jws_test.py",
+   "line": 281,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jws_test.py",
+   "line": 282,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/jws_test.py",
+   "line": 283,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  }
+ ]
+}

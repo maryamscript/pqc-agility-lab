@@ -1,0 +1,29 @@
+{
+ "version": "regex",
+ "repo": "coturn",
+ "commit": "ccfeaa5defcea78f1027420927c3f74a34e5fdf5",
+ "files": 148,
+ "lines": 76902,
+ "skipped": [],
+ "times": [
+  1.3927380999957677
+ ],
+ "findings": [
+  {
+   "file": "src/apps/relay/mainrelay.c",
+   "line": 4410,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/apps/uclient/mainuclient.c",
+   "line": 669,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "version": "regex",
+ "repo": "unbound",
+ "commit": "590098ff82767b2216e1c267ec100aa4f5772830",
+ "files": 323,
+ "lines": 208364,
+ "skipped": [],
+ "times": [
+  3.3416304999991553
+ ],
+ "findings": [
+  {
+   "file": "daemon/remote.c",
+   "line": 172,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "services/listen_dnsport.c",
+   "line": 4804,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sldns/keyraw.c",
+   "line": 565,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sldns/keyraw.c",
+   "line": 636,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "NID_X9_62_prime256v1"
+  },
+  {
+   "file": "sldns/keyraw.c",
+   "line": 639,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "NID_secp384r1"
+  },
+  {
+   "file": "sldns/keyraw.c",
+   "line": 685,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sldns/keyraw.c",
+   "line": 706,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "smallapp/unbound-control.c",
+   "line": 585,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "testcode/petal.c",
+   "line": 269,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "testcode/petal.c",
+   "line": 278,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "NID_X9_62_prime256v1"
+  },
+  {
+   "file": "testcode/unitverify.c",
+   "line": 732,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "util/net_help.c",
+   "line": 1341,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "NID_X9_62_prime256v1"
+  },
+  {
+   "file": "util/net_help.c",
+   "line": 1388,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "util/net_help.c",
+   "line": 1603,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "validator/val_secalgo.c",
+   "line": 819,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "validator/val_secalgo.c",
+   "line": 826,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  }
+ ]
+}

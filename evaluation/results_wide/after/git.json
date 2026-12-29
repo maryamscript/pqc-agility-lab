@@ -1,0 +1,25 @@
+{
+ "version": "after",
+ "repo": "git",
+ "commit": "dec13ab65fd1479d0d70a320aeac692fd289dcf2",
+ "checked_files": 995,
+ "checked_lines": 453228,
+ "files": 995,
+ "files_by_language": {
+  "python": 3,
+  "cpp": 992
+ },
+ "lines": 453228,
+ "lines_by_language": {
+  "python": 5035,
+  "cpp": 448193
+ },
+ "skipped": [],
+ "times": [
+  1.5218699999968521
+ ],
+ "cpu": [
+  1.25
+ ],
+ "findings": []
+}

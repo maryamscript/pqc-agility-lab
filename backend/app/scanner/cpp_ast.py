@@ -1,5 +1,5 @@
 """
-Static scanner for quantum-vulnerable OpenSSL calls in C and C++.
+Static scanner for quantum-vulnerable cryptography calls in C and C++.
 
 The source is parsed into a syntax tree with tree-sitter.  It is never
 compiled or run, and it does not have to be complete: headers may be missing.
@@ -10,9 +10,12 @@ How it works:
 2. The syntax tree is walked once, writing down real calls, constants and
    strings.  Comments, strings and declarations are different kinds of tree
    node, so text that only mentions a function is not mistaken for a call.
-3. Each called function is looked up in the tables below.  OpenSSL's newer
-   EVP functions do not name an algorithm, so those are reported only when the
-   same function shows which algorithm the variable holds.
+3. Each called function is looked up in the tables below, which cover OpenSSL,
+   and in `cpp_libraries.py`, which covers other libraries.
+4. OpenSSL's newer EVP functions do not name an algorithm.  If the same
+   function shows which one the variable holds, that is reported.  If the key
+   comes from elsewhere it is reported as UNKNOWN, so that a person checks it,
+   unless the code shows that it is for something else, such as HMAC.
 
 The walk uses its own stack instead of recursion, so deeply nested input
 cannot exhaust Python's recursion limit.
@@ -27,6 +30,10 @@ import tree_sitter_c
 import tree_sitter_cpp
 from tree_sitter import Language, Parser
 
+from app.scanner.cpp_libraries import (
+    GCRYPT_ANY, GCRYPT_KEY, LIBRARY_RULES, NOT_VULNERABLE, RSA_PADDING_SHOWS_RSA, SETUP,
+    Algorithm, Rule, algorithm_in,
+)
 from app.scanner.pem import find_private_key
 from app.scanner.python_ast import (
     ENC, GEN, KEM, KEX, LOAD, MAX_KEY_SIZE, SIG, SIGN, UNKNOWN, UNKNOWN_ALGORITHM,
@@ -37,21 +44,6 @@ from app.scanner.python_ast import (
 # ----------------------------------------------------------------------
 # OpenSSL knowledge
 # ----------------------------------------------------------------------
-
-class Rule(NamedTuple):
-    primitive: str
-    usage: str
-    purpose: str = UNKNOWN
-    size_arg: Optional[int] = None
-    curve_arg: Optional[int] = None
-
-
-class Algorithm(NamedTuple):
-    primitive: str
-    curve: Optional[str]
-    purpose: str
-    size: Optional[int] = None
-
 
 RULES: dict[str, Rule] = {
     # ------------------------------------------------ key generation
@@ -88,6 +80,36 @@ RULES: dict[str, Rule] = {
     **{name: Rule("RSA", ENC, KEM) for name in (
         "RSA_public_encrypt", "RSA_private_decrypt",
         "EVP_SealInit", "EVP_OpenInit")},       # envelopes are RSA only
+    # ------------------------------------------------ settings for TLS
+    **{name: Rule("DH", KEX, KEM, key_arg=1) for name in (
+        "SSL_CTX_set_tmp_dh", "SSL_set_tmp_dh",
+        "SSL_CTX_set0_tmp_dh_pkey", "SSL_set0_tmp_dh_pkey",
+        "SSL_CTX_set_tmp_dh_callback", "SSL_set_tmp_dh_callback",
+        "SSL_CTX_set_dh_auto", "SSL_set_dh_auto")},
+    **{name: Rule("ECC", KEX, KEM, key_arg=1) for name in (
+        "SSL_CTX_set_tmp_ecdh", "SSL_set_tmp_ecdh",
+        "SSL_CTX_set_ecdh_auto", "SSL_set_ecdh_auto")},
+    # ------------------------------------------------ Diffie-Hellman parameters
+    "DH_set0_pqg": Rule("DH", LOAD, KEM),
+    "DH_new_by_nid": Rule("DH", LOAD, KEM),
+    # ------------------------------------------------ signing certificates
+    **{name: Rule(UNKNOWN_ALGORITHM, SIGN, SIG, key_arg=1) for name in (
+        "X509_sign", "X509_REQ_sign", "X509_CRL_sign", "X509_verify",
+        "X509_REQ_verify", "X509_CRL_verify", "PKCS7_sign", "CMS_sign")},
+    **{name: Rule(UNKNOWN_ALGORITHM, SIGN, SIG) for name in (
+        "X509_sign_ctx", "X509_REQ_sign_ctx", "X509_CRL_sign_ctx")},
+    **{name: Rule(UNKNOWN_ALGORITHM, SIGN, SIG, key_arg=2) for name in (
+        "OCSP_basic_sign", "CMS_add1_signer")},
+    # ------------------------------------------------ keys from containers
+    "PKCS12_parse": Rule(UNKNOWN_ALGORITHM, LOAD, key_arg=2),
+    "SSL_CTX_use_cert_and_key": Rule(UNKNOWN_ALGORITHM, LOAD, SIG, key_arg=2),
+    "SSL_use_cert_and_key": Rule(UNKNOWN_ALGORITHM, LOAD, SIG, key_arg=2),
+    **{name: Rule(UNKNOWN_ALGORITHM, LOAD) for name in (
+        "OSSL_STORE_INFO_get0_PKEY", "OSSL_STORE_INFO_get1_PKEY",
+        "OSSL_STORE_INFO_get0_PUBKEY", "OSSL_STORE_INFO_get1_PUBKEY",
+        "OSSL_STORE_INFO_get0_PARAMS", "OSSL_STORE_INFO_get1_PARAMS",
+        "OSSL_DECODER_from_bio", "OSSL_DECODER_from_fp", "OSSL_DECODER_from_data",
+        "PEM_read_bio_Parameters", "PEM_read_bio_Parameters_ex")},
 }
 
 # PEM_read_bio_RSAPrivateKey, d2i_ECPrivateKey_bio and their many relatives.
@@ -108,17 +130,27 @@ for _name in (
     *(f"PEM_read_{b}{k}" for b in ("", "bio_") for k in (
         "PrivateKey", "PrivateKey_ex", "PUBKEY", "PUBKEY_ex")),
     *(f"d2i_{k}{s}" for s in ("", "_bio", "_fp") for k in ("PrivateKey", "PUBKEY")),
-    "d2i_PrivateKey_ex", "d2i_PrivateKey_ex_bio", "d2i_PublicKey", "d2i_PUBKEY_ex",
+    "d2i_PrivateKey_ex_bio", "d2i_PUBKEY_ex", "d2i_PUBKEY_ex_bio", "d2i_PUBKEY_ex_fp",
     "d2i_AutoPrivateKey", "d2i_AutoPrivateKey_ex",
     "d2i_PKCS8PrivateKey_bio", "d2i_PKCS8PrivateKey_fp",
     "EVP_PKCS82PKEY", "EVP_PKCS82PKEY_ex",
     "ENGINE_load_private_key", "ENGINE_load_public_key",
 ):
     RULES[_name] = Rule(UNKNOWN_ALGORITHM, LOAD)
+for _name in ("d2i_PrivateKey", "d2i_PrivateKey_ex", "d2i_PublicKey", "d2i_KeyParams"):
+    RULES[_name] = Rule(UNKNOWN_ALGORITHM, LOAD, algorithm_arg=0)
 for _owner in ("SSL_CTX", "SSL"):
-    for _suffix in ("", "_file", "_ASN1"):
-        RULES[f"{_owner}_use_PrivateKey{_suffix}"] = Rule(UNKNOWN_ALGORITHM, LOAD, SIG)
+    for _suffix, _where in (("", {"key_arg": 1}), ("_file", {}), ("_ASN1", {"algorithm_arg": 0})):
+        RULES[f"{_owner}_use_PrivateKey{_suffix}"] = Rule(UNKNOWN_ALGORITHM, LOAD, SIG, **_where)
         RULES[f"{_owner}_use_RSAPrivateKey{_suffix}"] = Rule("RSA", LOAD, SIG)
+
+RULES.update(LIBRARY_RULES)
+
+# TLS key exchange groups, such as "X25519:P-256" or "X25519MLKEM768".
+GROUP_SETTERS = {
+    f"{_owner}_set1_{_what}" for _owner in ("SSL_CTX", "SSL")
+    for _what in ("groups_list", "curves_list", "groups", "curves")
+}
 
 # Algorithm names as they appear in EVP_PKEY_<name> and in "<name>" strings.
 ALGORITHMS = {
@@ -173,25 +205,55 @@ KEY_WRAPPERS = {
 
 # Operations on a context, and on the key passed at a given position.
 CTX_OPERATIONS = {
-    "EVP_PKEY_sign_init": SIGN, "EVP_PKEY_verify_init": SIGN,
-    "EVP_PKEY_verify_recover_init": SIGN, "EVP_PKEY_encrypt_init": ENC,
-    "EVP_PKEY_decrypt_init": ENC, "EVP_PKEY_derive_init": KEX,
+    f"EVP_PKEY_{verb}_init{suffix}": usage
+    for verb, usage in (("sign", SIGN), ("verify", SIGN), ("verify_recover", SIGN),
+                        ("encrypt", ENC), ("decrypt", ENC), ("derive", KEX))
+    for suffix in ("", "_ex", "_ex2")
 }
 KEY_OPERATIONS = {
     "EVP_DigestSignInit": 4, "EVP_DigestVerifyInit": 4,
     "EVP_DigestSignInit_ex": 5, "EVP_DigestVerifyInit_ex": 5,
     "EVP_SignFinal": 3, "EVP_VerifyFinal": 3,
+    "EVP_SignFinal_ex": 3, "EVP_VerifyFinal_ex": 3,
 }
+# The step that does the work.  One finding per operation is enough, so it is
+# reported only when the starting step is not in the same function.
+WORK_STEPS = {
+    "EVP_PKEY_sign": SIGN, "EVP_PKEY_verify": SIGN, "EVP_PKEY_verify_recover": SIGN,
+    "EVP_PKEY_encrypt": ENC, "EVP_PKEY_decrypt": ENC, "EVP_PKEY_derive": KEX,
+    "EVP_DigestSign": SIGN, "EVP_DigestVerify": SIGN,
+    "EVP_DigestSignFinal": SIGN, "EVP_DigestVerifyFinal": SIGN,
+}
+STARTS_WORK = {
+    **CTX_OPERATIONS, **{name: SIGN for name in KEY_OPERATIONS if "Init" in name}}
+
+# These fill the key given as the second argument from the context.
+KEY_MAKERS = {"EVP_PKEY_keygen", "EVP_PKEY_paramgen", "EVP_PKEY_generate", "EVP_PKEY_fromdata"}
+MAC_KEYS = {"EVP_PKEY_new_mac_key", "EVP_PKEY_new_CMAC_key"}
+
+# Names that show an operation is not for a quantum-vulnerable key.
+OTHER_PURPOSE = re.compile(
+    r"hmac|cmac|(?:^|_)mac(?:_|$)|hkdf|poly1305|siphash|(?:^|_)prf(?:_|$)|scrypt|"
+    r"ml_?kem|ml_?dsa|slh_?dsa|kyber|dilithium", re.IGNORECASE)
+
+POST_QUANTUM = re.compile(r"PQDSA|MLKEM|ML_KEM|MLDSA|ML_DSA|SLHDSA|SLH_DSA", re.IGNORECASE)
+
+# Building a key again inside such a function only copies one.
+COPIES = re.compile(r"(?:^|_)(?:dup|copy|clone|duplicate)(?:_|$)|Dup(?:licate)?(?![a-z])|Copy(?![a-z])|Clone")
+
+# A project function with such a name fills an empty EC key with a stored one.
+READS_KEY = re.compile(r"get|read|load|parse|import|decode|deserial|unmarshal|from", re.IGNORECASE)
 RSA_ONLY_SETTINGS = {
     "EVP_PKEY_CTX_set_rsa_padding", "EVP_PKEY_CTX_set_rsa_pss_saltlen",
     "EVP_PKEY_CTX_set_rsa_mgf1_md", "EVP_PKEY_CTX_set_rsa_oaep_md",
 }
 POSSIBLE_USAGES = {
     "RSA": {SIGN, ENC}, "DSA": {SIGN}, "DH": {KEX}, "ECC": {SIGN, KEX},
+    UNKNOWN_ALGORITHM: {SIGN, KEX},
 }
 PURPOSE_OF_USAGE = {SIGN: SIG, KEX: KEM, ENC: KEM}
 
-# Every OpenSSL function this scanner knows by name.
+# Every function this scanner knows by name.
 KNOWN_FUNCTIONS = (
     set(RULES) | set(CTX_CREATORS) | set(RAW_KEY_LOADERS) | set(CTX_FROM_KEY)
     | set(CURVE_CREATORS) | EC_KEY_SETTERS | set(KEY_WRAPPERS)
@@ -202,8 +264,24 @@ NID_FROM_STRING = {
     "OBJ_sn2nid", "OBJ_ln2nid", "OBJ_txt2nid", "EC_curve_nist2nid",
 }
 
-# A file without any of these cannot contain a finding: skip parsing it.
-WORTH_PARSING = re.compile(r"RSA|EVP_|EC_KEY|ECDSA|ECDH|ECP|DH_|DHparams|DSA|PRIVATE KEY|PrivateKey|PUBKEY|PublicKey|_load_p")
+# A finding always starts from one of these names or from a pasted key, so a
+# file or function without them is passed over.
+STEPS_WITHOUT_CREATOR = {step: usage for usage, steps in CTX_USAGE for step in steps}
+TABLE_CALLS = {name[2:] for name in RULES if name.startswith("->")}
+STARTING_POINTS = (
+    {name.removeprefix("->") for name in KNOWN_FUNCTIONS}
+    | set(STARTS_WORK) | set(KEY_OPERATIONS) | set(WORK_STEPS) | set(STEPS_WITHOUT_CREATOR)
+    | GROUP_SETTERS | set(RSA_PADDING_SHOWS_RSA)
+)
+# Every starting point contains one of these.  Searching for a few plain texts
+# is several times faster than one pattern with every name in it.
+KEYWORDS = (
+    "CMS_", "DH_", "DSA_", "EC_", "ENGINE_", "EVP_", "OCSP_", "OSSL_", "PEM_", "PK11_",
+    "PKCS12_", "PKCS7_", "RSA_", "SECKEY_", "SGN_", "SSL_", "VFY_", "X509_", "crypto_",
+    "d2i_", "ed25519_", "fido_", "gcry_", "gnutls_", "mbedtls_", "o2i_", "psa_", "wc_",
+    "Crypt", "PFXImport", "C_D", "C_E", "C_G", "C_S", "C_V",
+)
+WORD = re.compile(r"\w+")
 
 MAX_DEPTH = 8           # how far a constant is followed
 MAX_NAME_BYTES = 200    # longer expressions are not treated as variables
@@ -320,7 +398,8 @@ def blank_disabled_code(text: str) -> str:
 class _Scope:
     """Names given a value in one function, or at file level."""
 
-    def __init__(self):
+    def __init__(self, title: str = ""):
+        self.title = title                      # name of the function
         self.names: dict[str, list] = {}        # None = unknown value
 
 
@@ -393,8 +472,10 @@ def _declared_name(node) -> Optional[str]:
 
 class _Collector:
 
-    def __init__(self, root):
+    def __init__(self, root, starts: list[int]):
+        self.starts = starts            # where something of interest is, in bytes
         self.file_scope = _Scope()
+        self.defined: set[str] = set()          # functions written in this file
         self.macros: dict[str, set[str]] = {}
         self.calls: list[_Call] = []
         self.strings: list[tuple[object, str]] = []
@@ -410,7 +491,12 @@ class _Collector:
             targets: dict[int, str] = {}
 
             if kind == "function_definition":
-                scope = _Scope()
+                title = _declared_name(node.child_by_field_name("declarator")) or ""
+                self.defined.add(title)
+                at = bisect_left(self.starts, node.start_byte)
+                if at == len(self.starts) or self.starts[at] >= node.end_byte:
+                    continue
+                scope = _Scope(title)
 
             elif kind == "call_expression":
                 self._call(node, scope, target)
@@ -420,6 +506,9 @@ class _Collector:
 
             elif kind in ("parenthesized_expression", "cast_expression") and target:
                 targets = {child.id: target for child in node.named_children}
+
+            elif kind == "initializer_list" and self._lines_of_key(node):
+                continue
 
             elif kind in ("argument_list", "initializer_list") and target:
                 if node.named_children:
@@ -480,16 +569,35 @@ class _Collector:
         arguments = node.child_by_field_name("arguments")
         if function is None or arguments is None:
             return
-        if function.type not in ("identifier", "qualified_identifier"):
+        table_call = function.type == "field_expression"        # p11->C_Sign(...)
+        if table_call:
+            function = function.child_by_field_name("field")
+            if function is None or _text(function) not in TABLE_CALLS:
+                return
+        elif function.type not in ("identifier", "qualified_identifier"):
             return
         if function.end_byte - function.start_byte > MAX_NAME_BYTES:
             return
         name = _text(function)
         if name.startswith("::"):                   # ::EVP_RSA_gen is OpenSSL's
             name = name[2:]
+        if table_call:
+            name = "->" + name
         items = [a for a in arguments.named_children if a.type != "comment"]
         self.calls.append(_Call(
             name, node.start_byte, node, items, scope, target, _variable(items[0]) if items else None))
+
+    def _lines_of_key(self, node) -> bool:
+        """A pasted key written as a list with one string for each line."""
+        pieces = [n for n in node.named_children if n.type != "comment"]
+        if (len(pieces) < 3 or pieces[0].type != "string_literal"
+                or b"PRIVATE KEY" not in pieces[0].text
+                or any(n.type not in ("string_literal", "null", "identifier", "number_literal")
+                       for n in pieces)):
+            return False
+        self.strings.append((pieces[0], "\n".join(
+            _string(n) for n in pieces if n.type == "string_literal")))
+        return True
 
     def _misread_call(self, node, scope: _Scope, target: Optional[str]) -> bool:
         """
@@ -566,6 +674,17 @@ def _macro_string(text: str) -> str:
     return _unescape("".join(re.findall(r'"((?:\\.|[^"\\])*)"', text, re.DOTALL)))
 
 
+def _same_primitive(found: set) -> Optional[Algorithm]:
+    """One algorithm for several that differ only in curve, purpose or size."""
+    if len({a.primitive for a in found}) != 1:
+        return None
+    first = next(iter(found))
+    if len(found) == 1:
+        return first
+    purposes = {a.purpose for a in found}
+    return Algorithm(first.primitive, None, purposes.pop() if len(purposes) == 1 else UNKNOWN)
+
+
 # ----------------------------------------------------------------------
 # Step 3: decide which calls are quantum-vulnerable cryptography
 # ----------------------------------------------------------------------
@@ -590,6 +709,28 @@ def _start(call: _Call) -> int:
     return call.start
 
 
+def _without_prefix(call: _Call) -> _Call:
+    """wolfSSL has its own copy of many OpenSSL functions: wolfSSL_RSA_sign."""
+    if call.name.startswith("wolfSSL_") and call.name not in RULES:
+        name = call.name[len("wolfSSL_"):]
+        if name in STARTING_POINTS or name in CTX_FROM_KEY or name in SIZE_SETTERS:
+            return call._replace(name=name)
+    return call
+
+
+def _inside_branch(inner, outer) -> bool:
+    """`inner` runs only in some cases in which `outer` also runs."""
+    node = inner
+    while node.parent is not None and node.parent.type != "function_definition":
+        parent = node.parent
+        if ((parent.type == "if_statement" and node == parent.child_by_field_name("consequence"))
+                or parent.type == "case_statement"):
+            if not node.start_byte <= outer.start_byte < node.end_byte:
+                return True
+        node = parent
+    return False
+
+
 class _Analyser:
 
     def __init__(self, collected: _Collector, filename: str, source: bytes):
@@ -598,24 +739,47 @@ class _Analyser:
         self.source = source
         self.ascii = source.isascii()
         self.findings: list[CryptoFinding] = []
-        self.calls = sorted(collected.calls, key=lambda c: c.start)
+        self.calls = sorted(map(_without_prefix, collected.calls), key=_start)
 
         self.resolved: dict[tuple, object] = {}
         self.key_algorithms: dict[tuple, Optional[Algorithm]] = {}
         self.context_algorithms: dict[tuple, Optional[Algorithm]] = {}
 
         # Calls grouped by function, and by function and first argument.
+        self.by_scope: dict[int, list[_Call]] = {}
         self.by_receiver: dict[tuple, list[_Call]] = {}
         self.by_target: dict[tuple, list[_Call]] = {}
+        self.made_keys: dict[tuple, list[_Call]] = {}
         self.contexts: dict[int, list[_Call]] = {}
+        self.by_name: dict[tuple, list[_Call]] = {}         # function, called name
+        self.for_other_things: set[int] = set()             # functions with HMAC, HKDF
+        self.readers: dict[tuple, list[_Call]] = {}         # EC keys filled by a reader
+        self.started: set[tuple] = set()
+        self.first_work: dict[tuple, _Call] = {}
+        self.described: dict[int, Optional[Algorithm]] = {}
         for call in self.calls:
             scope = id(call.scope)
+            self.by_scope.setdefault(scope, []).append(call)
+            self.by_name.setdefault((scope, call.name), []).append(call)
+            if call.name in MAC_KEYS or re.search(r"hkdf|tls1_prf|scrypt", call.name):
+                self.for_other_things.add(scope)
+            if (READS_KEY.search(call.name)
+                    and not call.name.startswith(("EC_", "EVP_", "SSL_", "BN_"))):
+                for name in set(map(_variable, call.arguments)) - {None}:
+                    self.readers.setdefault((scope, name), []).append(call)
+            if call.name in STARTS_WORK:
+                self.started |= {(scope, STARTS_WORK[call.name], r) for r in (call.receiver, None)}
+            if call.name in WORK_STEPS:
+                self.first_work.setdefault((scope, WORK_STEPS[call.name], call.receiver), call)
             if call.receiver:
                 self.by_receiver.setdefault((scope, call.receiver), []).append(call)
             if call.target:
                 self.by_target.setdefault((scope, call.target), []).append(call)
             if call.name in CTX_CREATORS:
                 self.contexts.setdefault(scope, []).append(call)
+            if call.name in KEY_MAKERS and len(call.arguments) > 1:
+                made = _variable(call.arguments[-1 if call.name == "EVP_PKEY_generate" else 1])
+                self.made_keys.setdefault((scope, made), []).append(call)
 
     def run(self) -> list[CryptoFinding]:
         for call in self.calls:
@@ -631,19 +795,26 @@ class _Analyser:
             elif name == "EVP_PKEY_Q_keygen":
                 self._quick_keygen(call)
             elif name in RAW_KEY_LOADERS:
-                found = self._algorithm(call, RAW_KEY_LOADERS[name])
-                if found:
-                    self._report(call, found, LOAD)
+                self._raw_key(call)
+            elif name in STEPS_WITHOUT_CREATOR:
+                self._loose_step(call)
             elif name in CTX_OPERATIONS:
-                self._context_operation(call)
+                self._context_operation(call, CTX_OPERATIONS[name])
             elif name in KEY_OPERATIONS:
                 self._key_operation(call)
+            elif name in WORK_STEPS:
+                self._work_step(call)
+            elif name in GROUP_SETTERS:
+                self._groups(call)
+            elif name in RSA_PADDING_SHOWS_RSA:
+                self._padded(call)
 
         for node, text in self.file.strings:
             key = find_private_key(text)
             if key:
+                kind = "encrypted " if key.primitive == UNKNOWN_ALGORITHM else key.primitive + " "
                 self._add(node, key.primitive, "PEM", None, key.curve,
-                          f"{key.primitive} private key in a string",
+                          f"{kind}private key in a string",
                           "hardcoded_key", key.purpose)
 
         self.findings.sort(key=lambda f: (f.line, f.column))
@@ -727,37 +898,184 @@ class _Analyser:
         return None
 
     def _algorithm(self, call: _Call, position: int) -> Optional[Algorithm]:
-        """The algorithm in EVP_PKEY_RSA, NID_X25519 or "RSA"."""
+        """
+        The algorithm in EVP_PKEY_RSA, NID_X25519, GNUTLS_PK_RSA or "RSA".
+        NOT_VULNERABLE for something else, None if the code does not show it.
+        """
         if position >= len(call.arguments):
             return None
-        value = self._resolve(call.arguments[position], call.scope)
-        if not isinstance(value, tuple):
-            return None
-        kind, text = value
-        if kind == "name":
-            prefix = next((p for p in ("EVP_PKEY_", "NID_") if text.startswith(p)), None)
-            if prefix is None:
-                return None
-            text = text[len(prefix):]
-        return ALGORITHMS.get(text.upper())
+        return self._algorithm_of(call.arguments[position], call.scope,
+                                  RULES.get(call.name, Rule("", "")).library)
 
-    # ---- calls whose name says the algorithm
+    def _algorithm_of(self, node, scope: _Scope, library: str = "OpenSSL",
+                      depth: int = 0) -> Optional[Algorithm]:
+        value = self._resolve(node, scope)
+        if isinstance(value, tuple):
+            kind, text = value
+            if library != "OpenSSL":
+                # A lower-case name is a variable that comes from elsewhere.
+                return algorithm_in(text) if text == text.upper() or kind == "string" else None
+            if kind == "name":
+                prefix = next((p for p in ("EVP_PKEY_", "NID_") if text.startswith(p)), None)
+                if prefix is None:
+                    return None
+                text = text[len(prefix):]
+            return ALGORITHMS.get(text.upper(), NOT_VULNERABLE)
+
+        # Not one value.  All the possible ones may still be the same algorithm.
+        node = _unwrap(node)
+        if node is None or depth > 2:
+            return None
+        if node.type == "conditional_expression":
+            options = [node.child_by_field_name("consequence"),
+                       node.child_by_field_name("alternative")]
+        elif node.type == "identifier":
+            options = scope.names.get(_text(node), ())
+        else:
+            return None
+        found = {option and self._algorithm_of(option, scope, library, depth + 1)
+                 for option in options}
+        if not found or None in found or NOT_VULNERABLE in found:
+            return None
+        return _same_primitive(found)
+
+    # ---- calls whose name says what they do
 
     def _named(self, call: _Call, rule: Rule):
-        if call.name.startswith("d2i_PrivateKey"):      # the type may be given
-            found = self._algorithm(call, 0)
-            if found:
-                self._report(call, found, LOAD)
+        if rule.library != "OpenSSL" and call.name in self.file.defined:
+            return          # the project's own function with the same name
+        size, curve = self._integer(call, rule.size_arg), self._curve(call, rule.curve_arg)
+        primitive, purpose = rule.primitive, rule.purpose
+        curve = curve or rule.curve
+
+        if rule.key_arg is not None and (
+                rule.key_arg >= len(call.arguments) or _is_null(call.arguments[rule.key_arg])):
+            return          # SSL_CTX_set_tmp_dh(ctx, NULL) removes a key
+
+        if primitive == UNKNOWN_ALGORITHM or rule.only_if_known:
+            found = self._algorithm_for(call, rule)
+            if found == NOT_VULNERABLE or (found is None and rule.only_if_known):
                 return
-        self._add(call.node, rule.primitive, "OpenSSL",
-                  self._integer(call, rule.size_arg),
-                  self._curve(call, rule.curve_arg),
-                  f"{call.name}(...)", rule.usage, rule.purpose)
+            if found is None and (
+                    rule.library == "PKCS#11" and self._other_purpose(call)
+                    or any(POST_QUANTUM.search(_text(a)[:MAX_NAME_BYTES]) for a in call.arguments)):
+                return
+            if found:
+                primitive, curve = found.primitive, curve or found.curve
+                size = size or found.size
+                if purpose == UNKNOWN:
+                    purpose = found.purpose
+            elif "Parameters" in call.name and self._called(
+                    call, "SSL_CTX_set_tmp_dh", "SSL_CTX_set0_tmp_dh_pkey", "SSL_set0_tmp_dh_pkey"):
+                primitive, purpose = "DH", KEM
+        if call.name in ("->C_Sign", "->C_Verify") and self._called(call, call.name + "Init"):
+            return          # reported where the operation starts
+        if rule.usage == LOAD and COPIES.search(call.scope.title):
+            return
+        usage = rule.usage
+        if usage == ENC and primitive in ("ECC", "DH"):
+            usage = KEX     # gcry_pk_encrypt(point, scalar, key) is how ECDH is done there
+        if call.name == "DH_new_by_nid":
+            size = self._group_size(call)
+        self._add(call.node, primitive, rule.library, size, curve,
+                  f"{call.name.removeprefix('->')}(...)", usage, purpose)
+
+    def _called(self, call: _Call, *names: str) -> list[_Call]:
+        """Calls to these functions in the same function as `call`."""
+        return [c for name in names for c in self.by_name.get((id(call.scope), name), ())]
+
+    def _algorithm_for(self, call: _Call, rule: Rule) -> Optional[Algorithm]:
+        """Look for the algorithm of a call that can work with several."""
+        if rule.algorithm_arg is not None:
+            found = self._algorithm(call, rule.algorithm_arg)
+            if found:
+                return found
+        if rule.key_arg is not None:
+            return self._key_algorithm(call.scope, _variable(call.arguments[rule.key_arg]))
+        if call.name in SETUP:
+            shared, earlier, position = SETUP[call.name]
+            if shared < len(call.arguments):
+                variable = _variable(call.arguments[shared])
+                found = {self._algorithm_of(c.arguments[position], c.scope, "any")
+                         for c in self._called(call, earlier)
+                         if position < len(c.arguments)
+                         and variable and variable in (c.receiver, c.target)}
+                return _same_primitive(found) if found and None not in found else None
+        if rule.library == "libgcrypt":
+            return self._gcrypt_key(call)
+        if rule.library == "PKCS#11":
+            return self._mechanism(call)
+        return None
+
+    def _gcrypt_key(self, call: _Call) -> Optional[Algorithm]:
+        def described(c: _Call, pattern):
+            for argument in c.arguments[1:4]:
+                value = self._resolve(argument, c.scope)
+                if isinstance(value, tuple) and value[0] == "string":
+                    match = pattern.search(value[1])
+                    if match:
+                        return algorithm_in(match.group(1))
+            return None
+
+        if call.name.startswith("gcry_sexp"):
+            return described(call, GCRYPT_KEY)
+        scope = id(call.scope)
+        if scope not in self.described:
+            found = {described(c, GCRYPT_ANY) for c in self._called(
+                call, "gcry_sexp_build", "gcry_sexp_sscan", "gcry_sexp_new")} - {None}
+            self.described[scope] = _same_primitive(found) if found else None
+        return self.described[scope]
+
+    def _mechanism(self, call: _Call) -> Optional[Algorithm]:
+        """PKCS#11: CK_MECHANISM m = {CKM_RSA_PKCS, ...} or m.mechanism = CKM_..."""
+        name = _variable(call.arguments[1]) if len(call.arguments) > 1 else None
+        if name is None:
+            return None
+        # `= {CKM_RSA_PKCS, NULL, 0}` is recorded as its first value.  An empty
+        # start such as {0} says nothing: the field is filled later.
+        names = call.scope.names
+        values = [v for v in names.get(name, ()) if v is not None and not _is_null(v)]
+        for field in (f"{name}.mechanism", f"{name}->mechanism"):
+            values += names.get(field, ())
+        found = {value and self._algorithm_of(value, call.scope, "PKCS#11") for value in values}
+        return _same_primitive(found) if found and None not in found else None
+
+    def _group_size(self, call: _Call) -> Optional[int]:
+        """The size in NID_ffdhe2048 or NID_modp_2048."""
+        value = self._resolve(call.arguments[0], call.scope) if call.arguments else None
+        size = re.search(r"(?:ffdhe|modp_)(\d+)$", value[1]) if isinstance(value, tuple) else None
+        return int(size.group(1)) if size else None
+
+    def _groups(self, call: _Call):
+        """TLS key exchange groups.  Groups with ML-KEM are already safe."""
+        value = self._resolve(call.arguments[1], call.scope) if len(call.arguments) > 1 else None
+        if not (isinstance(value, tuple) and value[0] == "string"):
+            self._add(call.node, UNKNOWN_ALGORITHM, "OpenSSL", None, None,
+                      f"{call.name}(...)", KEX, KEM)
+            return
+        groups = [g.strip("*?- ") for g in re.split(r"[:/]", value[1]) if g.strip("*?- ")]
+        classical = [g for g in groups if "MLKEM" not in g.upper()]
+        if classical:
+            finite = all(g.lower().startswith("ffdhe") for g in classical)
+            self._add(call.node, "DH" if finite else "ECC", "OpenSSL", None,
+                      None if finite else ":".join(classical)[:80], f"{call.name}(...)", KEX, KEM)
+
+    def _padded(self, call: _Call):
+        """BCryptEncrypt and its relatives, when asked for RSA padding."""
+        position = RSA_PADDING_SHOWS_RSA[call.name]
+        if position < len(call.arguments) and re.search(
+                r"PAD_(?:PKCS1|OAEP)|PADDING_OAEP", _text(call.arguments[position])[:200]):
+            self._add(call.node, "RSA", "Windows", None, None, f"{call.name}(...)", ENC, KEM)
 
     def _curve_key(self, call: _Call):
         """EC_KEY_new_by_curve_name: a new key, or room for a loaded one?"""
         later = {c.name for c in self._later_calls(call, CURVE_CREATORS)}
-        loads = later & EC_KEY_SETTERS and "EC_KEY_generate_key" not in later
+        # The key may also be filled by the project's own reading function.
+        readers = self.readers.get((id(call.scope), call.target), ()) if call.target else ()
+        later |= {c.name for c in readers[-1:] if c.start > call.start}
+        loads = "EC_KEY_generate_key" not in later and any(
+            name in EC_KEY_SETTERS or READS_KEY.search(name)
+            and not name.startswith(("EC_", "EVP_", "SSL_", "BN_")) for name in later)
         self._add(call.node, "ECC", "OpenSSL", None,
                   self._curve(call, CURVE_CREATORS[call.name]),
                   f"{call.name}(...)", LOAD if loads else GEN, UNKNOWN)
@@ -776,8 +1094,8 @@ class _Analyser:
                   GEN if call.name == "EC_KEY_generate_key" else LOAD, UNKNOWN)
 
     def _quick_keygen(self, call: _Call):
-        found = self._algorithm(call, 2)
-        if found:
+        found = self._algorithm(call, 2) or Algorithm(UNKNOWN_ALGORITHM, None, UNKNOWN)
+        if found != NOT_VULNERABLE:
             size = self._integer(call, 3) if found.primitive == "RSA" else None
             curve = self._curve(call, 3) if found.primitive == "ECC" else None
             self._report(call, found, GEN, size, curve)
@@ -806,21 +1124,78 @@ class _Analyser:
 
     def _context(self, call: _Call):
         found = self._algorithm(call, CTX_CREATORS[call.name])
-        if not found:
+        if found == NOT_VULNERABLE:
             return
         later = self._later_calls(call, CTX_CREATORS)
         names = {c.name for c in later}
-        usage = next((u for u, steps in CTX_USAGE if names & steps), GEN)
+        usage = next((u for u, steps in CTX_USAGE if names & steps), None)
+        if found is None:
+            found = self._from_settings(later)
+            if found is None:
+                if usage is None or self._other_purpose(call):
+                    return      # an operation on it is reported by itself
+                found = Algorithm(UNKNOWN_ALGORITHM, None, UNKNOWN)
+        if usage != LOAD and not names & {"EVP_PKEY_keygen_init", "EVP_PKEY_keygen"} and (
+                self._called(call, "EVP_PKEY_set1_encoded_public_key",
+                             "EVP_PKEY_set1_tls_encodedpoint")):
+            usage = LOAD        # an empty key on this curve, filled with a received one
 
         sizes = {self._integer(c, 1) for c in later
                  if SIZE_SETTERS.get(c.name) == found.primitive}
         curves = {self._curve(c, 1) for c in later
                   if found.primitive == "ECC" and c.name in CURVE_SETTERS}
-        self._report(call, found, usage,
+        self._report(call, found, usage or GEN,
                      sizes.pop() if len(sizes) == 1 else None,
                      curves.pop() if len(curves) == 1 else None)
 
-    # ---- operations: reported only when the key's algorithm is known
+    @staticmethod
+    def _from_settings(calls) -> Optional[Algorithm]:
+        """Asking for an RSA key size shows that the context is for RSA."""
+        found = {SIZE_SETTERS.get(c.name) or ("ECC" if c.name in CURVE_SETTERS else None)
+                 for c in calls} - {None}
+        if len(found) != 1:
+            return None
+        primitive = found.pop()
+        return ALGORITHMS["EC" if primitive == "ECC" else primitive]
+
+    def _loose_step(self, call: _Call):
+        """
+        Generating or filling a key with a context that was not created by
+        name in this function.  Several steps on one context are one finding.
+        """
+        key = (id(call.scope), call.receiver)
+        usage = STEPS_WITHOUT_CREATOR[call.name]
+        creators = self.by_target.get(key, ())
+        steps = [c for c in self.by_receiver.get(key, ())
+                 if STEPS_WITHOUT_CREATOR.get(c.name) == usage]
+        if (any(c.name in CTX_CREATORS for c in creators) or (steps and steps[0] is not call)
+                or (not call.receiver and self.contexts.get(id(call.scope)))):
+            return
+        settings = self.by_receiver.get(key, ())
+        found = self._from_settings(settings) or self._context_algorithm(call)
+        if found == NOT_VULNERABLE or (found is None and self._other_purpose(call)):
+            return
+        found = found or Algorithm(UNKNOWN_ALGORITHM, None, UNKNOWN)
+        sizes = {self._integer(c, 1) for c in settings
+                 if SIZE_SETTERS.get(c.name) == found.primitive}
+        curves = {self._curve(c, 1) for c in settings
+                  if found.primitive == "ECC" and c.name in CURVE_SETTERS}
+        self._report(call, found, usage, sizes.pop() if len(sizes) == 1 else None,
+                     curves.pop() if len(curves) == 1 else None)
+
+    def _raw_key(self, call: _Call):
+        found = self._algorithm(call, RAW_KEY_LOADERS[call.name])
+        if found is None and not self._other_purpose(call):
+            found = Algorithm(UNKNOWN_ALGORITHM, None, UNKNOWN)
+        if found and found != NOT_VULNERABLE:
+            self._report(call, found, LOAD)
+
+    def _other_purpose(self, call: _Call, key: Optional[str] = None) -> bool:
+        """The names around a call show that it is for HMAC, HKDF or ML-KEM."""
+        names = (call.scope.title, key or "", call.receiver or "", call.target or "")
+        return id(call.scope) in self.for_other_things or any(map(OTHER_PURPOSE.search, names))
+
+    # ---- operations on a key
 
     def _key_algorithm(self, scope: _Scope,
                        variable: Optional[str]) -> Optional[Algorithm]:
@@ -846,12 +1221,25 @@ class _Analyser:
                 found.add(made)
             elif call.name in RAW_KEY_LOADERS:
                 found.add(self._algorithm(call, RAW_KEY_LOADERS[call.name]))
+            elif call.name in MAC_KEYS:
+                found.add(NOT_VULNERABLE)
+            elif rule and rule.usage == LOAD and rule.algorithm_arg is not None:
+                found.add(self._algorithm(call, rule.algorithm_arg))
             elif call.name != "EVP_PKEY_new":
                 found.add(None)                     # could be anything
+        for call in self.made_keys.get((id(scope), variable), ()):
+            found.add(self._made_by(call))
         for call in self.by_receiver.get((id(scope), variable), ()):
             if call.name in KEY_WRAPPERS:
                 found.add(KEY_WRAPPERS[call.name])
         return self._agree(found, scope, variable)
+
+    def _made_by(self, call: _Call) -> Optional[Algorithm]:
+        """The algorithm of the context that EVP_PKEY_keygen(ctx, &key) uses."""
+        found = {self._algorithm(c, CTX_CREATORS[c.name])
+                 for c in self.by_target.get((id(call.scope), call.receiver), ())
+                 if c.name in CTX_CREATORS}
+        return found.pop() if len(found) == 1 else None
 
     def _agree(self, found: set, scope: _Scope, variable: str) -> Optional[Algorithm]:
         """
@@ -866,36 +1254,60 @@ class _Analyser:
             found = {made and made._replace(size=None) for made in found}
         return found.pop() if len(found) == 1 else None
 
-    def _context_operation(self, call: _Call):
+    def _context_operation(self, call: _Call, usage: str):
+        self._operation(call, self._context_algorithm(call), usage)
+
+    def _context_algorithm(self, call: _Call) -> Optional[Algorithm]:
         key = (id(call.scope), call.receiver)
         if key not in self.context_algorithms:
-            self.context_algorithms[key] = self._find_context_algorithm(call.scope, key)
-        self._operation(call, self.context_algorithms[key], CTX_OPERATIONS[call.name])
+            self.context_algorithms[key] = self._find_context_algorithm(call, key)
+        return self.context_algorithms[key]
 
-    def _find_context_algorithm(self, scope: _Scope, key: tuple) -> Optional[Algorithm]:
+    def _find_context_algorithm(self, call: _Call, key: tuple) -> Optional[Algorithm]:
         found = set()
         for creator in self.by_target.get(key, ()):
             if creator.name in CTX_FROM_KEY:
                 position = CTX_FROM_KEY[creator.name]
                 if position < len(creator.arguments):
                     found.add(self._key_algorithm(
-                        scope, _variable(creator.arguments[position])))
+                        call.scope, _variable(creator.arguments[position])))
+            elif creator.name in CTX_CREATORS:
+                if self._algorithm(creator, CTX_CREATORS[creator.name]):
+                    return NOT_VULNERABLE       # or already reported at its creation
+                found.add(None)
             else:
-                return None     # created by name (already reported) or unknown
-        algorithm = self._agree(found, scope, key[1])
+                found.add(None)
+        algorithm = self._agree(found, call.scope, key[1]) if key[1] else None
         if algorithm is None and any(
-                c.name in RSA_ONLY_SETTINGS for c in self.by_receiver.get(key, ())):
+                c.name in RSA_ONLY_SETTINGS and not _inside_branch(c.node, call.node)
+                for c in self.by_receiver.get(key, ())):
             algorithm = ALGORITHMS["RSA"]
         return algorithm
 
     def _key_operation(self, call: _Call):
         position = KEY_OPERATIONS[call.name]
-        if position < len(call.arguments):
-            self._operation(call, self._key_algorithm(
-                call.scope, _variable(call.arguments[position])), SIGN)
+        if position >= len(call.arguments) or _is_null(call.arguments[position]):
+            return
+        key = _variable(call.arguments[position])
+        self._operation(call, self._key_algorithm(call.scope, key), SIGN, key)
 
-    def _operation(self, call: _Call, algorithm: Optional[Algorithm], usage: str):
-        if algorithm and usage in POSSIBLE_USAGES[algorithm.primitive]:
+    def _work_step(self, call: _Call):
+        """EVP_PKEY_sign(ctx, ...) where another function started the operation."""
+        usage = WORK_STEPS[call.name]
+        key = (id(call.scope), usage, call.receiver)
+        # Asking for the length comes first; only one of the two calls counts.
+        if key not in self.started and self.first_work[key] is call:
+            digest = call.name.startswith("EVP_Digest")
+            self._operation(call, None if digest else self._context_algorithm(call), usage)
+
+    def _operation(self, call: _Call, algorithm: Optional[Algorithm], usage: str,
+                   key: Optional[str] = None):
+        if algorithm is None:
+            if self._other_purpose(call, key):
+                return
+            # Only RSA keys can encrypt.
+            algorithm = Algorithm("RSA" if usage == ENC else UNKNOWN_ALGORITHM, None, UNKNOWN)
+        if algorithm != NOT_VULNERABLE and usage in POSSIBLE_USAGES[algorithm.primitive]:
             self._report(call, algorithm._replace(purpose=PURPOSE_OF_USAGE[usage]), usage)
 
     # ---- reporting
@@ -903,7 +1315,8 @@ class _Analyser:
     def _report(self, call: _Call, algorithm: Algorithm, usage: str,
                 key_size: Optional[int] = None, curve: Optional[str] = None):
         detail = "..."
-        if call.name in CTX_CREATORS or call.name in RAW_KEY_LOADERS:
+        if (algorithm.primitive != UNKNOWN_ALGORITHM
+                and (call.name in CTX_CREATORS or call.name in RAW_KEY_LOADERS)):
             names = {"ECC": "EC"}
             detail = "EVP_PKEY_" + (algorithm.curve or names.get(
                 algorithm.primitive, algorithm.primitive)).upper()
@@ -928,14 +1341,50 @@ class _Analyser:
 # Entry point
 # ----------------------------------------------------------------------
 
+def _starting_points(text: str) -> list[int]:
+    """Where the names in STARTING_POINTS and pasted keys are."""
+    found = []
+    for keyword in KEYWORDS:
+        at = text.find(keyword)
+        while at != -1:
+            while at and (text[at - 1].isalnum() or text[at - 1] == "_"):
+                at -= 1                         # back to the start of the word
+            word = WORD.match(text, at)
+            name = word.group()
+            if name in STARTING_POINTS or name.removeprefix("wolfSSL_") in STARTING_POINTS:
+                found.append(at)
+            at = text.find(keyword, word.end())
+    at = text.find("PRIVATE KEY")
+    while at != -1:
+        found.append(at)
+        at = text.find("PRIVATE KEY", at + 1)
+    return found
+
+
+def _starts(text: str, source: bytes) -> list[int]:
+    """
+    Byte positions of the starting points.  A #define counts as well: it can
+    hold a key size, and one inside a function is valid for the whole file.
+    """
+    found = _starting_points(text)
+    found += [m.start() for m in re.finditer(r"#[ \t]*define\b", text)]
+    if not source.isascii():        # characters before a position, in bytes
+        last = size = 0
+        for i, at in enumerate(sorted(found)):
+            size += len(text[last:at].encode("utf-8", "replace"))
+            found[i], last = size, at
+    return sorted(found)
+
+
 def scan_cpp_ast(source_code: str, filename: str = "submitted.cpp") -> list[CryptoFinding]:
     """Scan C or C++ text.  Files named *.c use the C grammar."""
 
-    if not WORTH_PARSING.search(source_code):
+    if not _starting_points(source_code):
         return []
 
     text = blank_disabled_code(source_code)
     source = text.encode("utf-8", "replace")
     parser = Parser(_language("c" if filename.lower().endswith(".c") else "cpp"))
     tree = parser.parse(source)
-    return _Analyser(_Collector(tree.root_node), filename, source).run()
+    collected = _Collector(tree.root_node, _starts(text, source))
+    return _Analyser(collected, filename, source).run()

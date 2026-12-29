@@ -1,6 +1,6 @@
 {
   "cbom_version": "1.1",
-  "generated_at": "2026-12-21T16:39:34.182584+00:00",
+  "generated_at": "2026-12-22T20:09:59.938489+00:00",
   "summary": {
     "total_findings": 3,
     "quantum_vulnerable": 3,
@@ -99,5 +99,9 @@
       "calculated_risk_score": 6.5,
       "recommended_pqc_replacement": "Review: ML-KEM-768 (FIPS 203) for key establishment, ML-DSA-65 (FIPS 204) for signatures"
     }
-  ]
+  ],
+  "scanned": {
+    "files": 1,
+    "lines": 14
+  }
 }

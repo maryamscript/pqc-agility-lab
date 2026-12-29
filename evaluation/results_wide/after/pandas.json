@@ -1,0 +1,25 @@
+{
+ "version": "after",
+ "repo": "pandas",
+ "commit": "618119b7d00fe2c4e6252c4fe4950bddf5eed6c7",
+ "checked_files": 1577,
+ "checked_lines": 777890,
+ "files": 1577,
+ "files_by_language": {
+  "python": 1557,
+  "cpp": 20
+ },
+ "lines": 777890,
+ "lines_by_language": {
+  "python": 772612,
+  "cpp": 5278
+ },
+ "skipped": [],
+ "times": [
+  2.0369495999912033
+ ],
+ "cpu": [
+  1.890625
+ ],
+ "findings": []
+}

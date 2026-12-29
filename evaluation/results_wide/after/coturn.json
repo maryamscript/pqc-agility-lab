@@ -1,0 +1,122 @@
+{
+ "version": "after",
+ "repo": "coturn",
+ "commit": "ccfeaa5defcea78f1027420927c3f74a34e5fdf5",
+ "checked_files": 148,
+ "checked_lines": 76755,
+ "files": 148,
+ "files_by_language": {
+  "python": 7,
+  "cpp": 141
+ },
+ "lines": 76755,
+ "lines_by_language": {
+  "python": 1631,
+  "cpp": 75124
+ },
+ "skipped": [],
+ "times": [
+  0.395341900002677
+ ],
+ "cpu": [
+  0.359375
+ ],
+ "findings": [
+  {
+   "file": "src/apps/relay/mainrelay.c",
+   "line": 4220,
+   "column": 23,
+   "primitive": "DH",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "EVP_PKEY_CTX_new_from_name(EVP_PKEY_DH)",
+   "usage": "key_loading",
+   "purpose": "key_establishment"
+  },
+  {
+   "file": "src/apps/relay/mainrelay.c",
+   "line": 4265,
+   "column": 23,
+   "primitive": "DH",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "EVP_PKEY_CTX_new_from_name(EVP_PKEY_DH)",
+   "usage": "key_loading",
+   "purpose": "key_establishment"
+  },
+  {
+   "file": "src/apps/relay/mainrelay.c",
+   "line": 4319,
+   "column": 23,
+   "primitive": "DH",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "EVP_PKEY_CTX_new_from_name(EVP_PKEY_DH)",
+   "usage": "key_loading",
+   "purpose": "key_establishment"
+  },
+  {
+   "file": "src/apps/relay/mainrelay.c",
+   "line": 4410,
+   "column": 7,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_PrivateKey_file(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/apps/relay/mainrelay.c",
+   "line": 4464,
+   "column": 12,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_set1_groups_list(...)",
+   "usage": "key_exchange",
+   "purpose": "key_establishment"
+  },
+  {
+   "file": "src/apps/relay/mainrelay.c",
+   "line": 4488,
+   "column": 15,
+   "primitive": "DH",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "OSSL_DECODER_from_fp(...)",
+   "usage": "key_loading",
+   "purpose": "key_establishment"
+  },
+  {
+   "file": "src/apps/relay/mainrelay.c",
+   "line": 4514,
+   "column": 15,
+   "primitive": "DH",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_set0_tmp_dh_pkey(...)",
+   "usage": "key_exchange",
+   "purpose": "key_establishment"
+  },
+  {
+   "file": "src/apps/uclient/mainuclient.c",
+   "line": 669,
+   "column": 11,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_PrivateKey_file(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  }
+ ]
+}

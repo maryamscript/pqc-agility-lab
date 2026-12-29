@@ -1,0 +1,165 @@
+{
+ "version": "before",
+ "repo": "lighttpd",
+ "commit": "2ddc51389a139d2b08daf310596c951c1d53dc8d",
+ "files": 197,
+ "files_by_language": {
+  "python": 0,
+  "cpp": 197
+ },
+ "lines": 137880,
+ "lines_by_language": {
+  "python": 0,
+  "cpp": 137880
+ },
+ "skipped": [],
+ "times": [
+  1.6750783999887062
+ ],
+ "findings": [
+  {
+   "file": "src/mod_boringssl.c",
+   "line": 608,
+   "column": 15,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "d2i_AutoPrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/mod_boringssl.c",
+   "line": 620,
+   "column": 20,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "d2i_AutoPrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/mod_boringssl.c",
+   "line": 970,
+   "column": 25,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "d2i_AutoPrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/mod_openssl.c",
+   "line": 406,
+   "column": 13,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/mod_openssl.c",
+   "line": 443,
+   "column": 13,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_use_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/mod_openssl.c",
+   "line": 929,
+   "column": 29,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "d2i_AutoPrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/mod_openssl.c",
+   "line": 2536,
+   "column": 12,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "PEM_read_bio_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/mod_openssl.c",
+   "line": 2537,
+   "column": 12,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "d2i_PrivateKey_bio(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/mod_openssl.c",
+   "line": 3149,
+   "column": 17,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_use_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/mod_openssl.c",
+   "line": 3440,
+   "column": 13,
+   "primitive": "DH",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "PEM_read_bio_DHparams(...)",
+   "usage": "key_loading",
+   "purpose": "key_establishment"
+  },
+  {
+   "file": "src/mod_openssl.c",
+   "line": 3598,
+   "column": 15,
+   "primitive": "ECC",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "EC_KEY_new_by_curve_name(...)",
+   "usage": "key_generation",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/mod_wolfssl.c",
+   "line": 2388,
+   "column": 30,
+   "primitive": "ECC",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "EC_KEY_new_by_curve_name(...)",
+   "usage": "key_generation",
+   "purpose": "unknown"
+  }
+ ]
+}

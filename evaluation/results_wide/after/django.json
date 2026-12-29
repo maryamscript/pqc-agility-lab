@@ -1,0 +1,38 @@
+{
+ "version": "after",
+ "repo": "django",
+ "commit": "bb4be85f88aa6535bcebf2cf2f7ea5661d8b45b5",
+ "checked_files": 2942,
+ "checked_lines": 533905,
+ "files": 2942,
+ "files_by_language": {
+  "python": 2942,
+  "cpp": 0
+ },
+ "lines": 533905,
+ "lines_by_language": {
+  "python": 533905,
+  "cpp": 0
+ },
+ "skipped": [],
+ "times": [
+  3.5558262999984436
+ ],
+ "cpu": [
+  3.328125
+ ],
+ "findings": [
+  {
+   "file": "django/core/mail/backends/smtp.py",
+   "line": 109,
+   "column": 12,
+   "primitive": "UNKNOWN",
+   "library": "ssl",
+   "key_size": null,
+   "curve": null,
+   "evidence": ".load_cert_chain(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "version": "after",
+ "repo": "postgres",
+ "commit": "33d630d50b41ba2ce75422682aba3a047891307f",
+ "checked_files": 2575,
+ "checked_lines": 1820936,
+ "files": 2575,
+ "files_by_language": {
+  "python": 6,
+  "cpp": 2569
+ },
+ "lines": 1820936,
+ "lines_by_language": {
+  "python": 1459,
+  "cpp": 1819477
+ },
+ "skipped": [],
+ "times": [
+  4.088182599996799
+ ],
+ "cpu": [
+  3.75
+ ],
+ "findings": [
+  {
+   "file": "contrib/pgcrypto/scripts/pgp_session_data.py",
+   "line": 54,
+   "column": 10,
+   "primitive": "RSA",
+   "library": "PyCryptodome",
+   "key_size": null,
+   "curve": null,
+   "evidence": "RSA.generate(...)",
+   "usage": "key_generation",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/backend/libpq/be-secure-openssl.c",
+   "line": 763,
+   "column": 5,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_PrivateKey_file(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/backend/libpq/be-secure-openssl.c",
+   "line": 1546,
+   "column": 6,
+   "primitive": "DH",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "PEM_read_DHparams(...)",
+   "usage": "key_loading",
+   "purpose": "key_establishment"
+  },
+  {
+   "file": "src/backend/libpq/be-secure-openssl.c",
+   "line": 1880,
+   "column": 6,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_use_cert_and_key(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/backend/libpq/be-secure-openssl.c",
+   "line": 2126,
+   "column": 6,
+   "primitive": "DH",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_set_tmp_dh(...)",
+   "usage": "key_exchange",
+   "purpose": "key_establishment"
+  },
+  {
+   "file": "src/backend/libpq/be-secure-openssl.c",
+   "line": 2142,
+   "column": 6,
+   "primitive": "DH",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_set_dh_auto(...)",
+   "usage": "key_exchange",
+   "purpose": "key_establishment"
+  },
+  {
+   "file": "src/backend/libpq/be-secure-openssl.c",
+   "line": 2163,
+   "column": 5,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_set1_groups_list(...)",
+   "usage": "key_exchange",
+   "purpose": "key_establishment"
+  },
+  {
+   "file": "src/interfaces/libpq/fe-secure-openssl.c",
+   "line": 1240,
+   "column": 10,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "ENGINE_load_private_key(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/interfaces/libpq/fe-secure-openssl.c",
+   "line": 1255,
+   "column": 7,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_use_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/interfaces/libpq/fe-secure-openssl.c",
+   "line": 1346,
+   "column": 6,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_use_PrivateKey_file(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/interfaces/libpq/fe-secure-openssl.c",
+   "line": 1362,
+   "column": 7,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_use_PrivateKey_file(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/test/modules/oauth_validator/t/oauth_server.py",
+   "line": 428,
+   "column": 4,
+   "primitive": "UNKNOWN",
+   "library": "ssl",
+   "key_size": null,
+   "curve": null,
+   "evidence": ".load_cert_chain(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  }
+ ]
+}

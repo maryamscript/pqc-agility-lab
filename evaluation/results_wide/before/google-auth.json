@@ -1,0 +1,189 @@
+{
+ "version": "before",
+ "repo": "google-auth",
+ "commit": "2ea24b03436765fa3cf279ce148482ff6332136b",
+ "files": 192,
+ "files_by_language": {
+  "python": 192,
+  "cpp": 0
+ },
+ "lines": 58386,
+ "lines_by_language": {
+  "python": 58386,
+  "cpp": 0
+ },
+ "skipped": [],
+ "times": [
+  1.755582099998719
+ ],
+ "findings": [
+  {
+   "file": "google/auth/crypt/_cryptography_rsa.py",
+   "line": 54,
+   "column": 12,
+   "primitive": "RSA",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": ".verify(padding.PKCS1v15(...))",
+   "usage": "signing",
+   "purpose": "signature"
+  },
+  {
+   "file": "google/auth/crypt/_cryptography_rsa.py",
+   "line": 83,
+   "column": 21,
+   "primitive": "UNKNOWN",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": "load_pem_public_key(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "google/auth/crypt/_cryptography_rsa.py",
+   "line": 112,
+   "column": 15,
+   "primitive": "RSA",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": ".sign(padding.PKCS1v15(...))",
+   "usage": "signing",
+   "purpose": "signature"
+  },
+  {
+   "file": "google/auth/crypt/_cryptography_rsa.py",
+   "line": 133,
+   "column": 22,
+   "primitive": "UNKNOWN",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": "load_pem_private_key(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "google/auth/crypt/_cryptography_rsa.py",
+   "line": 150,
+   "column": 24,
+   "primitive": "UNKNOWN",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": "load_pem_private_key(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "google/auth/crypt/es.py",
+   "line": 98,
+   "column": 12,
+   "primitive": "ECC",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": ".verify(ec.ECDSA(...))",
+   "usage": "signing",
+   "purpose": "signature"
+  },
+  {
+   "file": "google/auth/crypt/es.py",
+   "line": 127,
+   "column": 21,
+   "primitive": "ECC",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": "load_pem_public_key(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "google/auth/crypt/es.py",
+   "line": 170,
+   "column": 25,
+   "primitive": "ECC",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": ".sign(ec.ECDSA(...))",
+   "usage": "signing",
+   "purpose": "signature"
+  },
+  {
+   "file": "google/auth/crypt/es.py",
+   "line": 199,
+   "column": 22,
+   "primitive": "ECC",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": "load_pem_private_key(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "google/auth/crypt/es.py",
+   "line": 220,
+   "column": 24,
+   "primitive": "UNKNOWN",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": "load_pem_private_key(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "tests/crypt/test_rsa.py",
+   "line": 45,
+   "column": 11,
+   "primitive": "UNKNOWN",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": "load_pem_private_key(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "tests/crypt/test_rsa.py",
+   "line": 57,
+   "column": 11,
+   "primitive": "UNKNOWN",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": "load_pem_public_key(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "tests/transport/test__mtls_helper.py",
+   "line": 95,
+   "column": 18,
+   "primitive": "RSA",
+   "library": "PEM",
+   "key_size": null,
+   "curve": null,
+   "evidence": "RSA private key in a string",
+   "usage": "hardcoded_key",
+   "purpose": "unknown"
+  },
+  {
+   "file": "tests/transport/test__mtls_helper.py",
+   "line": 99,
+   "column": 17,
+   "primitive": "ECC",
+   "library": "PEM",
+   "key_size": null,
+   "curve": null,
+   "evidence": "ECC private key in a string",
+   "usage": "hardcoded_key",
+   "purpose": "unknown"
+  }
+ ]
+}

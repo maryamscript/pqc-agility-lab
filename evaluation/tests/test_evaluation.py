@@ -1,10 +1,13 @@
 import csv
+import json
 
 import pytest
 
 import agreement
 import regex_baseline
+import scan_wide
 import score
+import score_wide
 from common import HERE, load_repos, source_files, statement_spans
 from run_scanners import has_known_parameter
 from sample import candidates_in, draw
@@ -132,3 +135,40 @@ def test_agreement_between_two_labelling_passes():
     for bad in (second[:1], second + second[:1], [second[0], {"id": "r1", "label": "sign"}]):
         with pytest.raises(ValueError):
             agreement.pair_up(first, bad)
+
+
+# ------------------------------------------------------------ the 50-project study
+
+def test_no_project_is_used_for_both_improving_and_testing():
+    repos = scan_wide.all_repos()
+    names = [r["name"] for r in repos]
+    assert len(names) == len(set(names)) == 50
+    assert {r["set"] for r in repos} == {"improve", "test"}
+    assert all(len(r["commit"]) == 40 for r in repos)
+
+
+def test_wide_labels_belong_to_the_test_projects_only():
+    test = {r["name"] for r in scan_wide.all_repos() if r["set"] == "test"}
+    files = {p.stem: p for p in (HERE / "labels_wide").glob("*.csv")}
+    assert set(files) == test
+    rows = [row for p in files.values() for row in csv.DictReader(p.open(encoding="utf-8", newline=""))]
+    assert len(rows) == len({r["id"] for r in rows}) == 338
+    assert all(score.final_label(r) in score.LABELS for r in rows)
+
+
+def test_published_scores_follow_from_the_saved_results():
+    labels, scans = score_wide.load()
+    published = json.loads((HERE / "results_wide" / "scores.json").read_text(encoding="utf-8"))["scores"]
+    for scope in score_wide.SCOPES:
+        for version in score_wide.VERSIONS:
+            pairs = [p for repo, rows in labels.items()
+                     for p in score.judge(rows, scans[version, repo]["findings"], scope)]
+            m = published[scope][version]["ALL"]
+            assert score.counts(pairs) == (m["tp"], m["fp"], m["fn"], m["tn"])
+
+
+def test_the_project_list_names_every_project():
+    text = (HERE / "REPOS.md").read_text(encoding="utf-8")
+    summary = json.loads((HERE / "results_wide" / "summary.json").read_text(encoding="utf-8"))
+    assert all(f"| [{r['name']}](" in text and r["commit"] in text for r in scan_wide.all_repos())
+    assert f"{summary['lines']:,} lines of code" in text

@@ -1,0 +1,246 @@
+{
+ "version": "before",
+ "repo": "openvpn",
+ "commit": "730aacbb59552c8e250cae96b8cb503b402f5049",
+ "files": 342,
+ "files_by_language": {
+  "python": 12,
+  "cpp": 330
+ },
+ "lines": 161429,
+ "lines_by_language": {
+  "python": 1751,
+  "cpp": 159678
+ },
+ "skipped": [
+  {
+   "file": "sample/sample-plugins/keying-material-exporter-demo/http-client.py",
+   "reason": "invalid Python at line 16"
+  },
+  {
+   "file": "sample/sample-plugins/keying-material-exporter-demo/http-server.py",
+   "reason": "invalid Python at line 10"
+  }
+ ],
+ "times": [
+  1.5397272000118392
+ ],
+ "findings": [
+  {
+   "file": "src/openvpn/cryptoapi.c",
+   "line": 621,
+   "column": 50,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/openvpn/pkcs11_openssl.c",
+   "line": 346,
+   "column": 9,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/openvpn/ssl_openssl.c",
+   "line": 707,
+   "column": 13,
+   "primitive": "DH",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "PEM_read_bio_DHparams(...)",
+   "usage": "key_loading",
+   "purpose": "key_establishment"
+  },
+  {
+   "file": "src/openvpn/ssl_openssl.c",
+   "line": 763,
+   "column": 44,
+   "primitive": "ECC",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "EC_KEY_new_by_curve_name(...)",
+   "usage": "key_generation",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/openvpn/ssl_openssl.c",
+   "line": 766,
+   "column": 15,
+   "primitive": "ECC",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": "NID_secp384r1",
+   "evidence": "EC_KEY_new_by_curve_name(...)",
+   "usage": "key_generation",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/openvpn/ssl_openssl.c",
+   "line": 859,
+   "column": 11,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "PEM_read_bio_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/openvpn/ssl_openssl.c",
+   "line": 987,
+   "column": 9,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/openvpn/ssl_openssl.c",
+   "line": 1304,
+   "column": 15,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "PEM_read_bio_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/openvpn/ssl_openssl.c",
+   "line": 1312,
+   "column": 18,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/openvpn/ssl_openssl.c",
+   "line": 1576,
+   "column": 4,
+   "primitive": "RSA",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "RSA_set0_key(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/openvpn/ssl_openssl.c",
+   "line": 1586,
+   "column": 9,
+   "primitive": "RSA",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_RSAPrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/openvpn/ssl_openssl.c",
+   "line": 1718,
+   "column": 9,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/openvpn/ssl_openssl.c",
+   "line": 1759,
+   "column": 21,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "tests/unit_tests/openvpn/cert_data.h",
+   "line": 55,
+   "column": 36,
+   "primitive": "ECC",
+   "library": "PEM",
+   "key_size": null,
+   "curve": null,
+   "evidence": "ECC private key in a string",
+   "usage": "hardcoded_key",
+   "purpose": "unknown"
+  },
+  {
+   "file": "tests/unit_tests/openvpn/cert_data.h",
+   "line": 106,
+   "column": 36,
+   "primitive": "RSA",
+   "library": "PEM",
+   "key_size": null,
+   "curve": null,
+   "evidence": "RSA private key in a string",
+   "usage": "hardcoded_key",
+   "purpose": "unknown"
+  },
+  {
+   "file": "tests/unit_tests/openvpn/test_cryptoapi.c",
+   "line": 173,
+   "column": 19,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "PEM_read_bio_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "tests/unit_tests/openvpn/test_provider.c",
+   "line": 113,
+   "column": 21,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "PEM_read_bio_PUBKEY(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "tests/unit_tests/openvpn/test_ssl.c",
+   "line": 128,
+   "column": 4,
+   "primitive": "ECC",
+   "library": "PEM",
+   "key_size": null,
+   "curve": null,
+   "evidence": "ECC private key in a string",
+   "usage": "hardcoded_key",
+   "purpose": "unknown"
+  }
+ ]
+}

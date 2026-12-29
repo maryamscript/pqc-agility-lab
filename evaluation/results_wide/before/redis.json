@@ -1,0 +1,74 @@
+{
+ "version": "before",
+ "repo": "redis",
+ "commit": "a4bb3543834eb6a0625fb77f182d424a7a05c1c0",
+ "files": 908,
+ "files_by_language": {
+  "python": 52,
+  "cpp": 856
+ },
+ "lines": 440954,
+ "lines_by_language": {
+  "python": 6821,
+  "cpp": 434133
+ },
+ "skipped": [
+  {
+   "file": "deps/tre/tests/retest.c",
+   "reason": "not UTF-8 text"
+  }
+ ],
+ "times": [
+  10.179123099995195
+ ],
+ "findings": [
+  {
+   "file": "deps/hiredis/ssl.c",
+   "line": 330,
+   "column": 13,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_PrivateKey_file(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/cli_common.c",
+   "line": 162,
+   "column": 27,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_PrivateKey_file(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/tls.c",
+   "line": 258,
+   "column": 8,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_PrivateKey_file(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/tls.c",
+   "line": 451,
+   "column": 17,
+   "primitive": "DH",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "PEM_read_DHparams(...)",
+   "usage": "key_loading",
+   "purpose": "key_establishment"
+  }
+ ]
+}

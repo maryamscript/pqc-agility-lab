@@ -1,0 +1,15 @@
+{
+ "projects": 50,
+ "files": 34291,
+ "lines": 14066061,
+ "lines_by_language": {
+  "cpp": 9604302,
+  "python": 4461759
+ },
+ "findings": 2660,
+ "findings_before": 1311,
+ "skipped": 0,
+ "known_size_or_curve": 521,
+ "unknown_algorithm": 948,
+ "projects_with_findings": 48
+}

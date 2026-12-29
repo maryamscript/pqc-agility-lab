@@ -1,0 +1,445 @@
+{
+ "version": "regex",
+ "repo": "pysaml2",
+ "commit": "2fb5b50ad348e31f4847252c80261b89ccd9f053",
+ "files": 249,
+ "lines": 90733,
+ "skipped": [],
+ "times": [
+  1.359786900007748
+ ],
+ "findings": [
+  {
+   "file": "src/saml2/cert.py",
+   "line": 161,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/cert.py",
+   "line": 259,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/cert.py",
+   "line": 276,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/cert.py",
+   "line": 342,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/cert.py",
+   "line": 354,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/cryptography/asymmetric.py",
+   "line": 8,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/cryptography/asymmetric.py",
+   "line": 10,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/cryptography/asymmetric.py",
+   "line": 17,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/cryptography/asymmetric.py",
+   "line": 28,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/ecp.py",
+   "line": 141,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/entity.py",
+   "line": 588,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/entity.py",
+   "line": 918,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/entity.py",
+   "line": 963,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/entity.py",
+   "line": 1044,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/entity.py",
+   "line": 1503,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/entity.py",
+   "line": 1510,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/pack.py",
+   "line": 177,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/saml.py",
+   "line": 181,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/saml.py",
+   "line": 1006,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/saml.py",
+   "line": 1063,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/saml.py",
+   "line": 1293,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/saml.py",
+   "line": 1693,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/server.py",
+   "line": 979,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/sigver.py",
+   "line": 460,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/sigver.py",
+   "line": 589,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/sigver.py",
+   "line": 907,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/sigver.py",
+   "line": 934,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/sigver.py",
+   "line": 1135,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/sigver.py",
+   "line": 1158,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/saml2/validate.py",
+   "line": 332,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/idp_conf_verify_cert.py",
+   "line": 18,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_02_saml.py",
+   "line": 828,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_02_saml.py",
+   "line": 848,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_41_response.py",
+   "line": 149,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_44_authnresp.py",
+   "line": 78,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_44_authnresp.py",
+   "line": 94,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_44_authnresp.py",
+   "line": 113,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_44_authnresp.py",
+   "line": 127,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_81_certificates.py",
+   "line": 49,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_81_certificates.py",
+   "line": 58,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_81_certificates.py",
+   "line": 60,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_81_certificates.py",
+   "line": 62,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_81_certificates.py",
+   "line": 67,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_81_certificates.py",
+   "line": 199,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_81_certificates.py",
+   "line": 204,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_81_certificates.py",
+   "line": 212,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_81_certificates.py",
+   "line": 219,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_81_certificates.py",
+   "line": 226,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_xmlsec1_key_data.py",
+   "line": 54,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_xmlsec1_key_data.py",
+   "line": 78,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_xsw.py",
+   "line": 42,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_xsw.py",
+   "line": 63,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_xsw.py",
+   "line": 84,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_xsw.py",
+   "line": 111,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  }
+ ]
+}

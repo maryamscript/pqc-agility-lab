@@ -1,0 +1,206 @@
+{
+ "version": "after",
+ "repo": "libevent",
+ "commit": "d7e23b675629eab2fa8d3caa330c088209fee6f9",
+ "checked_files": 179,
+ "checked_lines": 103013,
+ "files": 179,
+ "files_by_language": {
+  "python": 5,
+  "cpp": 174
+ },
+ "lines": 103013,
+ "lines_by_language": {
+  "python": 2326,
+  "cpp": 100687
+ },
+ "skipped": [],
+ "times": [
+  0.5423105000081705
+ ],
+ "cpu": [
+  0.515625
+ ],
+ "findings": [
+  {
+   "file": "sample/becat.c",
+   "line": 147,
+   "column": 6,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_use_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "sample/becat.c",
+   "line": 194,
+   "column": 13,
+   "primitive": "RSA",
+   "library": "OpenSSL",
+   "key_size": 4096,
+   "curve": null,
+   "evidence": "EVP_RSA_gen(...)",
+   "usage": "key_generation",
+   "purpose": "unknown"
+  },
+  {
+   "file": "sample/becat.c",
+   "line": 207,
+   "column": 5,
+   "primitive": "RSA",
+   "library": "OpenSSL",
+   "key_size": 2048,
+   "curve": null,
+   "evidence": "RSA_generate_key_ex(...)",
+   "usage": "key_generation",
+   "purpose": "unknown"
+  },
+  {
+   "file": "sample/becat.c",
+   "line": 243,
+   "column": 1,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "X509_sign(...)",
+   "usage": "signing",
+   "purpose": "signature"
+  },
+  {
+   "file": "test/regress_http.c",
+   "line": 166,
+   "column": 1,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_use_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "test/regress_mbedtls.c",
+   "line": 131,
+   "column": 7,
+   "primitive": "UNKNOWN",
+   "library": "mbedTLS",
+   "key_size": null,
+   "curve": null,
+   "evidence": "mbedtls_pk_parse_key(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "test/regress_mbedtls.c",
+   "line": 229,
+   "column": 7,
+   "primitive": "UNKNOWN",
+   "library": "mbedTLS",
+   "key_size": null,
+   "curve": null,
+   "evidence": "mbedtls_x509write_crt_pem(...)",
+   "usage": "signing",
+   "purpose": "signature"
+  },
+  {
+   "file": "test/regress_mbedtls.c",
+   "line": 234,
+   "column": 7,
+   "primitive": "UNKNOWN",
+   "library": "mbedTLS",
+   "key_size": null,
+   "curve": null,
+   "evidence": "mbedtls_x509write_crt_pem(...)",
+   "usage": "signing",
+   "purpose": "signature"
+  },
+  {
+   "file": "test/regress_mbedtls.c",
+   "line": 281,
+   "column": 2,
+   "primitive": "UNKNOWN",
+   "library": "mbedTLS",
+   "key_size": null,
+   "curve": null,
+   "evidence": "mbedtls_ssl_conf_own_cert(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "test/regress_openssl.c",
+   "line": 64,
+   "column": 7,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "PEM_read_bio_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "test/regress_openssl.c",
+   "line": 106,
+   "column": 16,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "X509_sign(...)",
+   "usage": "signing",
+   "purpose": "signature"
+  },
+  {
+   "file": "test/regress_ssl.c",
+   "line": 67,
+   "column": 4,
+   "primitive": "RSA",
+   "library": "PEM",
+   "key_size": null,
+   "curve": null,
+   "evidence": "RSA private key in a string",
+   "usage": "hardcoded_key",
+   "purpose": "unknown"
+  },
+  {
+   "file": "test/regress_ssl.c",
+   "line": 367,
+   "column": 1,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_use_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "test/regress_ssl.c",
+   "line": 471,
+   "column": 1,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_use_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "test/regress_ssl.c",
+   "line": 639,
+   "column": 1,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_use_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  }
+ ]
+}

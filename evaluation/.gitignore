@@ -1,3 +1,4 @@
 repos/
 .venv/
 .baseline/
+work/

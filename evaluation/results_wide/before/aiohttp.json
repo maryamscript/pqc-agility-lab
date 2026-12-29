@@ -1,0 +1,20 @@
+{
+ "version": "before",
+ "repo": "aiohttp",
+ "commit": "c1f2bb683a99a824c4752889db511b484d928f4e",
+ "files": 175,
+ "files_by_language": {
+  "python": 174,
+  "cpp": 1
+ },
+ "lines": 108550,
+ "lines_by_language": {
+  "python": 108536,
+  "cpp": 14
+ },
+ "skipped": [],
+ "times": [
+  3.9933645999990404
+ ],
+ "findings": []
+}

@@ -1,0 +1,141 @@
+{
+ "version": "before",
+ "repo": "freeradius",
+ "commit": "51b02f50418326721341e701918f4b13dacb625e",
+ "files": 1083,
+ "files_by_language": {
+  "python": 32,
+  "cpp": 1051
+ },
+ "lines": 567790,
+ "lines_by_language": {
+  "python": 7220,
+  "cpp": 560570
+ },
+ "skipped": [],
+ "times": [
+  4.2507138999935705
+ ],
+ "findings": [
+  {
+   "file": "redhat/openssl/openssl-thread-test.c",
+   "line": 108,
+   "column": 8,
+   "primitive": "RSA",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "RSA_sign(...)",
+   "usage": "signing",
+   "purpose": "signature"
+  },
+  {
+   "file": "redhat/openssl/openssl-thread-test.c",
+   "line": 121,
+   "column": 8,
+   "primitive": "RSA",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "RSA_verify(...)",
+   "usage": "signing",
+   "purpose": "signature"
+  },
+  {
+   "file": "redhat/openssl/openssl-thread-test.c",
+   "line": 294,
+   "column": 7,
+   "primitive": "RSA",
+   "library": "OpenSSL",
+   "key_size": 4096,
+   "curve": null,
+   "evidence": "RSA_generate_key(...)",
+   "usage": "key_generation",
+   "purpose": "unknown"
+  },
+  {
+   "file": "redhat/openssl/openssl-thread-test.c",
+   "line": 313,
+   "column": 8,
+   "primitive": "RSA",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "RSA_sign(...)",
+   "usage": "signing",
+   "purpose": "signature"
+  },
+  {
+   "file": "redhat/openssl/openssl-thread-test.c",
+   "line": 323,
+   "column": 8,
+   "primitive": "RSA",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "RSA_verify(...)",
+   "usage": "signing",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/lib/tls/conf.c",
+   "line": 864,
+   "column": 23,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "PEM_read_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/lib/tls/conf.c",
+   "line": 869,
+   "column": 23,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "d2i_PrivateKey_fp(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/lib/tls/ctx.c",
+   "line": 253,
+   "column": 5,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/lib/tls/session.c",
+   "line": 3008,
+   "column": 6,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_use_PrivateKey_file(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/modules/rlm_cipher/rlm_cipher.c",
+   "line": 384,
+   "column": 8,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "PEM_read_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  }
+ ]
+}

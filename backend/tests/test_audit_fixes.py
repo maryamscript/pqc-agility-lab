@@ -25,7 +25,7 @@ ANNOTATIONS = (
 
 
 @pytest.mark.parametrize("language, source, count", [
-    ("cpp", MACROS, 1), ("cpp", CONTEXTS, 0), ("python", ANNOTATIONS, 1500)])
+    ("cpp", MACROS, 1), ("cpp", CONTEXTS, 2000), ("python", ANNOTATIONS, 1500)])
 def test_small_hostile_input_is_fast(language, source, count):
     # These took 9, 5 and 6 seconds.
     start = time.perf_counter()

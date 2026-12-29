@@ -1,0 +1,38 @@
+{
+ "version": "after",
+ "repo": "memcached",
+ "commit": "2e0e9ff2547e2bbb7f9e19e2529ca84dc9280884",
+ "checked_files": 93,
+ "checked_lines": 50969,
+ "files": 93,
+ "files_by_language": {
+  "python": 0,
+  "cpp": 93
+ },
+ "lines": 50969,
+ "lines_by_language": {
+  "python": 0,
+  "cpp": 50969
+ },
+ "skipped": [],
+ "times": [
+  0.14575489998969715
+ ],
+ "cpu": [
+  0.140625
+ ],
+ "findings": [
+  {
+   "file": "tls.c",
+   "line": 392,
+   "column": 16,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_PrivateKey_file(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  }
+ ]
+}

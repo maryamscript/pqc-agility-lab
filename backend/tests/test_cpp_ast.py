@@ -50,7 +50,7 @@ def test_covers_all_nine_regex_rules(source):
     "#if 0\nvoid f() { EVP_RSA_gen(512); }\n#endif",
     "#if 1\nint x;\n#else\nvoid f() { EVP_RSA_gen(512); }\n#endif",
     "void f() { other.EVP_RSA_gen(2048); Mine::EVP_RSA_gen(2048); my_EVP_RSA_gen(1); }",
-    "void f() { EVP_aes_256_gcm(); EVP_sha256(); EVP_DigestSignInit(m, 0, d, 0, key); }",
+    "void f() { EVP_aes_256_gcm(); EVP_sha256(); EVP_DigestInit(m, d); }",
 ])
 def test_text_that_is_not_a_real_call_is_ignored(source):
     assert scan(source) == []
@@ -190,15 +190,18 @@ def test_context_used_to_import_a_key_is_loading():
     assert f.usage == "key_loading"
 
 
-def test_general_evp_calls_need_a_known_key():
+def test_general_evp_calls_take_the_algorithm_from_the_key():
     known = scan("void f() { EVP_PKEY *k = EVP_RSA_gen(2048);"
                  " EVP_DigestSignInit(m, 0, d, 0, k); }")
     assert [(f.primitive, f.usage) for f in known] == [
         ("RSA", "key_generation"), ("RSA", "signing")]
-    assert scan("void f(EVP_PKEY *k) { EVP_DigestSignInit(m, 0, d, 0, k); }") == []
+    # a key from elsewhere: something is signed, and a person has to check with what
+    f = one("void f(EVP_PKEY *k) { EVP_DigestSignInit(m, 0, d, 0, k); }")
+    assert (f.primitive, f.usage, f.purpose) == ("UNKNOWN", "signing", "signature")
     # a second, unknown key in the same variable removes the certainty
-    assert len(scan("void f() { EVP_PKEY *k = EVP_RSA_gen(2048); k = load();"
-                    " EVP_DigestSignInit(m, 0, d, 0, k); }")) == 1
+    assert [f.primitive for f in scan(
+        "void f() { EVP_PKEY *k = EVP_RSA_gen(2048); k = load();"
+        " EVP_DigestSignInit(m, 0, d, 0, k); }")] == ["RSA", "UNKNOWN"]
 
 
 def test_context_operation_with_rsa_only_padding():
@@ -243,9 +246,10 @@ def test_code_with_errors_is_still_scanned():
     "a = b; b = a;" * 3500 + "EVP_RSA_gen(a);" * 3000,
 ], ids=range(17))
 def test_hostile_input_is_fast_and_does_not_crash(source):
-    start = time.perf_counter()
+    # Processor time, so that other programs on the computer do not matter.
+    start = time.process_time()
     scan(source[:100000])
-    assert time.perf_counter() - start < 3.0
+    assert time.process_time() - start < 3.0
 
 
 # ------------------------------------------------ keys of an unknown algorithm

@@ -1,0 +1,565 @@
+{
+ "version": "regex",
+ "repo": "securesystemslib",
+ "commit": "9ca63342ea0f65b73ad00071347e59ba723789bb",
+ "files": 58,
+ "lines": 11183,
+ "skipped": [],
+ "times": [
+  0.16496350000670645
+ ],
+ "findings": [
+  {
+   "file": "securesystemslib/_gpg/dsa.py",
+   "line": 222,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/_gpg/eddsa.py",
+   "line": 177,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/_gpg/eddsa.py",
+   "line": 229,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/_gpg/rsa.py",
+   "line": 195,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/dsse.py",
+   "line": 119,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_aws_signer.py",
+   "line": 60,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_aws_signer.py",
+   "line": 178,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_aws_signer.py",
+   "line": 211,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_azure_signer.py",
+   "line": 82,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_azure_signer.py",
+   "line": 240,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_crypto_signer.py",
+   "line": 334,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_crypto_signer.py",
+   "line": 352,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_crypto_signer.py",
+   "line": 447,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_gcp_signer.py",
+   "line": 114,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_hsm_signer.py",
+   "line": 86,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_hsm_signer.py",
+   "line": 150,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_hsm_signer.py",
+   "line": 273,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_key.py",
+   "line": 326,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_key.py",
+   "line": 330,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_key.py",
+   "line": 468,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_key.py",
+   "line": 484,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_key.py",
+   "line": 500,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_key.py",
+   "line": 516,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_key.py",
+   "line": 521,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_key.py",
+   "line": 526,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_key.py",
+   "line": 531,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_key.py",
+   "line": 536,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_signer.py",
+   "line": 36,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_signer.py",
+   "line": 39,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_sigstore_signer.py",
+   "line": 120,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_tkey_signer.py",
+   "line": 68,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_tkey_signer.py",
+   "line": 158,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_tkey_signer.py",
+   "line": 171,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_tkey_signer.py",
+   "line": 178,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "securesystemslib/signer/_vault_signer.py",
+   "line": 128,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/check_aws_signer.py",
+   "line": 58,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/check_azure_signer.py",
+   "line": 45,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/check_kms_signers.py",
+   "line": 112,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/check_sigstore_signer.py",
+   "line": 49,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/check_tkey_signer.py",
+   "line": 26,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/check_vault_signer.py",
+   "line": 32,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_dsse.py",
+   "line": 28,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_dsse.py",
+   "line": 138,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_dsse.py",
+   "line": 151,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_dsse.py",
+   "line": 155,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_dsse.py",
+   "line": 158,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_dsse.py",
+   "line": 170,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_dsse.py",
+   "line": 173,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_dsse.py",
+   "line": 178,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_gpg.py",
+   "line": 610,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_gpg.py",
+   "line": 768,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_hsm_signer.py",
+   "line": 145,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_hsm_signer.py",
+   "line": 157,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_hsm_signer.py",
+   "line": 165,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_hsm_signer.py",
+   "line": 205,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_signer.py",
+   "line": 326,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_signer.py",
+   "line": 512,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_signer.py",
+   "line": 526,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_signer.py",
+   "line": 543,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_signer.py",
+   "line": 561,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_signer.py",
+   "line": 662,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_signer.py",
+   "line": 735,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_signer.py",
+   "line": 756,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_signer.py",
+   "line": 779,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_signer.py",
+   "line": 804,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_signer.py",
+   "line": 821,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_signer.py",
+   "line": 852,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_signer.py",
+   "line": 888,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/test_tkey_signer.py",
+   "line": 248,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  }
+ ]
+}

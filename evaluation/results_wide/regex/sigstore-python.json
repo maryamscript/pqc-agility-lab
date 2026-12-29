@@ -1,0 +1,589 @@
+{
+ "version": "regex",
+ "repo": "sigstore-python",
+ "commit": "26dfcbc8f7a98f578170d9307cdc08ec7e248e7d",
+ "files": 66,
+ "lines": 13372,
+ "skipped": [],
+ "times": [
+  0.24320949999673758
+ ],
+ "findings": [
+  {
+   "file": "sigstore/_internal/rekor/checkpoint.py",
+   "line": 184,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/_internal/rekor/checkpoint.py",
+   "line": 231,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/_internal/sct.py",
+   "line": 231,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/_internal/trust.py",
+   "line": 92,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/_internal/trust.py",
+   "line": 95,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/_internal/trust.py",
+   "line": 100,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/_internal/trust.py",
+   "line": 115,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/_internal/trust.py",
+   "line": 126,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/_internal/trust.py",
+   "line": 135,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/_internal/trust.py",
+   "line": 184,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/_utils.py",
+   "line": 64,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/_utils.py",
+   "line": 80,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/_utils.py",
+   "line": 90,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/_utils.py",
+   "line": 104,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/dsse/__init__.py",
+   "line": 277,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/dsse/__init__.py",
+   "line": 309,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/models.py",
+   "line": 212,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/sign.py",
+   "line": 106,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP256R1"
+  },
+  {
+   "file": "sigstore/sign.py",
+   "line": 115,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP256R1"
+  },
+  {
+   "file": "sigstore/sign.py",
+   "line": 142,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/sign.py",
+   "line": 257,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/verify/__init__.py",
+   "line": 34,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/verify/policy.py",
+   "line": 371,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/verify/policy.py",
+   "line": 407,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/verify/policy.py",
+   "line": 461,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/verify/verifier.py",
+   "line": 273,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/verify/verifier.py",
+   "line": 349,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "sigstore/verify/verifier.py",
+   "line": 473,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/assets/x509/build-testcases.py",
+   "line": 45,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/assets/x509/build-testcases.py",
+   "line": 86,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/internal/test_key_details.py",
+   "line": 33,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP256R1"
+  },
+  {
+   "file": "test/unit/internal/test_key_details.py",
+   "line": 38,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP384R1"
+  },
+  {
+   "file": "test/unit/internal/test_key_details.py",
+   "line": 43,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP521R1"
+  },
+  {
+   "file": "test/unit/internal/test_key_details.py",
+   "line": 49,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/internal/test_key_details.py",
+   "line": 57,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/internal/test_key_details.py",
+   "line": 65,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/internal/test_key_details.py",
+   "line": 74,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/internal/test_key_details.py",
+   "line": 121,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/internal/test_key_details.py",
+   "line": 130,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/internal/test_key_details.py",
+   "line": 144,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/internal/test_key_details.py",
+   "line": 158,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/internal/test_key_details.py",
+   "line": 173,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/internal/test_key_details.py",
+   "line": 185,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": 1024,
+   "curve": null
+  },
+  {
+   "file": "test/unit/test_dsse.py",
+   "line": 118,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": 2048,
+   "curve": null
+  },
+  {
+   "file": "test/unit/test_dsse.py",
+   "line": 122,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/test_sign.py",
+   "line": 39,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP256R1"
+  },
+  {
+   "file": "test/unit/test_utils.py",
+   "line": 82,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/test_utils.py",
+   "line": 98,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/verify/test_policy.py",
+   "line": 37,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/verify/test_policy.py",
+   "line": 50,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/verify/test_policy.py",
+   "line": 62,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/verify/test_policy.py",
+   "line": 77,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/verify/test_policy.py",
+   "line": 85,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/verify/test_policy.py",
+   "line": 101,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/verify/test_policy.py",
+   "line": 120,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/verify/test_policy.py",
+   "line": 137,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/verify/test_policy.py",
+   "line": 152,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/verify/test_policy.py",
+   "line": 192,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/verify/test_verifier.py",
+   "line": 476,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP384R1"
+  },
+  {
+   "file": "test/unit/verify/test_verifier.py",
+   "line": 505,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/verify/test_verifier.py",
+   "line": 547,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/verify/test_verifier.py",
+   "line": 625,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP256R1"
+  },
+  {
+   "file": "test/unit/verify/test_verifier.py",
+   "line": 627,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/verify/test_verifier.py",
+   "line": 640,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP256R1"
+  },
+  {
+   "file": "test/unit/verify/test_verifier.py",
+   "line": 642,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/verify/test_verifier.py",
+   "line": 655,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/verify/test_verifier.py",
+   "line": 661,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/verify/test_verifier.py",
+   "line": 666,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/verify/test_verifier.py",
+   "line": 695,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/verify/test_verifier.py",
+   "line": 712,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/verify/test_verifier.py",
+   "line": 748,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "test/unit/verify/test_verifier.py",
+   "line": 750,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  }
+ ]
+}

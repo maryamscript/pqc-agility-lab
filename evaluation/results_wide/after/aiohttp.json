@@ -1,0 +1,50 @@
+{
+ "version": "after",
+ "repo": "aiohttp",
+ "commit": "c1f2bb683a99a824c4752889db511b484d928f4e",
+ "checked_files": 175,
+ "checked_lines": 108550,
+ "files": 175,
+ "files_by_language": {
+  "python": 174,
+  "cpp": 1
+ },
+ "lines": 108550,
+ "lines_by_language": {
+  "python": 108536,
+  "cpp": 14
+ },
+ "skipped": [],
+ "times": [
+  0.2339565999864135
+ ],
+ "cpu": [
+  0.234375
+ ],
+ "findings": [
+  {
+   "file": "aiohttp/worker.py",
+   "line": 228,
+   "column": 8,
+   "primitive": "UNKNOWN",
+   "library": "ssl",
+   "key_size": null,
+   "curve": null,
+   "evidence": ".load_cert_chain(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "examples/fake_server.py",
+   "line": 59,
+   "column": 8,
+   "primitive": "UNKNOWN",
+   "library": "ssl",
+   "key_size": null,
+   "curve": null,
+   "evidence": ".load_cert_chain(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  }
+ ]
+}

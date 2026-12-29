@@ -1,0 +1,533 @@
+{
+ "version": "regex",
+ "repo": "strongswan",
+ "commit": "b969ce45d05c2905fa0d2fd53f0dead351dc72f7",
+ "files": 2390,
+ "lines": 642410,
+ "skipped": [],
+ "times": [
+  9.33199199999217
+ ],
+ "findings": [
+  {
+   "file": "src/libcharon/plugins/load_tester/load_tester_creds.c",
+   "line": 82,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_diffie_hellman.c",
+   "line": 137,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_diffie_hellman.c",
+   "line": 271,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_diffie_hellman.c",
+   "line": 380,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_diffie_hellman.c",
+   "line": 410,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ec_diffie_hellman.c",
+   "line": 479,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ec_diffie_hellman.c",
+   "line": 486,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ec_diffie_hellman.c",
+   "line": 487,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ec_private_key.c",
+   "line": 84,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ec_private_key.c",
+   "line": 85,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ec_private_key.c",
+   "line": 86,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ec_private_key.c",
+   "line": 115,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ec_private_key.c",
+   "line": 398,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ec_private_key.c",
+   "line": 400,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ec_private_key.c",
+   "line": 402,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ec_private_key.c",
+   "line": 463,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ec_private_key.c",
+   "line": 481,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ec_public_key.c",
+   "line": 84,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ec_public_key.c",
+   "line": 85,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ec_public_key.c",
+   "line": 86,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ec_public_key.c",
+   "line": 126,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ec_public_key.c",
+   "line": 406,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ed_private_key.c",
+   "line": 90,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ed_private_key.c",
+   "line": 95,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ed_private_key.c",
+   "line": 102,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ed_private_key.c",
+   "line": 301,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ed_private_key.c",
+   "line": 351,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ed_public_key.c",
+   "line": 126,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ed_public_key.c",
+   "line": 127,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ed_public_key.c",
+   "line": 278,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_kdf.c",
+   "line": 110,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_kem.c",
+   "line": 157,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_kem.c",
+   "line": 165,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ml_dsa_private_key.c",
+   "line": 121,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ml_dsa_private_key.c",
+   "line": 128,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ml_dsa_private_key.c",
+   "line": 139,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ml_dsa_private_key.c",
+   "line": 151,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ml_dsa_private_key.c",
+   "line": 158,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ml_dsa_private_key.c",
+   "line": 376,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ml_dsa_private_key.c",
+   "line": 387,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ml_dsa_public_key.c",
+   "line": 203,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ml_dsa_public_key.c",
+   "line": 212,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ml_dsa_public_key.c",
+   "line": 222,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_ml_dsa_public_key.c",
+   "line": 387,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_plugin.c",
+   "line": 296,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_plugin.c",
+   "line": 326,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_rsa_private_key.c",
+   "line": 99,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_rsa_private_key.c",
+   "line": 113,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_rsa_private_key.c",
+   "line": 117,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_rsa_private_key.c",
+   "line": 136,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_rsa_private_key.c",
+   "line": 340,
+   "usage": "encryption",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_rsa_private_key.c",
+   "line": 502,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_rsa_private_key.c",
+   "line": 511,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_rsa_private_key.c",
+   "line": 520,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_rsa_private_key.c",
+   "line": 758,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_rsa_public_key.c",
+   "line": 90,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_rsa_public_key.c",
+   "line": 104,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_rsa_public_key.c",
+   "line": 108,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_rsa_public_key.c",
+   "line": 136,
+   "usage": "encryption",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_rsa_public_key.c",
+   "line": 340,
+   "usage": "encryption",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_rsa_public_key.c",
+   "line": 609,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_rsa_public_key.c",
+   "line": 619,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_util.c",
+   "line": 92,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_util.c",
+   "line": 99,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/libstrongswan/plugins/openssl/openssl_x_diffie_hellman.c",
+   "line": 186,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  }
+ ]
+}

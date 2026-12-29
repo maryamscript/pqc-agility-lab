@@ -1,0 +1,413 @@
+{
+ "version": "regex",
+ "repo": "nmap",
+ "commit": "690fc637e4e232837432caa43e2b92abdd1786ee",
+ "files": 910,
+ "lines": 463627,
+ "skipped": [],
+ "times": [
+  9.70289380000031
+ ],
+ "findings": [
+  {
+   "file": "libpcap/sslutils.c",
+   "line": 92,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/libgcrypt.c",
+   "line": 293,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/libgcrypt.c",
+   "line": 413,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 479,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 489,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 697,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 711,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 847,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 887,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 897,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 2117,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 2814,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 2823,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 2826,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 2829,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 2886,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 2901,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 2974,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 2986,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 4091,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 4135,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 4138,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 4288,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 4292,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 4335,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 4390,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 4392,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 4402,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 4469,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 4479,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 4513,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 4517,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 4666,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 5016,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/openssl.c",
+   "line": 5127,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/os400qc3.c",
+   "line": 314,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/os400qc3.c",
+   "line": 316,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/os400qc3.c",
+   "line": 318,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/pem.c",
+   "line": 388,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/wincng.c",
+   "line": 73,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/wincng.c",
+   "line": 75,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "libssh2/src/wincng.c",
+   "line": 77,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ncat/ncat_connect.c",
+   "line": 188,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ncat/ncat_ssl.c",
+   "line": 185,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ncat/ncat_ssl.c",
+   "line": 186,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ncat/ncat_ssl.c",
+   "line": 194,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ncat/ncat_ssl.c",
+   "line": 527,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ncat/ncat_ssl.c",
+   "line": 554,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ncat/test/test-wildcard.c",
+   "line": 322,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "ncat/test/test-wildcard.c",
+   "line": 349,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  }
+ ]
+}

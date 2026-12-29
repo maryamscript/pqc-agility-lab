@@ -5,7 +5,7 @@ import ast
 from app.scanner.cpp_analyzer import scan_cpp_source
 from app.scanner.cpp_ast import scan_cpp_ast
 from app.scanner.patterns import scan_cpp_extended
-from app.scanner.python_ast import CryptoFinding, CryptoScanner
+from app.scanner.python_ast import CryptoFinding, CryptoScanner, worth_checking
 
 
 # "ast" is the scanner.  "extended" and "basic" are the earlier regex versions,
@@ -26,12 +26,14 @@ def scan_text(
     filename: str = "submitted.py",
     language: str = "python",
     cpp_engine: str = "ast",
+    own_packages: frozenset[str] = frozenset(),
 ) -> list[CryptoFinding]:
     """
     Scan source text.
 
-    language    "python" or "cpp"
-    cpp_engine  "ast" (default), or "extended" / "basic" for the old regexes
+    language      "python" or "cpp"
+    cpp_engine    "ast" (default), or "extended" / "basic" for the old regexes
+    own_packages  Python packages that are part of the scanned project itself
 
     Raises SyntaxError for invalid Python, SourceTooComplex for
     pathologically nested code and ValueError for unsupported input.
@@ -39,8 +41,11 @@ def scan_text(
 
     if language == "python":
         try:
+            # Always parsed, so that broken Python is reported and not passed over.
             tree = ast.parse(source, filename=filename)
-            scanner = CryptoScanner(filename)
+            if not worth_checking(source):
+                return []
+            scanner = CryptoScanner(filename, own_packages)
             scanner.visit(tree)
         except (RecursionError, MemoryError):
             raise SourceTooComplex(

@@ -1,0 +1,134 @@
+{
+ "version": "after",
+ "repo": "redis",
+ "commit": "a4bb3543834eb6a0625fb77f182d424a7a05c1c0",
+ "checked_files": 908,
+ "checked_lines": 440954,
+ "files": 908,
+ "files_by_language": {
+  "python": 52,
+  "cpp": 856
+ },
+ "lines": 440954,
+ "lines_by_language": {
+  "python": 6821,
+  "cpp": 434133
+ },
+ "skipped": [],
+ "times": [
+  1.357064800002263
+ ],
+ "cpu": [
+  1.1875
+ ],
+ "findings": [
+  {
+   "file": "deps/hiredis/ssl.c",
+   "line": 330,
+   "column": 13,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_PrivateKey_file(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/cli_common.c",
+   "line": 162,
+   "column": 27,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_PrivateKey_file(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/tls.c",
+   "line": 258,
+   "column": 8,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_PrivateKey_file(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/tls.c",
+   "line": 413,
+   "column": 4,
+   "primitive": "ECC",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_set_ecdh_auto(...)",
+   "usage": "key_exchange",
+   "purpose": "key_establishment"
+  },
+  {
+   "file": "src/tls.c",
+   "line": 433,
+   "column": 13,
+   "primitive": "DH",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "OSSL_DECODER_from_fp(...)",
+   "usage": "key_loading",
+   "purpose": "key_establishment"
+  },
+  {
+   "file": "src/tls.c",
+   "line": 443,
+   "column": 12,
+   "primitive": "DH",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_set0_tmp_dh_pkey(...)",
+   "usage": "key_exchange",
+   "purpose": "key_establishment"
+  },
+  {
+   "file": "src/tls.c",
+   "line": 451,
+   "column": 17,
+   "primitive": "DH",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "PEM_read_DHparams(...)",
+   "usage": "key_loading",
+   "purpose": "key_establishment"
+  },
+  {
+   "file": "src/tls.c",
+   "line": 458,
+   "column": 12,
+   "primitive": "DH",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_set_tmp_dh(...)",
+   "usage": "key_exchange",
+   "purpose": "key_establishment"
+  },
+  {
+   "file": "src/tls.c",
+   "line": 469,
+   "column": 8,
+   "primitive": "DH",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_set_dh_auto(...)",
+   "usage": "key_exchange",
+   "purpose": "key_establishment"
+  }
+ ]
+}

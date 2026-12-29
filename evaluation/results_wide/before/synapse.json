@@ -1,0 +1,45 @@
+{
+ "version": "before",
+ "repo": "synapse",
+ "commit": "2c2045facfb70de89bbaf98ab8d7f46bd4e6151a",
+ "files": 1039,
+ "files_by_language": {
+  "python": 1039,
+  "cpp": 0
+ },
+ "lines": 486579,
+ "lines_by_language": {
+  "python": 486579,
+  "cpp": 0
+ },
+ "skipped": [],
+ "times": [
+  12.463500700003351
+ ],
+ "findings": [
+  {
+   "file": "synapse/util/manhole.py",
+   "line": 45,
+   "column": 14,
+   "primitive": "RSA",
+   "library": "PEM",
+   "key_size": null,
+   "curve": null,
+   "evidence": "RSA private key in a string",
+   "usage": "hardcoded_key",
+   "purpose": "unknown"
+  },
+  {
+   "file": "tests/crypto/test_context_factory.py",
+   "line": 57,
+   "column": 10,
+   "primitive": "ECC",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": "SECP256R1",
+   "evidence": "ec.generate_private_key(...)",
+   "usage": "key_generation",
+   "purpose": "unknown"
+  }
+ ]
+}

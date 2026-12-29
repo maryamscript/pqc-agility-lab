@@ -1,0 +1,38 @@
+{
+ "version": "after",
+ "repo": "requests",
+ "commit": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+ "checked_files": 37,
+ "checked_lines": 12032,
+ "files": 37,
+ "files_by_language": {
+  "python": 37,
+  "cpp": 0
+ },
+ "lines": 12032,
+ "lines_by_language": {
+  "python": 12032,
+  "cpp": 0
+ },
+ "skipped": [],
+ "times": [
+  0.05660809999972116
+ ],
+ "cpu": [
+  0.046875
+ ],
+ "findings": [
+  {
+   "file": "tests/testserver/server.py",
+   "line": 162,
+   "column": 8,
+   "primitive": "UNKNOWN",
+   "library": "ssl",
+   "key_size": null,
+   "curve": null,
+   "evidence": ".load_cert_chain(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  }
+ ]
+}

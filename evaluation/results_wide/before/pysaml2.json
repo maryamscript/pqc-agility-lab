@@ -1,0 +1,81 @@
+{
+ "version": "before",
+ "repo": "pysaml2",
+ "commit": "2fb5b50ad348e31f4847252c80261b89ccd9f053",
+ "files": 249,
+ "files_by_language": {
+  "python": 249,
+  "cpp": 0
+ },
+ "lines": 90484,
+ "lines_by_language": {
+  "python": 90484,
+  "cpp": 0
+ },
+ "skipped": [],
+ "times": [
+  3.2279161000042222
+ ],
+ "findings": [
+  {
+   "file": "src/saml2/cert.py",
+   "line": 342,
+   "column": 16,
+   "primitive": "RSA",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": ".verify(padding.PKCS1v15(...))",
+   "usage": "signing",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/saml2/cert.py",
+   "line": 354,
+   "column": 16,
+   "primitive": "ECC",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": ".verify(ec.ECDSA(...))",
+   "usage": "signing",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/saml2/cryptography/asymmetric.py",
+   "line": 10,
+   "column": 10,
+   "primitive": "UNKNOWN",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": "load_pem_private_key(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/saml2/cryptography/asymmetric.py",
+   "line": 17,
+   "column": 16,
+   "primitive": "RSA",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": ".sign(padding.PKCS1v15(...))",
+   "usage": "signing",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/saml2/cryptography/asymmetric.py",
+   "line": 28,
+   "column": 8,
+   "primitive": "RSA",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": ".verify(padding.PKCS1v15(...))",
+   "usage": "signing",
+   "purpose": "signature"
+  }
+ ]
+}

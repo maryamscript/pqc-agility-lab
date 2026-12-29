@@ -1,0 +1,25 @@
+{
+ "version": "before",
+ "repo": "git",
+ "commit": "dec13ab65fd1479d0d70a320aeac692fd289dcf2",
+ "files": 995,
+ "files_by_language": {
+  "python": 3,
+  "cpp": 992
+ },
+ "lines": 453228,
+ "lines_by_language": {
+  "python": 5035,
+  "cpp": 448193
+ },
+ "skipped": [
+  {
+   "file": "contrib/fast-import/import-zips.py",
+   "reason": "invalid Python at line 22"
+  }
+ ],
+ "times": [
+  2.747692700009793
+ ],
+ "findings": []
+}

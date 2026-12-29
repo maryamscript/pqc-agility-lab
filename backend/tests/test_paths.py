@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from app.scanner.paths import scan_path
+from app.scanner.paths import scan, scan_path
 
 REPO = Path(__file__).resolve().parents[2]
 RSA = "from Crypto.PublicKey import RSA\nRSA.generate(2048)\n"
@@ -25,9 +25,10 @@ def project(tmp_path):
     write("src/with_bom.py", b"\xef\xbb\xbf" + RSA.encode())
     write("src/net.cpp", "void f() { EVP_RSA_gen(3072); }")
     write("src/readme.txt", RSA)
-    write("bad/latin.c", b"// caf\xe9\nvoid f(void) { EVP_RSA_gen(2048); }")
-    write("bad/python2.py", "print 'hello'\n")
-    write("bad/nested.py", "x = " + "1+" * 40000 + "1\n")
+    write("src/latin.c", b"// caf\xe9\nvoid f(void) { EVP_RSA_gen(2048); }")
+    write("bad/utf16.c", "void f(void) { EVP_RSA_gen(2048); }".encode("utf-16"))
+    write("bad/python2.py", "print 'RSA'\n")
+    write("bad/nested.py", "RSA = " + "1+" * 40000 + "1\n")
     write("large.py", "# " + "x" * 150_000 + "\n" + RSA)
     for folder in (".git", "node_modules/a", "build", "vendor", "Third_Party", "src/.venv"):
         write(f"{folder}/keys.py", RSA)
@@ -39,11 +40,68 @@ def project(tmp_path):
 def test_folder_scan(project):
     findings, skipped = scan_path(project)
     assert [(f.file, f.key_size) for f in findings] == [
-        ("large.py", 2048), ("src/keys.py", 2048), ("src/net.cpp", 3072),
+        ("large.py", 2048), ("src/keys.py", 2048), ("src/latin.c", 2048), ("src/net.cpp", 3072),
         ("src/with_bom.py", 2048)]
     assert sorted(s.file for s in skipped) == [
-        "bad/latin.c", "bad/nested.py", "bad/python2.py"]
+        "bad/nested.py", "bad/python2.py", "bad/utf16.c"]
     assert all(s.reason for s in skipped)
+
+
+def test_files_and_lines_are_counted(project):
+    result = scan(project)
+    assert (result.files, result.lines) == (5, 10)
+    assert scan(project / "src" / "keys.py").lines == 2
+
+
+def test_a_file_that_names_a_strange_encoding_does_not_stop_the_scan(tmp_path):
+    (tmp_path / "keys.py").write_text(RSA)
+    (tmp_path / "odd.py").write_bytes(b"# coding: zlib_codec\nx = '\xff'\n")
+    findings, skipped = scan_path(tmp_path)
+    assert len(findings) == 1
+    assert skipped == [("odd.py", "unknown encoding zlib_codec")]
+
+
+def test_a_folder_that_cannot_be_opened_is_reported(tmp_path, monkeypatch):
+    (tmp_path / "keys.py").write_text(RSA)
+    (tmp_path / "closed").mkdir()
+    scandir = os.scandir
+
+    def refuse(path):
+        if str(path).rstrip("/").endswith("closed"):
+            raise PermissionError(path)
+        return scandir(path)
+
+    monkeypatch.setattr(os, "scandir", refuse)
+    result = scan(tmp_path)
+    assert len(result.findings) == 1 and result.left_out == ["closed"]
+
+
+def test_broken_python_without_a_crypto_word_has_nothing_to_find(tmp_path):
+    (tmp_path / "old.py").write_text("print 'hello'\n")
+    assert scan(tmp_path)[1:4] == ([], 1, 1)
+    with pytest.raises(SyntaxError):
+        scan(tmp_path / "old.py")           # asked for this one file: say it is broken
+
+
+def test_sharing_the_work_does_not_change_the_result(project):
+    assert scan(project, workers=3) == scan(project, workers=1)
+
+
+def test_python_files_may_name_their_encoding(tmp_path):
+    (tmp_path / "old.py").write_bytes(b"# coding: latin-1\nname = '\xe9'\n" + RSA.encode())
+    (tmp_path / "wrong.py").write_bytes(b"name = '\xe9'\n" + RSA.encode())
+    result = scan(tmp_path)
+    assert [f.file for f in result.findings] == ["old.py"]
+    assert [s.file for s in result.skipped] == ["wrong.py"]
+
+
+def test_a_library_is_not_scanned_as_its_own_user(tmp_path):
+    use = "import rsa\nrsa.newkeys(2048)\n"
+    (tmp_path / "app.py").write_text(use)
+    assert len(scan(tmp_path).findings) == 1
+    (tmp_path / "rsa").mkdir()
+    (tmp_path / "rsa" / "__init__.py").write_text("")
+    assert scan(tmp_path).findings == []
 
 
 def test_single_file(project):
@@ -69,7 +127,9 @@ def test_command_line_on_a_folder(project, tmp_path_factory):
     assert result.returncode == 0, result.stderr
     assert "NOT scanned" in result.stdout
     cbom = json.loads((out / "cbom.json").read_text())
-    assert cbom["summary"]["total_findings"] == 4
+    assert cbom["scanned"] == {"files": 5, "lines": 10}
+    assert "Checked: 5 files, 10 lines of code" in result.stdout
+    assert cbom["summary"]["total_findings"] == 5
     assert len(cbom["skipped_files"]) == 3
     assert (out / "config.yaml").exists()
 
@@ -106,7 +166,7 @@ def test_windows_junctions_are_not_followed(project, tmp_path_factory):
         subprocess.run(["cmd", "/c", "mklink", "/J", str(project / name), str(target)],
                        check=True, capture_output=True)
     findings, _ = scan_path(project)
-    assert len(findings) == 4
+    assert len(findings) == 5
 
 
 def test_names_the_terminal_cannot_show(tmp_path, tmp_path_factory):

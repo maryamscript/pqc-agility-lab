@@ -1,0 +1,165 @@
+{
+ "version": "before",
+ "repo": "squid",
+ "commit": "b35702083ca4402c9a883e148969dc6be0485420",
+ "files": 1544,
+ "files_by_language": {
+  "python": 0,
+  "cpp": 1544
+ },
+ "lines": 285997,
+ "lines_by_language": {
+  "python": 0,
+  "cpp": 285997
+ },
+ "skipped": [],
+ "times": [
+  2.7606759000045713
+ ],
+ "findings": [
+  {
+   "file": "src/security/ServerOptions.cc",
+   "line": 236,
+   "column": 13,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/security/ServerOptions.cc",
+   "line": 374,
+   "column": 14,
+   "primitive": "DH",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "PEM_read_DHparams(...)",
+   "usage": "key_loading",
+   "purpose": "key_establishment"
+  },
+  {
+   "file": "src/security/ServerOptions.cc",
+   "line": 543,
+   "column": 20,
+   "primitive": "ECC",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "EC_KEY_new_by_curve_name(...)",
+   "usage": "key_generation",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/ssl/gadgets.cc",
+   "line": 102,
+   "column": 34,
+   "primitive": "RSA",
+   "library": "OpenSSL",
+   "key_size": 2048,
+   "curve": null,
+   "evidence": "EVP_PKEY_CTX_new_id(EVP_PKEY_RSA)",
+   "usage": "key_generation",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/ssl/gadgets.cc",
+   "line": 209,
+   "column": 29,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "PEM_read_bio_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/ssl/gadgets.cc",
+   "line": 875,
+   "column": 25,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "PEM_read_bio_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/ssl/support.cc",
+   "line": 190,
+   "column": 27,
+   "primitive": "RSA",
+   "library": "OpenSSL",
+   "key_size": 512,
+   "curve": null,
+   "evidence": "RSA_generate_key_ex(...)",
+   "usage": "key_generation",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/ssl/support.cc",
+   "line": 205,
+   "column": 28,
+   "primitive": "RSA",
+   "library": "OpenSSL",
+   "key_size": 1024,
+   "curve": null,
+   "evidence": "RSA_generate_key_ex(...)",
+   "usage": "key_generation",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/ssl/support.cc",
+   "line": 835,
+   "column": 17,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_PrivateKey_file(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/ssl/support.cc",
+   "line": 1024,
+   "column": 9,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_CTX_use_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/ssl/support.cc",
+   "line": 1110,
+   "column": 9,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_use_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/ssl/support.cc",
+   "line": 1130,
+   "column": 9,
+   "primitive": "UNKNOWN",
+   "library": "OpenSSL",
+   "key_size": null,
+   "curve": null,
+   "evidence": "SSL_use_PrivateKey(...)",
+   "usage": "key_loading",
+   "purpose": "signature"
+  }
+ ]
+}

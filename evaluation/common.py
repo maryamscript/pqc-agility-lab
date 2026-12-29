@@ -13,8 +13,8 @@ C_EXT = {".c", ".h", ".cc", ".cpp", ".cxx", ".hpp", ".hh", ".hxx"}
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".tox", "venv", ".venv"}
 
 
-def load_repos():
-    return json.loads((HERE / "repos.json").read_text(encoding="utf-8"))["repos"]
+def load_repos(name="repos.json"):
+    return json.loads((HERE / name).read_text(encoding="utf-8"))["repos"]
 
 
 def source_files(root):

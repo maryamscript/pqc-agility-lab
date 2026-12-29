@@ -1,10 +1,11 @@
 
 import argparse
 import sys
+import time
 
 from pathlib import Path
 
-from app.scanner.paths import scan_path, source_files
+from app.scanner.paths import scan
 
 from app.risk.cbom import (
     GENERATED_DIR,
@@ -24,15 +25,22 @@ def run_scan(
     policy_file: str | Path = GENERATED_DIR / "config.yaml",
 ) -> dict:
 
-    left_out: list[str] = []
+    print(f"Scanning: {input_file}")
 
-    if Path(input_file).is_dir() and not source_files(Path(input_file), left_out):
+    # Large folders are shared between several processor cores
+
+    started = time.perf_counter()
+
+    findings, skipped, files, lines, left_out = scan(input_file, workers=None)
+
+    if not files and not skipped:
 
         raise ValueError(f"No Python or C/C++ files to scan in {input_file}")
 
-    print(f"Scanning: {input_file}")
-
-    findings, skipped = scan_path(input_file)
+    print(
+        f"Checked: {files:,} files, {lines:,} lines of code "
+        f"in {time.perf_counter() - started:.1f} seconds"
+    )
 
     print(f"Findings discovered: {len(findings)}")
 
@@ -58,6 +66,8 @@ def run_scan(
     # Generate CBOM and risk assessment
 
     cbom = create_cbom(findings)
+
+    cbom["scanned"] = {"files": files, "lines": lines}
 
     # An honest report says what was not looked at
 

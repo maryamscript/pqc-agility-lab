@@ -54,31 +54,38 @@ These are real gaps. The first three are checked by the benchmark's
 
 - **Sizes passed into a helper function.** The key is found; its size is
   reported as unknown.
-- **The algorithm inside a key file.** Loading is reported as `UNKNOWN`; a
-  person must check the key.
+- **The algorithm inside a key file.** Loading is reported as `UNKNOWN`, and so
+  is signing with such a key; a person must check it.
 - **OpenSSL calls hidden in C/C++ macros.** The preprocessor is not run.
-- **A key passed between functions or files.** `EVP_PKEY_sign(ctx, ...)` is
-  reported only if the same function shows what `ctx` is. This is a common
-  cause of misses in libssh2.
+- **What a key is, once it is passed to another function or file.** In C,
+  `EVP_PKEY_sign(ctx, ...)` is then reported as `UNKNOWN`. In Python,
+  `key.sign(data)` is not reported if the file does not show that `key` is a key.
+- **More than one line of the same operation.** Starting, setting up and
+  finishing one signature gives one finding, not three.
 - **A project's own wrappers**, such as `algorithm.sign(...)`.
-- **Other libraries** (mbedTLS, wolfSSL, WinCrypt, libgcrypt, PyNaCl and more)
-  and other languages.
+- **Libraries it has no rules for**, such as Nettle, Botan and M2Crypto, and
+  other languages. The known ones are listed in
+  [`architecture.md`](architecture.md#libraries-the-scanner-knows).
+- **Mathematics written by hand**, such as RSA made from big-number functions.
 - **Some less common ways to make or load a key:** `from ... import *`,
-  `functools.partial`, PKCS#12 files, `PEM_read_bio_Parameters`,
-  `DH_new_by_nid` and OpenSSL's `OSSL_DECODER` functions.
-- **Encrypted private keys pasted into the code** as an `ENCRYPTED PRIVATE KEY`
-  block: the text does not show the algorithm.
-- **Files that are not UTF-8**, or not named `.py`, `.c`, `.h`, `.cpp` or a
-  similar common ending. Unreadable files are listed as skipped, and the policy
+  `functools.partial` and function pointers.
+- **The algorithm of a locked private key** pasted into the code. It is
+  reported as `UNKNOWN`.
+- **Files in an unreadable encoding**, or not named `.py`, `.c`, `.h`, `.cpp` or
+  a similar common ending. Unreadable files are listed as skipped, and the policy
   then stays hybrid, because an unread file is not proof of clean code.
 - **Folders that usually hold other people's code or build output**, such as
   `vendor`, `third_party`, `build` and `dist`. The command line lists them.
-- **Certificates and TLS settings**, except private keys given to OpenSSL.
+- **Most TLS settings.** Private keys, Diffie-Hellman parameters and key
+  exchange groups are reported; cipher lists and protocol versions are not.
 - **Whether Python code is ever used.** A call under `if False:` or after a
   `return` is still reported. In C/C++, code under `#if 0` is left out.
 
 Measured on real projects, including what it missed:
 [`evaluation/README.md`](../evaluation/README.md).
+
+It can also be wrong the other way: an operation on a key of unknown type may
+turn out to use a post-quantum key, which is safe.
 
 ## 6. Assumptions
 

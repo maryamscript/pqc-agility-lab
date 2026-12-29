@@ -1,0 +1,62 @@
+{
+ "version": "after",
+ "repo": "scrapy",
+ "commit": "5a327c210739f002b1ab422f1d1a4b332df826a3",
+ "checked_files": 557,
+ "checked_lines": 113931,
+ "files": 557,
+ "files_by_language": {
+  "python": 557,
+  "cpp": 0
+ },
+ "lines": 113931,
+ "lines_by_language": {
+  "python": 113931,
+  "cpp": 0
+ },
+ "skipped": [],
+ "times": [
+  0.6422619000077248
+ ],
+ "cpu": [
+  0.625
+ ],
+ "findings": [
+  {
+   "file": "tests/keys/__init__.py",
+   "line": 29,
+   "column": 10,
+   "primitive": "RSA",
+   "library": "cryptography",
+   "key_size": 2048,
+   "curve": null,
+   "evidence": "rsa.generate_private_key(...)",
+   "usage": "key_generation",
+   "purpose": "unknown"
+  },
+  {
+   "file": "tests/keys/__init__.py",
+   "line": 50,
+   "column": 8,
+   "primitive": "RSA",
+   "library": "cryptography",
+   "key_size": 2048,
+   "curve": null,
+   "evidence": "CertificateBuilder.sign(...)",
+   "usage": "signing",
+   "purpose": "signature"
+  },
+  {
+   "file": "tests/mockserver/utils.py",
+   "line": 38,
+   "column": 10,
+   "primitive": "UNKNOWN",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": "load_pem_private_key(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  }
+ ]
+}

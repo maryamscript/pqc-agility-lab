@@ -1,0 +1,20 @@
+{
+ "version": "before",
+ "repo": "pandas",
+ "commit": "618119b7d00fe2c4e6252c4fe4950bddf5eed6c7",
+ "files": 1577,
+ "files_by_language": {
+  "python": 1557,
+  "cpp": 20
+ },
+ "lines": 777890,
+ "lines_by_language": {
+  "python": 772612,
+  "cpp": 5278
+ },
+ "skipped": [],
+ "times": [
+  28.81750550000288
+ ],
+ "findings": []
+}

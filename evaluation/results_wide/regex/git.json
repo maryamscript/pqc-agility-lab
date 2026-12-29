@@ -1,0 +1,12 @@
+{
+ "version": "regex",
+ "repo": "git",
+ "commit": "dec13ab65fd1479d0d70a320aeac692fd289dcf2",
+ "files": 995,
+ "lines": 454223,
+ "skipped": [],
+ "times": [
+  6.734961800000747
+ ],
+ "findings": []
+}

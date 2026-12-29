@@ -1,0 +1,146 @@
+{
+ "version": "after",
+ "repo": "josepy",
+ "commit": "02e6ea87495d71059bdb43ea2901ed31b00d7d23",
+ "checked_files": 23,
+ "checked_lines": 4668,
+ "files": 23,
+ "files_by_language": {
+  "python": 23,
+  "cpp": 0
+ },
+ "lines": 4668,
+ "lines_by_language": {
+  "python": 4668,
+  "cpp": 0
+ },
+ "skipped": [],
+ "times": [
+  0.17012279998743907
+ ],
+ "cpu": [
+  0.171875
+ ],
+ "findings": [
+  {
+   "file": "src/josepy/jwa.py",
+   "line": 109,
+   "column": 19,
+   "primitive": "RSA",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": "RSA key .sign(...)",
+   "usage": "signing",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/josepy/jwa.py",
+   "line": 120,
+   "column": 12,
+   "primitive": "RSA",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": "RSA key .verify(...)",
+   "usage": "signing",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/josepy/jwa.py",
+   "line": 160,
+   "column": 19,
+   "primitive": "ECC",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": ".sign(ec.ECDSA(...))",
+   "usage": "signing",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/josepy/jwa.py",
+   "line": 182,
+   "column": 12,
+   "primitive": "ECC",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": ".verify(ec.ECDSA(...))",
+   "usage": "signing",
+   "purpose": "signature"
+  },
+  {
+   "file": "src/josepy/jwk.py",
+   "line": 250,
+   "column": 25,
+   "primitive": "RSA",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": "rsa.RSAPublicNumbers(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/josepy/jwk.py",
+   "line": 301,
+   "column": 14,
+   "primitive": "RSA",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": "rsa.RSAPrivateNumbers(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/josepy/jwk.py",
+   "line": 432,
+   "column": 25,
+   "primitive": "ECC",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": "ec.EllipticCurvePublicNumbers(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "src/josepy/jwk.py",
+   "line": 440,
+   "column": 14,
+   "primitive": "ECC",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": null,
+   "evidence": "ec.EllipticCurvePrivateNumbers(...)",
+   "usage": "key_loading",
+   "purpose": "unknown"
+  },
+  {
+   "file": "tests/jwa_test.py",
+   "line": 159,
+   "column": 24,
+   "primitive": "ECC",
+   "library": "cryptography",
+   "key_size": null,
+   "curve": "SECP256R1",
+   "evidence": "ec.generate_private_key(...)",
+   "usage": "key_generation",
+   "purpose": "unknown"
+  },
+  {
+   "file": "tests/jwk_test.py",
+   "line": 467,
+   "column": 15,
+   "primitive": "ECC",
+   "library": "PEM",
+   "key_size": null,
+   "curve": null,
+   "evidence": "ECC private key in a string",
+   "usage": "hardcoded_key",
+   "purpose": "unknown"
+  }
+ ]
+}

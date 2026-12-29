@@ -1,0 +1,101 @@
+{
+ "version": "regex",
+ "repo": "squid",
+ "commit": "b35702083ca4402c9a883e148969dc6be0485420",
+ "files": 1544,
+ "lines": 287541,
+ "skipped": [],
+ "times": [
+  4.574712700006785
+ ],
+ "findings": [
+  {
+   "file": "src/security/ServerOptions.cc",
+   "line": 236,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/security/ServerOptions.cc",
+   "line": 543,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/security/cert_generators/file/security_file_certgen.cc",
+   "line": 65,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/security/cert_generators/file/security_file_certgen.cc",
+   "line": 161,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/ssl/gadgets.cc",
+   "line": 115,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/ssl/gadgets.cc",
+   "line": 209,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/ssl/gadgets.cc",
+   "line": 875,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/ssl/support.cc",
+   "line": 190,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/ssl/support.cc",
+   "line": 205,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": 1024,
+   "curve": null
+  },
+  {
+   "file": "src/ssl/support.cc",
+   "line": 835,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/ssl/support.cc",
+   "line": 1024,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  }
+ ]
+}

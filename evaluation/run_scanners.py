@@ -4,7 +4,7 @@
     python run_scanners.py old          (tag baseline-2026-12-21, extended C++ rules)
     python run_scanners.py old_basic    (same tag, the two-rule C++ scanner /scan used)
     python run_scanners.py new_first    (the new scanner before it was improved, commit d5c9209)
-    python run_scanners.py new --backend ../backend --python ../backend/.venv/Scripts/python.exe
+    python run_scanners.py new          (the improved scanner of the first study, commit 18ef486)
 """
 import argparse
 import io
@@ -22,7 +22,7 @@ BASELINE_TAG = "baseline-2026-12-21"
 CURVE_NAME = re.compile(r"NID_\w+|SECP\w+|sec[pt]\d+\w*|prime\d+\w*|SN_\w+|P-\d+|Brainpool\w+|(?:X|Ed)(?:25519|448)", re.I)
 
 
-FIRST_VERSION = "d5c9209"
+SAVED = {"new_first": "d5c9209", "new": "18ef486"}
 
 
 def saved_backend(revision):
@@ -43,14 +43,12 @@ def has_known_parameter(finding):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("scanner", choices=["regex", "old", "old_basic", "new_first", "new"])
-    parser.add_argument("--backend", help="backend folder (required for new)")
+    parser.add_argument("--backend", help="another backend folder to test instead")
     parser.add_argument("--python", default=sys.executable, help="interpreter that has the backend's packages")
     parser.add_argument("--runs", type=int, default=5)
     args = parser.parse_args()
-    if args.scanner == "new" and not args.backend:
-        parser.error("new needs --backend")
-    backend = {"regex": "regex", "new": args.backend}.get(args.scanner) or str(
-        saved_backend(FIRST_VERSION if args.scanner == "new_first" else BASELINE_TAG))
+    backend = "regex" if args.scanner == "regex" else args.backend or str(
+        saved_backend(SAVED.get(args.scanner, BASELINE_TAG)))
     engine = {"old": "extended", "old_basic": "basic"}.get(args.scanner, "default")
     out = HERE / "results" / args.scanner
     out.mkdir(parents=True, exist_ok=True)

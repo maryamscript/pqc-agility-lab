@@ -1,0 +1,1233 @@
+{
+ "label_status": "PROVISIONAL, AI-proposed labels: 0 of 338 rows checked by a person",
+ "projects": 18,
+ "rows": 338,
+ "unsure_rows": 0,
+ "scores": {
+  "all": {
+   "regex": {
+    "ALL": {
+     "rows": 338,
+     "tp": 42,
+     "fp": 45,
+     "fn": 31,
+     "tn": 220,
+     "precision": 0.483,
+     "precision_ci95": [
+      0.381,
+      0.586
+     ],
+     "recall": 0.575,
+     "recall_ci95": [
+      0.461,
+      0.682
+     ],
+     "f1": 0.525,
+     "f1_ci95": [
+      0.424,
+      0.616
+     ]
+    },
+    "squid": {
+     "rows": 20,
+     "tp": 1,
+     "fp": 0,
+     "fn": 6,
+     "tn": 13,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 0.143,
+     "recall_ci95": [
+      0.026,
+      0.513
+     ],
+     "f1": 0.25,
+     "f1_ci95": [
+      0.0,
+      0.667
+     ]
+    },
+    "unbound": {
+     "rows": 20,
+     "tp": 5,
+     "fp": 0,
+     "fn": 2,
+     "tn": 13,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.566,
+      1.0
+     ],
+     "recall": 0.714,
+     "recall_ci95": [
+      0.359,
+      0.918
+     ],
+     "f1": 0.833,
+     "f1_ci95": [
+      0.5,
+      1.0
+     ]
+    },
+    "softhsm": {
+     "rows": 20,
+     "tp": 1,
+     "fp": 0,
+     "fn": 2,
+     "tn": 17,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 0.333,
+     "recall_ci95": [
+      0.061,
+      0.792
+     ],
+     "f1": 0.5,
+     "f1_ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "yubico-piv-tool": {
+     "rows": 20,
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "tn": 18,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.342,
+      1.0
+     ],
+     "recall": 1.0,
+     "recall_ci95": [
+      0.342,
+      1.0
+     ],
+     "f1": 1.0,
+     "f1_ci95": null
+    },
+    "coturn": {
+     "rows": 20,
+     "tp": 0,
+     "fp": 0,
+     "fn": 3,
+     "tn": 17,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.562
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "strongswan": {
+     "rows": 20,
+     "tp": 2,
+     "fp": 0,
+     "fn": 3,
+     "tn": 15,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.342,
+      1.0
+     ],
+     "recall": 0.4,
+     "recall_ci95": [
+      0.118,
+      0.769
+     ],
+     "f1": 0.571,
+     "f1_ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "nmap": {
+     "rows": 20,
+     "tp": 2,
+     "fp": 0,
+     "fn": 3,
+     "tn": 15,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.342,
+      1.0
+     ],
+     "recall": 0.4,
+     "recall_ci95": [
+      0.118,
+      0.769
+     ],
+     "f1": 0.571,
+     "f1_ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "stunnel": {
+     "rows": 20,
+     "tp": 5,
+     "fp": 0,
+     "fn": 3,
+     "tn": 12,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.566,
+      1.0
+     ],
+     "recall": 0.625,
+     "recall_ci95": [
+      0.306,
+      0.863
+     ],
+     "f1": 0.769,
+     "f1_ci95": [
+      0.4,
+      1.0
+     ]
+    },
+    "git": {
+     "rows": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "tn": 0,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": null,
+     "recall_ci95": null,
+     "f1": null,
+     "f1_ci95": null
+    },
+    "twisted": {
+     "rows": 20,
+     "tp": 2,
+     "fp": 6,
+     "fn": 1,
+     "tn": 11,
+     "precision": 0.25,
+     "precision_ci95": [
+      0.071,
+      0.591
+     ],
+     "recall": 0.667,
+     "recall_ci95": [
+      0.208,
+      0.939
+     ],
+     "f1": 0.364,
+     "f1_ci95": [
+      0.0,
+      0.667
+     ]
+    },
+    "salt": {
+     "rows": 20,
+     "tp": 1,
+     "fp": 2,
+     "fn": 1,
+     "tn": 16,
+     "precision": 0.333,
+     "precision_ci95": [
+      0.061,
+      0.792
+     ],
+     "recall": 0.5,
+     "recall_ci95": [
+      0.095,
+      0.905
+     ],
+     "f1": 0.4,
+     "f1_ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "sigstore-python": {
+     "rows": 20,
+     "tp": 5,
+     "fp": 6,
+     "fn": 1,
+     "tn": 8,
+     "precision": 0.455,
+     "precision_ci95": [
+      0.213,
+      0.72
+     ],
+     "recall": 0.833,
+     "recall_ci95": [
+      0.436,
+      0.97
+     ],
+     "f1": 0.588,
+     "f1_ci95": [
+      0.2,
+      0.833
+     ]
+    },
+    "securesystemslib": {
+     "rows": 20,
+     "tp": 4,
+     "fp": 4,
+     "fn": 1,
+     "tn": 11,
+     "precision": 0.5,
+     "precision_ci95": [
+      0.215,
+      0.785
+     ],
+     "recall": 0.8,
+     "recall_ci95": [
+      0.376,
+      0.964
+     ],
+     "f1": 0.615,
+     "f1_ci95": [
+      0.222,
+      0.889
+     ]
+    },
+    "josepy": {
+     "rows": 20,
+     "tp": 0,
+     "fp": 9,
+     "fn": 1,
+     "tn": 10,
+     "precision": 0.0,
+     "precision_ci95": [
+      0.0,
+      0.299
+     ],
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.793
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "community.crypto": {
+     "rows": 20,
+     "tp": 6,
+     "fp": 2,
+     "fn": 0,
+     "tn": 12,
+     "precision": 0.75,
+     "precision_ci95": [
+      0.409,
+      0.929
+     ],
+     "recall": 1.0,
+     "recall_ci95": [
+      0.61,
+      1.0
+     ],
+     "f1": 0.857,
+     "f1_ci95": [
+      0.571,
+      1.0
+     ]
+    },
+    "google-auth": {
+     "rows": 20,
+     "tp": 6,
+     "fp": 3,
+     "fn": 3,
+     "tn": 8,
+     "precision": 0.667,
+     "precision_ci95": [
+      0.354,
+      0.879
+     ],
+     "recall": 0.667,
+     "recall_ci95": [
+      0.354,
+      0.879
+     ],
+     "f1": 0.667,
+     "f1_ci95": [
+      0.333,
+      0.889
+     ]
+    },
+    "pysaml2": {
+     "rows": 20,
+     "tp": 0,
+     "fp": 12,
+     "fn": 1,
+     "tn": 7,
+     "precision": 0.0,
+     "precision_ci95": [
+      0.0,
+      0.243
+     ],
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.793
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "pandas": {
+     "rows": 18,
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "tn": 17,
+     "precision": 0.0,
+     "precision_ci95": [
+      0.0,
+      0.793
+     ],
+     "recall": null,
+     "recall_ci95": null,
+     "f1": 0.0,
+     "f1_ci95": null
+    }
+   },
+   "before": {
+    "ALL": {
+     "rows": 338,
+     "tp": 35,
+     "fp": 2,
+     "fn": 38,
+     "tn": 263,
+     "precision": 0.946,
+     "precision_ci95": [
+      0.823,
+      0.985
+     ],
+     "recall": 0.479,
+     "recall_ci95": [
+      0.369,
+      0.592
+     ],
+     "f1": 0.636,
+     "f1_ci95": [
+      0.522,
+      0.735
+     ]
+    },
+    "squid": {
+     "rows": 20,
+     "tp": 4,
+     "fp": 0,
+     "fn": 3,
+     "tn": 13,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.51,
+      1.0
+     ],
+     "recall": 0.571,
+     "recall_ci95": [
+      0.25,
+      0.842
+     ],
+     "f1": 0.727,
+     "f1_ci95": [
+      0.286,
+      1.0
+     ]
+    },
+    "unbound": {
+     "rows": 20,
+     "tp": 2,
+     "fp": 0,
+     "fn": 5,
+     "tn": 13,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.342,
+      1.0
+     ],
+     "recall": 0.286,
+     "recall_ci95": [
+      0.082,
+      0.641
+     ],
+     "f1": 0.444,
+     "f1_ci95": [
+      0.0,
+      0.8
+     ]
+    },
+    "softhsm": {
+     "rows": 20,
+     "tp": 0,
+     "fp": 0,
+     "fn": 3,
+     "tn": 17,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.562
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "yubico-piv-tool": {
+     "rows": 20,
+     "tp": 1,
+     "fp": 0,
+     "fn": 1,
+     "tn": 18,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 0.5,
+     "recall_ci95": [
+      0.095,
+      0.905
+     ],
+     "f1": 0.667,
+     "f1_ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "coturn": {
+     "rows": 20,
+     "tp": 0,
+     "fp": 1,
+     "fn": 3,
+     "tn": 16,
+     "precision": 0.0,
+     "precision_ci95": [
+      0.0,
+      0.793
+     ],
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.562
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "strongswan": {
+     "rows": 20,
+     "tp": 0,
+     "fp": 0,
+     "fn": 5,
+     "tn": 15,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.434
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "nmap": {
+     "rows": 20,
+     "tp": 2,
+     "fp": 0,
+     "fn": 3,
+     "tn": 15,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.342,
+      1.0
+     ],
+     "recall": 0.4,
+     "recall_ci95": [
+      0.118,
+      0.769
+     ],
+     "f1": 0.571,
+     "f1_ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "stunnel": {
+     "rows": 20,
+     "tp": 5,
+     "fp": 0,
+     "fn": 3,
+     "tn": 12,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.566,
+      1.0
+     ],
+     "recall": 0.625,
+     "recall_ci95": [
+      0.306,
+      0.863
+     ],
+     "f1": 0.769,
+     "f1_ci95": [
+      0.4,
+      1.0
+     ]
+    },
+    "git": {
+     "rows": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "tn": 0,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": null,
+     "recall_ci95": null,
+     "f1": null,
+     "f1_ci95": null
+    },
+    "twisted": {
+     "rows": 20,
+     "tp": 2,
+     "fp": 1,
+     "fn": 1,
+     "tn": 16,
+     "precision": 0.667,
+     "precision_ci95": [
+      0.208,
+      0.939
+     ],
+     "recall": 0.667,
+     "recall_ci95": [
+      0.208,
+      0.939
+     ],
+     "f1": 0.667,
+     "f1_ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "salt": {
+     "rows": 20,
+     "tp": 1,
+     "fp": 0,
+     "fn": 1,
+     "tn": 18,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 0.5,
+     "recall_ci95": [
+      0.095,
+      0.905
+     ],
+     "f1": 0.667,
+     "f1_ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "sigstore-python": {
+     "rows": 20,
+     "tp": 5,
+     "fp": 0,
+     "fn": 1,
+     "tn": 14,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.566,
+      1.0
+     ],
+     "recall": 0.833,
+     "recall_ci95": [
+      0.436,
+      0.97
+     ],
+     "f1": 0.909,
+     "f1_ci95": [
+      0.571,
+      1.0
+     ]
+    },
+    "securesystemslib": {
+     "rows": 20,
+     "tp": 4,
+     "fp": 0,
+     "fn": 1,
+     "tn": 15,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.51,
+      1.0
+     ],
+     "recall": 0.8,
+     "recall_ci95": [
+      0.376,
+      0.964
+     ],
+     "f1": 0.889,
+     "f1_ci95": [
+      0.5,
+      1.0
+     ]
+    },
+    "josepy": {
+     "rows": 20,
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "tn": 19,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 1.0,
+     "recall_ci95": [
+      0.207,
+      1.0
+     ],
+     "f1": 1.0,
+     "f1_ci95": null
+    },
+    "community.crypto": {
+     "rows": 20,
+     "tp": 3,
+     "fp": 0,
+     "fn": 3,
+     "tn": 14,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.438,
+      1.0
+     ],
+     "recall": 0.5,
+     "recall_ci95": [
+      0.188,
+      0.812
+     ],
+     "f1": 0.667,
+     "f1_ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "google-auth": {
+     "rows": 20,
+     "tp": 5,
+     "fp": 0,
+     "fn": 4,
+     "tn": 11,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.566,
+      1.0
+     ],
+     "recall": 0.556,
+     "recall_ci95": [
+      0.267,
+      0.811
+     ],
+     "f1": 0.714,
+     "f1_ci95": [
+      0.333,
+      0.933
+     ]
+    },
+    "pysaml2": {
+     "rows": 20,
+     "tp": 0,
+     "fp": 0,
+     "fn": 1,
+     "tn": 19,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.793
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "pandas": {
+     "rows": 18,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "tn": 18,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": null,
+     "recall_ci95": null,
+     "f1": null,
+     "f1_ci95": null
+    }
+   },
+   "after": {
+    "ALL": {
+     "rows": 338,
+     "tp": 55,
+     "fp": 5,
+     "fn": 18,
+     "tn": 260,
+     "precision": 0.917,
+     "precision_ci95": [
+      0.819,
+      0.964
+     ],
+     "recall": 0.753,
+     "recall_ci95": [
+      0.644,
+      0.838
+     ],
+     "f1": 0.827,
+     "f1_ci95": [
+      0.748,
+      0.892
+     ]
+    },
+    "squid": {
+     "rows": 20,
+     "tp": 5,
+     "fp": 0,
+     "fn": 2,
+     "tn": 13,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.566,
+      1.0
+     ],
+     "recall": 0.714,
+     "recall_ci95": [
+      0.359,
+      0.918
+     ],
+     "f1": 0.833,
+     "f1_ci95": [
+      0.5,
+      1.0
+     ]
+    },
+    "unbound": {
+     "rows": 20,
+     "tp": 4,
+     "fp": 0,
+     "fn": 3,
+     "tn": 13,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.51,
+      1.0
+     ],
+     "recall": 0.571,
+     "recall_ci95": [
+      0.25,
+      0.842
+     ],
+     "f1": 0.727,
+     "f1_ci95": [
+      0.286,
+      1.0
+     ]
+    },
+    "softhsm": {
+     "rows": 20,
+     "tp": 0,
+     "fp": 0,
+     "fn": 3,
+     "tn": 17,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.562
+     ],
+     "f1": 0.0,
+     "f1_ci95": null
+    },
+    "yubico-piv-tool": {
+     "rows": 20,
+     "tp": 2,
+     "fp": 2,
+     "fn": 0,
+     "tn": 16,
+     "precision": 0.5,
+     "precision_ci95": [
+      0.15,
+      0.85
+     ],
+     "recall": 1.0,
+     "recall_ci95": [
+      0.342,
+      1.0
+     ],
+     "f1": 0.667,
+     "f1_ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "coturn": {
+     "rows": 20,
+     "tp": 1,
+     "fp": 1,
+     "fn": 2,
+     "tn": 16,
+     "precision": 0.5,
+     "precision_ci95": [
+      0.095,
+      0.905
+     ],
+     "recall": 0.333,
+     "recall_ci95": [
+      0.061,
+      0.792
+     ],
+     "f1": 0.4,
+     "f1_ci95": [
+      0.0,
+      0.889
+     ]
+    },
+    "strongswan": {
+     "rows": 20,
+     "tp": 1,
+     "fp": 0,
+     "fn": 4,
+     "tn": 15,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 0.2,
+     "recall_ci95": [
+      0.036,
+      0.624
+     ],
+     "f1": 0.333,
+     "f1_ci95": [
+      0.0,
+      0.8
+     ]
+    },
+    "nmap": {
+     "rows": 20,
+     "tp": 5,
+     "fp": 0,
+     "fn": 0,
+     "tn": 15,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.566,
+      1.0
+     ],
+     "recall": 1.0,
+     "recall_ci95": [
+      0.566,
+      1.0
+     ],
+     "f1": 1.0,
+     "f1_ci95": null
+    },
+    "stunnel": {
+     "rows": 20,
+     "tp": 8,
+     "fp": 0,
+     "fn": 0,
+     "tn": 12,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.676,
+      1.0
+     ],
+     "recall": 1.0,
+     "recall_ci95": [
+      0.676,
+      1.0
+     ],
+     "f1": 1.0,
+     "f1_ci95": null
+    },
+    "git": {
+     "rows": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "tn": 0,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": null,
+     "recall_ci95": null,
+     "f1": null,
+     "f1_ci95": null
+    },
+    "twisted": {
+     "rows": 20,
+     "tp": 2,
+     "fp": 1,
+     "fn": 1,
+     "tn": 16,
+     "precision": 0.667,
+     "precision_ci95": [
+      0.208,
+      0.939
+     ],
+     "recall": 0.667,
+     "recall_ci95": [
+      0.208,
+      0.939
+     ],
+     "f1": 0.667,
+     "f1_ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "salt": {
+     "rows": 20,
+     "tp": 1,
+     "fp": 0,
+     "fn": 1,
+     "tn": 18,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 0.5,
+     "recall_ci95": [
+      0.095,
+      0.905
+     ],
+     "f1": 0.667,
+     "f1_ci95": [
+      0.0,
+      1.0
+     ]
+    },
+    "sigstore-python": {
+     "rows": 20,
+     "tp": 5,
+     "fp": 0,
+     "fn": 1,
+     "tn": 14,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.566,
+      1.0
+     ],
+     "recall": 0.833,
+     "recall_ci95": [
+      0.436,
+      0.97
+     ],
+     "f1": 0.909,
+     "f1_ci95": [
+      0.571,
+      1.0
+     ]
+    },
+    "securesystemslib": {
+     "rows": 20,
+     "tp": 4,
+     "fp": 0,
+     "fn": 1,
+     "tn": 15,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.51,
+      1.0
+     ],
+     "recall": 0.8,
+     "recall_ci95": [
+      0.376,
+      0.964
+     ],
+     "f1": 0.889,
+     "f1_ci95": [
+      0.5,
+      1.0
+     ]
+    },
+    "josepy": {
+     "rows": 20,
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "tn": 19,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 1.0,
+     "recall_ci95": [
+      0.207,
+      1.0
+     ],
+     "f1": 1.0,
+     "f1_ci95": null
+    },
+    "community.crypto": {
+     "rows": 20,
+     "tp": 6,
+     "fp": 1,
+     "fn": 0,
+     "tn": 13,
+     "precision": 0.857,
+     "precision_ci95": [
+      0.487,
+      0.974
+     ],
+     "recall": 1.0,
+     "recall_ci95": [
+      0.61,
+      1.0
+     ],
+     "f1": 0.923,
+     "f1_ci95": [
+      0.667,
+      1.0
+     ]
+    },
+    "google-auth": {
+     "rows": 20,
+     "tp": 9,
+     "fp": 0,
+     "fn": 0,
+     "tn": 11,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.701,
+      1.0
+     ],
+     "recall": 1.0,
+     "recall_ci95": [
+      0.701,
+      1.0
+     ],
+     "f1": 1.0,
+     "f1_ci95": null
+    },
+    "pysaml2": {
+     "rows": 20,
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "tn": 19,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.207,
+      1.0
+     ],
+     "recall": 1.0,
+     "recall_ci95": [
+      0.207,
+      1.0
+     ],
+     "f1": 1.0,
+     "f1_ci95": null
+    },
+    "pandas": {
+     "rows": 18,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "tn": 18,
+     "precision": null,
+     "precision_ci95": null,
+     "recall": null,
+     "recall_ci95": null,
+     "f1": null,
+     "f1_ci95": null
+    }
+   }
+  },
+  "supported": {
+   "regex": {
+    "ALL": {
+     "rows": 327,
+     "tp": 42,
+     "fp": 45,
+     "fn": 20,
+     "tn": 220,
+     "precision": 0.483,
+     "precision_ci95": [
+      0.381,
+      0.586
+     ],
+     "recall": 0.677,
+     "recall_ci95": [
+      0.554,
+      0.78
+     ],
+     "f1": 0.564,
+     "f1_ci95": [
+      0.465,
+      0.648
+     ]
+    }
+   },
+   "before": {
+    "ALL": {
+     "rows": 327,
+     "tp": 35,
+     "fp": 2,
+     "fn": 27,
+     "tn": 263,
+     "precision": 0.946,
+     "precision_ci95": [
+      0.823,
+      0.985
+     ],
+     "recall": 0.565,
+     "recall_ci95": [
+      0.441,
+      0.681
+     ],
+     "f1": 0.707,
+     "f1_ci95": [
+      0.596,
+      0.803
+     ]
+    }
+   },
+   "after": {
+    "ALL": {
+     "rows": 327,
+     "tp": 48,
+     "fp": 5,
+     "fn": 14,
+     "tn": 260,
+     "precision": 0.906,
+     "precision_ci95": [
+      0.797,
+      0.959
+     ],
+     "recall": 0.774,
+     "recall_ci95": [
+      0.656,
+      0.86
+     ],
+     "f1": 0.835,
+     "f1_ci95": [
+      0.752,
+      0.904
+     ]
+    }
+   }
+  }
+ }
+}

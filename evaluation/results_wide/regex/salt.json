@@ -1,0 +1,2565 @@
+{
+ "version": "regex",
+ "repo": "salt",
+ "commit": "e25996f4fcc9b9639e6f518d04921b687a4d336e",
+ "files": 3310,
+ "lines": 1164710,
+ "skipped": [],
+ "times": [
+  15.943704899997101
+ ],
+ "findings": [
+  {
+   "file": "salt/auth/file.py",
+   "line": 212,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/auth/file.py",
+   "line": 236,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/channel/client.py",
+   "line": 331,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/channel/server.py",
+   "line": 754,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/channel/server.py",
+   "line": 1953,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/channel/server.py",
+   "line": 4230,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/channel/server.py",
+   "line": 5482,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/channel/server.py",
+   "line": 5721,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/channel/server.py",
+   "line": 5771,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/channel/server.py",
+   "line": 5820,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/channel/server.py",
+   "line": 5866,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/channel/server.py",
+   "line": 5902,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/crypt.py",
+   "line": 212,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/crypt.py",
+   "line": 257,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/crypt.py",
+   "line": 346,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/crypt.py",
+   "line": 366,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/crypt.py",
+   "line": 373,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/crypt.py",
+   "line": 424,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/crypt.py",
+   "line": 465,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/crypt.py",
+   "line": 499,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/crypt.py",
+   "line": 517,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/crypt.py",
+   "line": 530,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/crypt.py",
+   "line": 568,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/crypt.py",
+   "line": 626,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/crypt.py",
+   "line": 635,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/crypt.py",
+   "line": 639,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/crypt.py",
+   "line": 981,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/crypt.py",
+   "line": 994,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/crypt.py",
+   "line": 1819,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/master.py",
+   "line": 4301,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/master.py",
+   "line": 5314,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/master.py",
+   "line": 5754,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/modules/asymmetric.py",
+   "line": 96,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/modules/asymmetric.py",
+   "line": 294,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/modules/gpg.py",
+   "line": 1384,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/modules/gpg.py",
+   "line": 1498,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/modules/highstate_doc.py",
+   "line": 184,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/modules/highstate_doc.py",
+   "line": 187,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/modules/highstate_doc.py",
+   "line": 188,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/modules/ssh_pki.py",
+   "line": 342,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/modules/tls.py",
+   "line": 635,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/modules/tls.py",
+   "line": 676,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/modules/tls.py",
+   "line": 972,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/modules/tls.py",
+   "line": 981,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/modules/tls.py",
+   "line": 1016,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/modules/tls.py",
+   "line": 1394,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/modules/tls.py",
+   "line": 1534,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/modules/tls.py",
+   "line": 1792,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/modules/tls.py",
+   "line": 2073,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/modules/tls.py",
+   "line": 2084,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/modules/tls.py",
+   "line": 2233,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/modules/tls.py",
+   "line": 2260,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/modules/x509_v2.py",
+   "line": 735,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/modules/x509_v2.py",
+   "line": 1086,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/modules/x509_v2.py",
+   "line": 1220,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/states/file.py",
+   "line": 2977,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/utils/asymmetric.py",
+   "line": 214,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/utils/asymmetric.py",
+   "line": 225,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/utils/asymmetric.py",
+   "line": 229,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/utils/asymmetric.py",
+   "line": 233,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/utils/asymmetric.py",
+   "line": 243,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/utils/asymmetric.py",
+   "line": 250,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/utils/asymmetric.py",
+   "line": 254,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/utils/asymmetric.py",
+   "line": 258,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/utils/sshpki.py",
+   "line": 719,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/utils/sshpki.py",
+   "line": 761,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/utils/x509.py",
+   "line": 845,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/utils/x509.py",
+   "line": 854,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/utils/x509.py",
+   "line": 861,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/utils/x509.py",
+   "line": 868,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/utils/x509.py",
+   "line": 1040,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/utils/x509.py",
+   "line": 1077,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/utils/x509.py",
+   "line": 1125,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/utils/x509.py",
+   "line": 1134,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/utils/x509.py",
+   "line": 1425,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/utils/x509.py",
+   "line": 1434,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/utils/x509.py",
+   "line": 1445,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/utils/x509.py",
+   "line": 1455,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/wheel/key.py",
+   "line": 462,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "salt/wheel/key.py",
+   "line": 504,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/cache/test_mmap_key.py",
+   "line": 247,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/cluster/test_join_crypto.py",
+   "line": 11,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/cluster/test_join_crypto.py",
+   "line": 138,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/cluster/test_join_crypto.py",
+   "line": 143,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/cluster/test_join_crypto.py",
+   "line": 157,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/cluster/test_join_crypto.py",
+   "line": 163,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/cluster/test_join_crypto.py",
+   "line": 176,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/cluster/test_join_crypto.py",
+   "line": 181,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 27,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 93,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 106,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 151,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 182,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 235,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 237,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 241,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 242,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 248,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 251,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 252,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 257,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 265,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 277,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 278,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 299,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 308,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 322,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 331,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 340,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 349,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 355,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 372,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 397,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 404,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 554,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 568,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 581,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 594,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 605,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 616,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 700,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 751,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 762,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 767,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 819,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 827,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_asymmetric.py",
+   "line": 832,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_gpg.py",
+   "line": 656,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_gpg.py",
+   "line": 668,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_gpg.py",
+   "line": 686,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_gpg.py",
+   "line": 732,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_gpg.py",
+   "line": 776,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_gpg.py",
+   "line": 787,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_gpg.py",
+   "line": 800,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_gpg.py",
+   "line": 823,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_ssh_pki.py",
+   "line": 72,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_ssh_pki.py",
+   "line": 102,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_ssh_pki.py",
+   "line": 145,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_ssh_pki.py",
+   "line": 175,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_ssh_pki.py",
+   "line": 218,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_ssh_pki.py",
+   "line": 240,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_ssh_pki.py",
+   "line": 668,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_ssh_pki.py",
+   "line": 689,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_ssh_pki.py",
+   "line": 700,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_ssh_pki.py",
+   "line": 710,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_ssh_pki.py",
+   "line": 730,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_x509_v2.py",
+   "line": 101,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_x509_v2.py",
+   "line": 133,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_x509_v2.py",
+   "line": 168,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_x509_v2.py",
+   "line": 200,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_x509_v2.py",
+   "line": 269,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_x509_v2.py",
+   "line": 288,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_x509_v2.py",
+   "line": 304,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_x509_v2.py",
+   "line": 693,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_x509_v2.py",
+   "line": 1411,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_x509_v2.py",
+   "line": 1419,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_x509_v2.py",
+   "line": 1444,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_x509_v2.py",
+   "line": 1451,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_x509_v2.py",
+   "line": 1461,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/modules/test_x509_v2.py",
+   "line": 1467,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/states/test_ssh_pki.py",
+   "line": 100,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/states/test_ssh_pki.py",
+   "line": 130,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/states/test_ssh_pki.py",
+   "line": 173,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/states/test_ssh_pki.py",
+   "line": 203,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/states/test_ssh_pki.py",
+   "line": 246,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/states/test_ssh_pki.py",
+   "line": 268,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/states/test_ssh_pki.py",
+   "line": 1424,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/states/test_x509_v2.py",
+   "line": 129,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/states/test_x509_v2.py",
+   "line": 161,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/states/test_x509_v2.py",
+   "line": 223,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/states/test_x509_v2.py",
+   "line": 257,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/states/test_x509_v2.py",
+   "line": 289,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/states/test_x509_v2.py",
+   "line": 378,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/states/test_x509_v2.py",
+   "line": 397,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/states/test_x509_v2.py",
+   "line": 413,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/states/test_x509_v2.py",
+   "line": 3074,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/states/test_x509_v2.py",
+   "line": 3078,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/topology/test_identity_key.py",
+   "line": 91,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/topology/test_identity_key.py",
+   "line": 92,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/topology/test_migration.py",
+   "line": 60,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/topology/test_state_machine.py",
+   "line": 155,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/topology/test_state_machine.py",
+   "line": 156,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/transport/server/test_ssl_transport.py",
+   "line": 278,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/utils/test_x509.py",
+   "line": 118,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/functional/utils/test_x509.py",
+   "line": 152,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/cache/test_etcd3_cache.py",
+   "line": 526,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/modules/test_ssh_pki.py",
+   "line": 214,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/modules/test_ssh_pki.py",
+   "line": 244,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/modules/test_ssh_pki.py",
+   "line": 287,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/modules/test_ssh_pki.py",
+   "line": 317,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/modules/test_ssh_pki.py",
+   "line": 604,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/modules/test_ssh_pki.py",
+   "line": 647,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/modules/test_x509_v2.py",
+   "line": 239,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/modules/test_x509_v2.py",
+   "line": 271,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/modules/test_x509_v2.py",
+   "line": 368,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/modules/test_x509_v2.py",
+   "line": 400,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/modules/test_x509_v2.py",
+   "line": 709,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/ssh/ssh_pki/conftest.py",
+   "line": 254,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/ssh/ssh_pki/conftest.py",
+   "line": 284,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/ssh/ssh_pki/conftest.py",
+   "line": 327,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/ssh/ssh_pki/conftest.py",
+   "line": 357,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/ssh/ssh_pki/conftest.py",
+   "line": 400,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/ssh/ssh_pki/test_certificate_managed_wrapper_ssh.py",
+   "line": 542,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/ssh/ssh_pki/test_create_certificate_ssh.py",
+   "line": 302,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/ssh/x509_v2/conftest.py",
+   "line": 235,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/ssh/x509_v2/conftest.py",
+   "line": 267,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/ssh/x509_v2/conftest.py",
+   "line": 389,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/ssh/x509_v2/conftest.py",
+   "line": 421,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/ssh/x509_v2/test_certificate_managed_wrapper.py",
+   "line": 442,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/ssh/x509_v2/test_certificate_managed_wrapper.py",
+   "line": 446,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/states/test_ssh_pki.py",
+   "line": 239,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/states/test_ssh_pki.py",
+   "line": 269,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/states/test_ssh_pki.py",
+   "line": 312,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/states/test_ssh_pki.py",
+   "line": 342,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/states/test_ssh_pki.py",
+   "line": 385,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/states/test_ssh_pki.py",
+   "line": 735,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/states/test_x509_v2.py",
+   "line": 323,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/states/test_x509_v2.py",
+   "line": 355,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/states/test_x509_v2.py",
+   "line": 477,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/states/test_x509_v2.py",
+   "line": 509,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/states/test_x509_v2.py",
+   "line": 882,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/states/test_x509_v2.py",
+   "line": 886,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/integration/wheel/test_key.py",
+   "line": 29,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/scenarios/topology/test_adversarial_statemachine.py",
+   "line": 92,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/scenarios/topology/test_adversarial_statemachine.py",
+   "line": 93,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/scenarios/topology/test_adversarial_trust.py",
+   "line": 64,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/scenarios/topology/test_failure_scenarios.py",
+   "line": 476,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/beacons/test_cert_info.py",
+   "line": 115,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP256R1"
+  },
+  {
+   "file": "tests/pytests/unit/beacons/test_cert_info.py",
+   "line": 136,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/cache/test_mmap_key.py",
+   "line": 163,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/channel/test_cluster_key_state_wiring.py",
+   "line": 91,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/channel/test_cluster_key_state_wiring.py",
+   "line": 101,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/channel/test_cluster_key_state_wiring.py",
+   "line": 144,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/channel/test_cluster_key_state_wiring.py",
+   "line": 197,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/channel/test_cluster_key_state_wiring.py",
+   "line": 251,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/channel/test_server.py",
+   "line": 1478,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/channel/test_server.py",
+   "line": 2243,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/channel/test_server.py",
+   "line": 2259,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/__init__.py",
+   "line": 63,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/__init__.py",
+   "line": 67,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/__init__.py",
+   "line": 123,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/__init__.py",
+   "line": 129,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/__init__.py",
+   "line": 138,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/__init__.py",
+   "line": 140,
+   "usage": "encryption",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/__init__.py",
+   "line": 141,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/__init__.py",
+   "line": 158,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/__init__.py",
+   "line": 167,
+   "usage": "encryption",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/__init__.py",
+   "line": 175,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/__init__.py",
+   "line": 180,
+   "usage": "encryption",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/__init__.py",
+   "line": 181,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/__init__.py",
+   "line": 191,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/__init__.py",
+   "line": 195,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/__init__.py",
+   "line": 281,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/__init__.py",
+   "line": 324,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/test_crypt.py",
+   "line": 225,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/test_crypt_cryptography.py",
+   "line": 37,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/test_crypt_cryptography.py",
+   "line": 146,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/test_crypt_cryptography.py",
+   "line": 147,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/test_crypt_cryptography.py",
+   "line": 157,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/test_crypt_cryptography.py",
+   "line": 159,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/test_crypt_cryptography.py",
+   "line": 160,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/test_crypt_cryptography.py",
+   "line": 181,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/test_crypt_cryptography.py",
+   "line": 182,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/test_crypt_cryptography.py",
+   "line": 190,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/test_crypt_cryptography.py",
+   "line": 192,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/test_crypt_cryptography.py",
+   "line": 199,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/test_crypt_cryptography.py",
+   "line": 201,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/test_crypt_cryptography.py",
+   "line": 214,
+   "usage": "encryption",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/test_crypt_cryptography.py",
+   "line": 228,
+   "usage": "encryption",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/test_crypt_cryptography.py",
+   "line": 304,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/test_crypt_cryptography.py",
+   "line": 315,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/test_crypt_cryptography.py",
+   "line": 356,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": 2048,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/test_crypt_cryptography.py",
+   "line": 396,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/test_crypt_cryptography.py",
+   "line": 420,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/test_crypt_cryptography.py",
+   "line": 427,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/crypt/test_crypt_cryptography.py",
+   "line": 430,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/modules/test_gpg.py",
+   "line": 974,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/modules/test_gpg.py",
+   "line": 1275,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/modules/test_rpm_lowpkg.py",
+   "line": 101,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/modules/test_rpm_lowpkg.py",
+   "line": 114,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/modules/test_tls.py",
+   "line": 87,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/modules/test_yumpkg.py",
+   "line": 2068,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/modules/test_yumpkg.py",
+   "line": 2075,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/netapi/cherrypy/test_ssl_cn_filter.py",
+   "line": 74,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": 2048,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/netapi/cherrypy/test_ssl_cn_filter.py",
+   "line": 84,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/test_crypt.py",
+   "line": 1573,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/test_crypt.py",
+   "line": 1575,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/test_crypt.py",
+   "line": 1618,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/test_ruff.py",
+   "line": 466,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/test_shared_state_races.py",
+   "line": 463,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/test_shared_state_races.py",
+   "line": 464,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/test_shared_state_races.py",
+   "line": 478,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/test_shared_state_races.py",
+   "line": 485,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/test_shared_state_races.py",
+   "line": 509,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/test_shared_state_races.py",
+   "line": 510,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/transport/test_zeromq.py",
+   "line": 39,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/transport/test_zeromq.py",
+   "line": 82,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/transport/test_zeromq.py",
+   "line": 126,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/transport/test_zeromq.py",
+   "line": 168,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/utils/test_rsax931.py",
+   "line": 28,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/utils/test_rsax931.py",
+   "line": 111,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/utils/test_rsax931.py",
+   "line": 113,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/utils/test_rsax931.py",
+   "line": 125,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/utils/test_rsax931.py",
+   "line": 127,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/utils/test_rsax931.py",
+   "line": 129,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/utils/test_x509.py",
+   "line": 29,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/utils/test_x509.py",
+   "line": 108,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/utils/test_x509.py",
+   "line": 132,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/utils/test_x509.py",
+   "line": 2937,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/utils/test_x509.py",
+   "line": 2977,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/pytests/unit/utils/test_x509.py",
+   "line": 2984,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/support/pytest/transport_ssl.py",
+   "line": 30,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/support/pytest/transport_ssl.py",
+   "line": 84,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/support/pytest/transport_ssl.py",
+   "line": 165,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/support/pytest/transport_ssl.py",
+   "line": 256,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/support/pytest/transport_ssl.py",
+   "line": 300,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/support/pytest/transport_ssl.py",
+   "line": 410,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/support/pytest/transport_ssl.py",
+   "line": 452,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/support/pytest/transport_ssl.py",
+   "line": 562,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  }
+ ]
+}

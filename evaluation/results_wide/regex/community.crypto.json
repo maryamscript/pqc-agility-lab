@@ -1,0 +1,829 @@
+{
+ "version": "regex",
+ "repo": "community.crypto",
+ "commit": "87be9363f19d0b1396f2c89b76afb3cb4669d0d9",
+ "files": 140,
+ "lines": 43779,
+ "skipped": [],
+ "times": [
+  0.6823734000063268
+ ],
+ "findings": [
+  {
+   "file": "plugins/action/openssl_privatekey_pipe.py",
+   "line": 62,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_acme/acme.py",
+   "line": 360,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_acme/backend_cryptography.py",
+   "line": 242,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_acme/backend_cryptography.py",
+   "line": 354,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_acme/backend_cryptography.py",
+   "line": 367,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_acme/backend_cryptography.py",
+   "line": 380,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/cryptography_support.py",
+   "line": 1050,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/cryptography_support.py",
+   "line": 1060,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/cryptography_support.py",
+   "line": 1072,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/cryptography_support.py",
+   "line": 1081,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/cryptography_support.py",
+   "line": 1084,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/cryptography_support.py",
+   "line": 1087,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/cryptography_support.py",
+   "line": 1090,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/certificate_ownca.py",
+   "line": 206,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/certificate_selfsigned.py",
+   "line": 112,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/certificate_selfsigned.py",
+   "line": 151,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/csr.py",
+   "line": 415,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/csr.py",
+   "line": 416,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/csr.py",
+   "line": 426,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey.py",
+   "line": 249,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey.py",
+   "line": 254,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey.py",
+   "line": 261,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey.py",
+   "line": 267,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey.py",
+   "line": 271,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey.py",
+   "line": 275,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey.py",
+   "line": 279,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey.py",
+   "line": 287,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey.py",
+   "line": 405,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey.py",
+   "line": 409,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey.py",
+   "line": 414,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey.py",
+   "line": 418,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey.py",
+   "line": 422,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey.py",
+   "line": 426,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey.py",
+   "line": 431,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey.py",
+   "line": 459,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey.py",
+   "line": 511,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey_convert.py",
+   "line": 174,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey_convert.py",
+   "line": 181,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey_convert.py",
+   "line": 193,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey_convert.py",
+   "line": 200,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey_convert.py",
+   "line": 208,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey_convert.py",
+   "line": 215,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey_convert.py",
+   "line": 223,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey_info.py",
+   "line": 148,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey_info.py",
+   "line": 152,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey_info.py",
+   "line": 163,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey_info.py",
+   "line": 170,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey_info.py",
+   "line": 188,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/module_backends/privatekey_info.py",
+   "line": 190,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/support.py",
+   "line": 168,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_crypto/support.py",
+   "line": 243,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_openssh/backends/common.py",
+   "line": 466,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_openssh/backends/common.py",
+   "line": 468,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_openssh/backends/common.py",
+   "line": 470,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_openssh/cryptography.py",
+   "line": 229,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_openssh/cryptography.py",
+   "line": 236,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_openssh/cryptography.py",
+   "line": 240,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_openssh/cryptography.py",
+   "line": 242,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_openssh/cryptography.py",
+   "line": 356,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_openssh/cryptography.py",
+   "line": 412,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/module_utils/_openssh/cryptography.py",
+   "line": 427,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/acme_challenge_cert_helper.py",
+   "line": 233,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/acme_challenge_cert_helper.py",
+   "line": 291,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/acme_challenge_cert_helper.py",
+   "line": 319,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/certificate_complete_chain.py",
+   "line": 184,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/certificate_complete_chain.py",
+   "line": 198,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/certificate_complete_chain.py",
+   "line": 212,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/crypto_info.py",
+   "line": 255,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/crypto_info.py",
+   "line": 277,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/crypto_info.py",
+   "line": 307,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/crypto_info.py",
+   "line": 310,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/crypto_info.py",
+   "line": 326,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/crypto_info.py",
+   "line": 356,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/openssl_dhparam.py",
+   "line": 325,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/openssl_privatekey.py",
+   "line": 217,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/openssl_publickey.py",
+   "line": 347,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/openssl_publickey.py",
+   "line": 355,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/openssl_signature.py",
+   "line": 189,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/openssl_signature.py",
+   "line": 195,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/openssl_signature.py",
+   "line": 206,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/openssl_signature.py",
+   "line": 212,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/openssl_signature_info.py",
+   "line": 180,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/openssl_signature_info.py",
+   "line": 188,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/openssl_signature_info.py",
+   "line": 203,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/openssl_signature_info.py",
+   "line": 211,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "plugins/modules/x509_crl.py",
+   "line": 883,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/create-certificates.py",
+   "line": 62,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/create-certificates.py",
+   "line": 112,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/create-certificates.py",
+   "line": 162,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": 2048,
+   "curve": null
+  },
+  {
+   "file": "tests/create-certificates.py",
+   "line": 203,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP384R1"
+  },
+  {
+   "file": "tests/create-certificates.py",
+   "line": 237,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": 4096,
+   "curve": null
+  },
+  {
+   "file": "tests/create-certificates.py",
+   "line": 270,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": 2048,
+   "curve": null
+  },
+  {
+   "file": "tests/create-certificates.py",
+   "line": 301,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": 4096,
+   "curve": null
+  },
+  {
+   "file": "tests/create-certificates.py",
+   "line": 336,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP256R1"
+  },
+  {
+   "file": "tests/create-certificates.py",
+   "line": 394,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": 2048,
+   "curve": null
+  },
+  {
+   "file": "tests/create-certificates.py",
+   "line": 506,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP256R1"
+  },
+  {
+   "file": "tests/create-certificates.py",
+   "line": 585,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": 2048,
+   "curve": null
+  },
+  {
+   "file": "tests/unit/plugins/module_utils/_crypto/test_pem.py",
+   "line": 23,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/unit/plugins/module_utils/_crypto/test_pem.py",
+   "line": 25,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/unit/plugins/module_utils/_crypto/test_pem.py",
+   "line": 26,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/unit/plugins/module_utils/_crypto/test_pem.py",
+   "line": 31,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "tests/unit/plugins/module_utils/_crypto/test_pem.py",
+   "line": 32,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  }
+ ]
+}

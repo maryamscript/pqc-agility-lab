@@ -1,0 +1,1253 @@
+{
+ "version": "regex",
+ "repo": "twisted",
+ "commit": "29ac8f4e85052173df812f27ad76d5229966e58a",
+ "files": 1117,
+ "lines": 399982,
+ "skipped": [],
+ "times": [
+  5.8862347999966005
+ ],
+ "findings": [
+  {
+   "file": "benchmarks/test_conch_ssh.py",
+   "line": 26,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/checkers.py",
+   "line": 235,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/checkers.py",
+   "line": 636,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/scripts/ckeygen.py",
+   "line": 141,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/scripts/ckeygen.py",
+   "line": 154,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/scripts/ckeygen.py",
+   "line": 168,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/scripts/ckeygen.py",
+   "line": 175,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/agent.py",
+   "line": 188,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/keys.py",
+   "line": 399,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/keys.py",
+   "line": 410,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/keys.py",
+   "line": 537,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/keys.py",
+   "line": 896,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/keys.py",
+   "line": 898,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/keys.py",
+   "line": 1549,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/keys.py",
+   "line": 1745,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/keys.py",
+   "line": 1749,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/keys.py",
+   "line": 1758,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/keys.py",
+   "line": 1778,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/keys.py",
+   "line": 1845,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/keys.py",
+   "line": 1896,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/keys.py",
+   "line": 1911,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/transport.py",
+   "line": 712,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/transport.py",
+   "line": 1158,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/transport.py",
+   "line": 1176,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/transport.py",
+   "line": 1362,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/transport.py",
+   "line": 1364,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/transport.py",
+   "line": 1422,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/transport.py",
+   "line": 1424,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/transport.py",
+   "line": 1425,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/transport.py",
+   "line": 1556,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/transport.py",
+   "line": 1589,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/transport.py",
+   "line": 1591,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/transport.py",
+   "line": 1593,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/transport.py",
+   "line": 1602,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/transport.py",
+   "line": 1642,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/transport.py",
+   "line": 1684,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/transport.py",
+   "line": 1791,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/transport.py",
+   "line": 1994,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/transport.py",
+   "line": 2109,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/transport.py",
+   "line": 2179,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/userauth.py",
+   "line": 734,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/ssh/userauth.py",
+   "line": 761,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/keydata.py",
+   "line": 179,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/keydata.py",
+   "line": 188,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/keydata.py",
+   "line": 209,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/keydata.py",
+   "line": 217,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/keydata.py",
+   "line": 265,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/keydata.py",
+   "line": 272,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/keydata.py",
+   "line": 288,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/keydata.py",
+   "line": 305,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/keydata.py",
+   "line": 334,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/keydata.py",
+   "line": 364,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/keydata.py",
+   "line": 397,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/keydata.py",
+   "line": 429,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/keydata.py",
+   "line": 576,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/keydata.py",
+   "line": 591,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/sk_dummy.py",
+   "line": 90,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP256R1"
+  },
+  {
+   "file": "src/twisted/conch/test/sk_dummy.py",
+   "line": 103,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/sk_dummy.py",
+   "line": 161,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/sk_dummy.py",
+   "line": 164,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/sk_dummy.py",
+   "line": 177,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/sk_dummy.py",
+   "line": 179,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_agent.py",
+   "line": 292,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_agent.py",
+   "line": 294,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_agent.py",
+   "line": 306,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_agent.py",
+   "line": 308,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_checkers.py",
+   "line": 277,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_checkers.py",
+   "line": 333,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_checkers.py",
+   "line": 814,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_checkers.py",
+   "line": 859,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_ckeygen.py",
+   "line": 437,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_ckeygen.py",
+   "line": 673,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 351,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 411,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1328,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1331,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1360,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1363,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1391,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1394,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1410,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1413,
+   "usage": "hardcoded_key",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1494,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1495,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1496,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1501,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1512,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1513,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1514,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1519,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1530,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1531,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1532,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1537,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1548,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1549,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1550,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1558,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1561,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1564,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1566,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1567,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1568,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1569,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1570,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1571,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1580,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1581,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1582,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1610,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1611,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1612,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1619,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1620,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1621,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_keys.py",
+   "line": 1629,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_transport.py",
+   "line": 1746,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_transport.py",
+   "line": 2028,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_transport.py",
+   "line": 2066,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_transport.py",
+   "line": 2104,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_transport.py",
+   "line": 2166,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_transport.py",
+   "line": 2224,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_transport.py",
+   "line": 2243,
+   "usage": "key_loading",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_transport.py",
+   "line": 2243,
+   "usage": "key_exchange",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_transport.py",
+   "line": 2258,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_transport.py",
+   "line": 2312,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_transport.py",
+   "line": 2490,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_transport.py",
+   "line": 2614,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP256R1"
+  },
+  {
+   "file": "src/twisted/conch/test/test_transport.py",
+   "line": 2618,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP256R1"
+  },
+  {
+   "file": "src/twisted/conch/test/test_transport.py",
+   "line": 2748,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_transport.py",
+   "line": 2803,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP256R1"
+  },
+  {
+   "file": "src/twisted/conch/test/test_transport.py",
+   "line": 2807,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP256R1"
+  },
+  {
+   "file": "src/twisted/conch/test/test_transport.py",
+   "line": 2901,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_transport.py",
+   "line": 3135,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_userauth.py",
+   "line": 217,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_userauth.py",
+   "line": 334,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_userauth.py",
+   "line": 465,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_userauth.py",
+   "line": 526,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_userauth.py",
+   "line": 589,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_userauth.py",
+   "line": 638,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_userauth.py",
+   "line": 693,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_userauth.py",
+   "line": 749,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/conch/test/test_userauth.py",
+   "line": 1040,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/internet/_sslverify.py",
+   "line": 727,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/internet/_sslverify.py",
+   "line": 806,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/test/_ca_with_intermediate.py",
+   "line": 40,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": 2048,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/test/_ca_with_intermediate.py",
+   "line": 58,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/test/_ca_with_intermediate.py",
+   "line": 68,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/test/_ca_with_intermediate.py",
+   "line": 82,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/test/test_sslverify.py",
+   "line": 159,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": 2048,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/test/test_sslverify.py",
+   "line": 173,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/test/test_sslverify.py",
+   "line": 181,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": 2048,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/test/test_sslverify.py",
+   "line": 234,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  },
+  {
+   "file": "src/twisted/test/test_sslverify.py",
+   "line": 3526,
+   "usage": "key_generation",
+   "primitive": null,
+   "key_size": null,
+   "curve": "SECP256R1"
+  },
+  {
+   "file": "src/twisted/test/test_sslverify.py",
+   "line": 3530,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  }
+ ]
+}

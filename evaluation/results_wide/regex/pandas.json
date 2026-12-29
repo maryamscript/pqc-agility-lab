@@ -1,0 +1,21 @@
+{
+ "version": "regex",
+ "repo": "pandas",
+ "commit": "618119b7d00fe2c4e6252c4fe4950bddf5eed6c7",
+ "files": 1590,
+ "lines": 789872,
+ "skipped": [],
+ "times": [
+  10.864421300007962
+ ],
+ "findings": [
+  {
+   "file": "pandas/tests/frame/methods/test_sort_index.py",
+   "line": 376,
+   "usage": "signing",
+   "primitive": null,
+   "key_size": null,
+   "curve": null
+  }
+ ]
+}
